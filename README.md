@@ -175,4 +175,10 @@ Configuration: [configs/default.yaml](teleagent-rag-main/configs/default.yaml). 
 | [evaluation/](teleagent-rag-main/src/teleagent_rag/evaluation/) | Retrieval, paired MCQ and short-answer benchmarks |
 | [Original project README](teleagent-rag-main/README.md) | Detailed setup, submission details, artifacts and references |
 
+## Acknowledgements and license
 
+Original implementation, model artifacts and reported benchmarks: [TeleAgent-RAG](https://github.com/reva09718/teleagent-rag/tree/teleagent-rag-upgrades) by Revanth Reddy N and Tharun Kumar T (Team TReNT). This repository adds project-level documentation.
+
+[Original demo](https://www.youtube.com/watch?v=zRaKl88FZCU) · [Reproducibility video](https://youtu.be/1Fm911Pd-2I) · [AI usage disclosure](teleagent-rag-main/AI_USAGE.md).
+
+Code license: [Apache 2.0](teleagent-rag-main/LICENSE). External models, specifications and datasets retain their respective terms.

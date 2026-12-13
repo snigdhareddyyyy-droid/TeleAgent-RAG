@@ -175,17 +175,4 @@ Configuration: [configs/default.yaml](teleagent-rag-main/configs/default.yaml). 
 | [evaluation/](teleagent-rag-main/src/teleagent_rag/evaluation/) | Retrieval, paired MCQ and short-answer benchmarks |
 | [Original project README](teleagent-rag-main/README.md) | Detailed setup, submission details, artifacts and references |
 
-## Limitations and proposed improvements
 
-- Retrieval can surface related but incorrect clauses: investigate adjacent-chunk and identifier-aware context selection.
-- Prompt truncation can remove decisive evidence: select relevant passage windows rather than fixed prefixes.
-- Similarity verification can accept contradictions: evaluate optional NLI and explicit citation/numerical checks against independent labels.
-- Expand evaluation beyond small synthetic and AI-reviewed pilots; add blinded expert review and leakage checks.
-- KPI detection relies on thresholds and semantic alarm matching: measure precision and recall on labeled windows before claiming detection performance.
-- Evaluate mixed-context fine-tuning, retrieval ablations and latency optimizations.
-
-These are proposed next steps, not implemented results.
-
-## Credits and license
-
-See [CREDITS.md](CREDITS.md) for upstream contributors, project provenance and references, and [Apache 2.0 license](teleagent-rag-main/LICENSE) for code licensing terms.

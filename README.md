@@ -3,11 +3,11 @@
 
 A local retrieval-augmented generation system for 5G Radio Access Network (RAN) question answering, troubleshooting and KPI-driven root cause analysis. The upgraded implementation combines hybrid search, neural reranking, LangGraph orchestration and bounded answer verification on consumer GPU hardware.
 
-**Status:** research prototype, not a production network controller. This fork preserves the original contributors' implementation and evaluation artifacts.
+**Status:** research prototype for local telecom question answering and diagnostic assistance, not a production network controller.
 
 ## Problem statement
 
-Samsung ennovateX AX Hackathon 2026 — PS10: **RAG-based Future-Ready Telecom RAN Assistant**.
+**RAG-based Future-Ready Telecom RAN Assistant** (Samsung ennovateX AX Hackathon 2026, PS10).
 
 Telecom engineers must interpret lengthy, interconnected 3GPP specifications, diagnose alarms and correlate network performance indicators. General-purpose LLMs can confuse protocol identifiers, invent parameter values or lack traceable evidence. The objective is a local assistant that retrieves relevant standards, answers technical questions with sources, and proposes diagnostic steps without proprietary inference APIs.
 
@@ -186,9 +186,9 @@ Configuration: [configs/default.yaml](teleagent-rag-main/configs/default.yaml). 
 
 These are proposed next steps, not implemented results.
 
-## Attribution and license
+## Acknowledgements and license
 
-This repository is a fork of [reva09718/teleagent-rag](https://github.com/reva09718/teleagent-rag/tree/teleagent-rag-upgrades). Original submission: Team TReNT, Revanth Reddy N and Tharun Kumar T (IIT Kharagpur). Original code, model artifacts and reported experiments are credited to their contributors; this README documents the inherited implementation.
+Based on the [TeleAgent-RAG upstream project](https://github.com/reva09718/teleagent-rag/tree/teleagent-rag-upgrades) by Revanth Reddy N and Tharun Kumar T (Team TReNT). Original implementation, model artifacts and benchmark results are credited to their contributors. This repository adds project-level documentation; proposed engineering extensions above are not yet implemented.
 
 [Original demo](https://www.youtube.com/watch?v=zRaKl88FZCU) · [Reproducibility video](https://youtu.be/1Fm911Pd-2I) · [AI usage disclosure](teleagent-rag-main/AI_USAGE.md).
 

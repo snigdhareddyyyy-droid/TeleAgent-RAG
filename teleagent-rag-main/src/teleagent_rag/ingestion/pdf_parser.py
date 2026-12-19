@@ -93,7 +93,7 @@ def extract_text_pdfplumber(pdf_path: str) -> str:
 def detect_sections(text: str) -> List[Dict]:
     """Detect numbered sections in 3GPP-style documents."""
     section_pattern = re.compile(
-        r'^(\d+(?:\.\d+)*)\s+(.+?)$',
+        r'^(\d+(?:\.\d+)*)[ \t]+(.+?)$',
         re.MULTILINE
     )
     sections = []

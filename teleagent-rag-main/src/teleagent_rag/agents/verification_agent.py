@@ -13,6 +13,20 @@ _REFUSAL_MARKERS = (
     "not enough information",
     "cannot answer",
 )
+_REFUSAL_START = re.compile(
+    r"^(?:i\s+|we\s+|there\s+is\s+)?(?:"
+    + "|".join(re.escape(marker) for marker in _REFUSAL_MARKERS)
+    + r")\b",
+    re.IGNORECASE,
+)
+
+
+def _is_refusal(claim: str) -> bool:
+    """Recognize a standalone refusal, not a technical claim containing its words."""
+    # A semicolon may introduce a separate factual clause: check it normally.
+    return ";" not in claim and bool(_REFUSAL_START.match(claim.strip()))
+
+
 _CITATION = re.compile(r"\[Source\s*(\d+)\]", re.IGNORECASE)
 _NLI_LABELS = {"entailment": "supported", "contradiction": "contradicted",
                "neutral": "neutral"}
@@ -21,7 +35,7 @@ _NLI_LABELS = {"entailment": "supported", "contradiction": "contradicted",
 def _split_sentences(text: str) -> List[str]:
     """Lightweight sentence splitter for the original similarity baseline."""
     parts = re.split(r"(?<=[.!?])\s+|\n+", _CITATION.sub(" ", text))
-    return [part.strip() for part in parts if len(part.strip()) > 12]
+    return [part.strip() for part in parts if part.strip()]
 
 
 def _cited_claims(answer):
@@ -84,10 +98,10 @@ class VerificationAgent:
         if self.nli is not None:
             return self._verify_nli(answer, context_chunks, threshold)
 
-        if any(marker in answer.lower() for marker in _REFUSAL_MARKERS):
+        sentences = _split_sentences(answer)
+        claims = [claim for claim in sentences if not _is_refusal(claim)]
+        if sentences and not claims:
             return self._result(1.0, threshold, answer, [], refused=True)
-
-        claims = _split_sentences(answer)
         contexts = [chunk["text"] for chunk in context_chunks if chunk.get("text")]
         if not claims or not contexts:
             return self._result(0.0, threshold, answer, claims)
@@ -99,7 +113,7 @@ class VerificationAgent:
     def _verify_nli(self, answer, chunks, threshold):
         cited_claims = _cited_claims(answer)
         claims = [(text, citations) for text, citations in cited_claims
-                  if not any(marker in text.lower() for marker in _REFUSAL_MARKERS)]
+                  if not _is_refusal(text)]
         if cited_claims and not claims:
             return self._result(1.0, threshold, answer, [], refused=True, details=[])
         if not claims:

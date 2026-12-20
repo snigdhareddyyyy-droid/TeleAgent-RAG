@@ -1,4 +1,4 @@
-"""Retrieval-quality benchmark: MRR, Top-k Accuracy, Recall.
+"""Retrieval-quality benchmark: MRR, Top-k Accuracy, matching-chunk counts.
 
 TeleQnA has no passage-level relevance labels, so these retrieval metrics are
 measured on a test set built from the indexed specs themselves: for a sample of
@@ -23,9 +23,6 @@ import json
 import random
 import argparse
 
-import torch
-
-from ..orchestrator import TeleAgentRAG
 from ..prompt_format import build_prompt
 from ..ingestion.pdf_parser import is_boilerplate
 
@@ -59,6 +56,8 @@ def _gen_question(rag, text, retries=2):
 
     Returns a validated question string, or "" if generation keeps failing.
     """
+    import torch
+
     system = ("You are given an excerpt from a 3GPP technical specification. Write "
               "exactly ONE specific question that a telecom engineer would ask and "
               "that is directly and fully answered by this excerpt. Mention the "
@@ -86,7 +85,43 @@ def _gen_question(rag, text, retries=2):
     return ""
 
 
+def score_retrieval(question, gold, results):
+    """Score section matches; the hit count is not standard passage recall."""
+    rank = 0
+    relevant_hits = 0
+    for j, r in enumerate(results, 1):
+        if (r.get("doc"), str(r.get("section_id"))) == gold:
+            relevant_hits += 1
+            if rank == 0:
+                rank = j
+    return {
+        "gold_doc": gold[0], "gold_section": gold[1],
+        "question": question,
+        "rank": rank, "rr": 1.0 / rank if rank else 0.0,
+        "hit_top1": rank == 1, "hit_topk": rank != 0,
+        "relevant_hits_at_k": relevant_hits,
+    }
+
+
+def summarize_retrieval(rows, k):
+    """Aggregate section-level retrieval metrics without loading models."""
+    n = len(rows)
+    if not n:
+        raise ValueError("Cannot evaluate an empty question set")
+    return {
+        "n": n, "k": k,
+        "MRR": round(sum(x["rr"] for x in rows) / n, 4),
+        "top1_accuracy": round(sum(x["hit_top1"] for x in rows) / n, 4),
+        "topk_accuracy": round(sum(x["hit_topk"] for x in rows) / n, 4),
+        "avg_relevant_hits_at_k": round(sum(x["relevant_hits_at_k"] for x in rows) / n, 4),
+    }
+
+
 def run(n=80, seed=7, k=5, out="data/results/retrieval_benchmark.json"):
+    from ..orchestrator import TeleAgentRAG
+
+    if n <= 0 or k <= 0:
+        raise ValueError("n and k must be positive")
     rag = TeleAgentRAG("configs/default.yaml")
     rag.load_index()
     meta = rag.vector_store.metadata
@@ -107,42 +142,21 @@ def run(n=80, seed=7, k=5, out="data/results/retrieval_benchmark.json"):
             continue
         results = rag.retrieval_agent.retrieve(q, top_k=k)
 
-        rank = 0
-        relevant_hits = 0
-        for j, r in enumerate(results, 1):
-            if (r.get("doc"), str(r.get("section_id"))) == gold:
-                relevant_hits += 1
-                if rank == 0:
-                    rank = j
-        rr = 1.0 / rank if rank else 0.0
-        rows.append({
-            "gold_doc": gold[0], "gold_section": gold[1],
-            "question": q[:120],
-            "rank": rank, "rr": rr,
-            "hit_top1": rank == 1,
-            "hit_topk": rank != 0,
-            "recall_k": relevant_hits,
-        })
+        rows.append(score_retrieval(q, gold, results))
         if len(rows) % 10 == 0:
             mrr = sum(x["rr"] for x in rows) / len(rows)
             topk = sum(x["hit_topk"] for x in rows) / len(rows)
             print(f"  [{len(rows)}/{n}] MRR={mrr:.3f} Top{k}={topk:.1%}")
 
     n_eval = len(rows)
-    summary = {
-        "n": n_eval, "k": k,
-        "MRR": round(sum(x["rr"] for x in rows) / n_eval, 4),
-        "top1_accuracy": round(sum(x["hit_top1"] for x in rows) / n_eval, 4),
-        "topk_accuracy": round(sum(x["hit_topk"] for x in rows) / n_eval, 4),
-        "recall_at_k": round(sum(x["recall_k"] for x in rows) / n_eval, 4),
-    }
+    summary = summarize_retrieval(rows, k)
     print("\n" + "=" * 64)
     print(f"  RESULTS ({n_eval} queries)")
     print("=" * 64)
     print(f"  MRR:             {summary['MRR']:.3f}")
     print(f"  Top-1 Accuracy:  {summary['top1_accuracy']:.1%}")
     print(f"  Top-{k} Accuracy:  {summary['topk_accuracy']:.1%}")
-    print(f"  Recall@{k} (avg relevant chunks retrieved): {summary['recall_at_k']:.2f}")
+    print(f"  Average section-matching hits@{k}: {summary['avg_relevant_hits_at_k']:.2f}")
     print("=" * 64)
 
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -154,7 +168,7 @@ def run(n=80, seed=7, k=5, out="data/results/retrieval_benchmark.json"):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Retrieval MRR/Top-k/Recall benchmark")
+    ap = argparse.ArgumentParser(description="Retrieval MRR/Top-k/matching-hit benchmark")
     ap.add_argument("--n", type=int, default=80)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--k", type=int, default=5)

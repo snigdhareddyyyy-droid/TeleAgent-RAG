@@ -94,7 +94,7 @@ User Query → [Query Agent] → [Retrieval Agent] → [Generation Agent] → [V
 ### Evaluation
 - `evaluation/mcq_benchmark.py` — TeleQnA multiple-choice **accuracy** with an optional
   closed-book (no-RAG) baseline and adaptive-gating ablation
-- `evaluation/retrieval_benchmark.py` — **MRR / Top-k accuracy / Recall** via a
+- `evaluation/retrieval_benchmark.py` — **MRR / Top-k accuracy / average section-matching hits** via a
   synthetic-question testbed built from the indexed specs
 - Latency measured per query end-to-end
 

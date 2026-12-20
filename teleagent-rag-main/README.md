@@ -79,6 +79,26 @@ python -m src.teleagent_rag.evaluation.retrieval_benchmark --n 60
 python -m src.teleagent_rag.cli --ui
 ```
 
+### Freeze retrieval evaluation inputs
+
+Generate the question set once, then reuse it for subsequent comparisons:
+
+```bash
+PYTHONPATH=src python -m teleagent_rag.evaluation.retrieval_benchmark --n 60 \
+  --save-questions data/results/local/retrieval_questions.json \
+  --out data/results/local/retrieval_baseline.json
+
+PYTHONPATH=src python -m teleagent_rag.evaluation.retrieval_benchmark \
+  --questions data/results/local/retrieval_questions.json \
+  --out data/results/local/retrieval_repeat.json
+```
+
+The frozen file preserves full questions and section-level gold labels. The
+second command evaluates every saved case without regenerating questions.
+New reports use `avg_relevant_hits_at_k` for the average count of matching
+chunks, not passage-level recall. The archived synthetic report retains its
+original field names and values; new runs default to `data/results/local/`.
+
 ### Reproduce from a fresh clone
 
 The trained NN Router, LoRA adapter, and prebuilt FAISS index are committed —

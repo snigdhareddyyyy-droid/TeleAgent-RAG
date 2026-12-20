@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "description": "Fixed section labels and literal anchors derived from the 25 existing short_answers.csv reference rows; not the archived 60-question synthetic benchmark.",
+  "cases": [
+    {
+      "id": "Q01",
+      "question": "In NR RRC_CONNECTED where is the UE AS context stored?",
+      "gold_doc": "ts_138300v170000p",
+      "gold_section": "58",
+      "metadata_row": 6761,
+      "anchor": "The UE AS context is stored in NG-RAN and the UE"
+    },
+    {
+      "id": "Q02",
+      "question": "For NR reconfiguration with sync on the MCG without sl-PathSwitchConfig which timer is started for the SpCell?",
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "88",
+      "metadata_row": 10878,
+      "anchor": "start timer T304 for the corresponding SpCell"
+    },
+    {
+      "id": "Q03",
+      "question": "Which two gNB components does F1-C connect?",
+      "gold_doc": "ts_138401_rel17",
+      "gold_section": "10",
+      "metadata_row": 17284,
+      "anchor": "F1-C interface connected with the gNB-DU"
+    },
+    {
+      "id": "Q04",
+      "question": "How many OFDM symbols does an NR SS/PBCH block occupy?",
+      "gold_doc": "ts_138211_rel17",
+      "gold_section": "7.4.3.1",
+      "metadata_row": 586,
+      "anchor": "an SS/PBCH block consists of 4 OFDM symbols"
+    },
+    {
+      "id": "Q05",
+      "question": "Which two procedures can the network reject using RRCReject?",
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "376",
+      "metadata_row": 12467,
+      "anchor": "reject an RRC connection establishment or an RRC connection resumption"
+    },
+    {
+      "id": "Q06",
+      "question": "What are the three data transfer modes of NR RLC?",
+      "gold_doc": "ts_138322_rel17",
+      "gold_section": "8",
+      "metadata_row": 10087,
+      "anchor": "Transparent Mode (TM)"
+    },
+    {
+      "id": "Q07",
+      "question": "What does t-Reassembly detect in NR RLC?",
+      "gold_doc": "ts_138322_rel17",
+      "gold_section": "7.3",
+      "metadata_row": 10261,
+      "anchor": "detect loss of RLC PDUs at lower layer"
+    },
+    {
+      "id": "Q08",
+      "question": "Which NGAP procedure runs first once the TNL association is operational?",
+      "gold_doc": "ts_138413_rel17",
+      "gold_section": "8.7.1.1",
+      "metadata_row": 18808,
+      "anchor": "first NGAP procedure triggered after the TNL association"
+    },
+    {
+      "id": "Q09",
+      "question": "Which two types of nodes exchange data in the NG Setup procedure?",
+      "gold_doc": "ts_138413_rel17",
+      "gold_section": "8.7.1.1",
+      "metadata_row": 18808,
+      "anchor": "the NG-RAN node and the AMF"
+    },
+    {
+      "id": "Q10",
+      "question": "What is exchanged during Xn Setup between two NG-RAN nodes?",
+      "gold_doc": "ts_138423_rel17",
+      "gold_section": "8.4.1.1",
+      "metadata_row": 21986,
+      "anchor": "exchange application level configuration data"
+    },
+    {
+      "id": "Q11",
+      "question": "In NR which sublayer offers logical channels to RLC?",
+      "gold_doc": "ts_138300v170000p",
+      "gold_section": "6.1",
+      "metadata_row": 6673,
+      "anchor": "The MAC sublayer offers to the RLC sublayer logical channels"
+    },
+    {
+      "id": "Q12",
+      "question": "Which NR sublayer offers radio bearers to SDAP?",
+      "gold_doc": "ts_138300v170000p",
+      "gold_section": "6.1",
+      "metadata_row": 6673,
+      "anchor": "The PDCP sublayer offers to the SDAP sublayer radio bearers"
+    },
+    {
+      "id": "Q13",
+      "question": "Which NR RRC message confirms successful RRC connection establishment?",
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "391",
+      "metadata_row": 12544,
+      "anchor": "RRCSetupComplete message is used to confirm"
+    },
+    {
+      "id": "Q14",
+      "question": "Can an NR RRCRelease command the suspension of an RRC connection?",
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "377",
+      "metadata_row": 12472,
+      "anchor": "or the suspension of the RRC connection"
+    },
+    {
+      "id": "Q15",
+      "question": "Which interface links the gNB-CU-CP with the gNB-CU-UP?",
+      "gold_doc": "ts_138401_rel17",
+      "gold_section": "10",
+      "metadata_row": 17284,
+      "anchor": "gNB-CU-CP terminates the E1 interface connected with the gNB-CU-UP"
+    },
+    {
+      "id": "Q16",
+      "question": "In a split gNB which unit hosts the RLC MAC and PHY layers?",
+      "gold_doc": "ts_138401_rel17",
+      "gold_section": "10",
+      "metadata_row": 17284,
+      "anchor": "gNB Distributed Unit (gNB-DU): a logical node hosting RLC"
+    },
+    {
+      "id": "Q17",
+      "question": "Which identifier uniquely identifies a UE over NG within the AMF?",
+      "gold_doc": "ts_138401_rel17",
+      "gold_section": "21",
+      "metadata_row": 17355,
+      "anchor": "An AMF UE NGAP ID shall be allocated"
+    },
+    {
+      "id": "Q18",
+      "question": "In NR which RNTI identifies the random access response in the downlink?",
+      "gold_doc": "ts_138300v170000p",
+      "gold_section": "63",
+      "metadata_row": 6813,
+      "anchor": "RA-RNTI: identification of the Random Access Response"
+    },
+    {
+      "id": "Q19",
+      "question": "What is the width of an SS/PBCH block in subcarriers?",
+      "gold_doc": "ts_138211_rel17",
+      "gold_section": "7.4.3.1",
+      "metadata_row": 586,
+      "anchor": "240 contiguous subcarriers"
+    },
+    {
+      "id": "Q20",
+      "question": "In SCI format 2-C how many bits are allocated to the Destination ID?",
+      "gold_doc": "ts_138212_rel17",
+      "gold_section": "8.4.1.3",
+      "metadata_row": 2029,
+      "anchor": "Destination ID - 16 bits"
+    },
+    {
+      "id": "Q21",
+      "question": "Can SCI format 2-C be used for broadcast or only for unicast?",
+      "gold_doc": "ts_138212_rel17",
+      "gold_section": "8.4.1.3",
+      "metadata_row": 2029,
+      "anchor": "SCI format 2-C can be used only for unicast"
+    },
+    {
+      "id": "Q22",
+      "question": "Does TS 38.300 support segmentation of RRC messages in both uplink and downlink?",
+      "gold_doc": "ts_138300v170000p",
+      "gold_section": "7.10",
+      "metadata_row": 6810,
+      "anchor": "Segmentation is supported in both uplink and downlink"
+    },
+    {
+      "id": "Q23",
+      "question": "Which timer stops an AM RLC receiver from sending a STATUS PDU too frequently?",
+      "gold_doc": "ts_138322_rel17",
+      "gold_section": "7.3",
+      "metadata_row": 10261,
+      "anchor": "t-StatusProhibit This timer is used by the receiving side"
+    },
+    {
+      "id": "Q24",
+      "question": "In RRC_CONNECTED who controls UE mobility?",
+      "gold_doc": "ts_138300v170000p",
+      "gold_section": "58",
+      "metadata_row": 6761,
+      "anchor": "Network controlled mobility including measurements"
+    },
+    {
+      "id": "Q25",
+      "question": "In NR sidelink Mode 2 what does UE-B use the resource information from UE-A for during inter-UE coordination?",
+      "gold_doc": "ts_138300v170000p",
+      "gold_section": "16.9.8",
+      "metadata_row": 7747,
+      "anchor": "UE-B then uses for resource (re)selection"
+    }
+  ]
+}

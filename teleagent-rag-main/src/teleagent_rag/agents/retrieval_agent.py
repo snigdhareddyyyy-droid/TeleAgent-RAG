@@ -1,15 +1,17 @@
 """Hybrid FAISS and BM25 retrieval with a bounded reranking shortlist."""
 
+from __future__ import annotations
+
 import re
 
 import numpy as np
-import torch
-from typing import Dict, List, Optional
+from typing import TYPE_CHECKING, Dict, List, Optional
 
-from ..ingestion.embedder import Embedder
-from ..ingestion.indexer import VectorStore
 from ..ingestion.keyword_index import chunk_id
-from ..router.nn_router import NNRouter, load_router
+
+if TYPE_CHECKING:
+    from ..ingestion.embedder import Embedder
+    from ..ingestion.indexer import VectorStore
 
 
 class RetrievalAgent:
@@ -38,6 +40,8 @@ class RetrievalAgent:
 
         if router_path:
             try:
+                from ..router.nn_router import NNRouter, load_router
+
                 model = NNRouter(input_dim=embedder.dim, hidden_dim=256,
                                  num_categories=len(self.categories))
                 self.router = load_router(model, router_path)
@@ -45,6 +49,8 @@ class RetrievalAgent:
                 print(f"[!] Router unavailable; using hybrid rank order: {exc}")
 
         if use_reranker:
+            import torch
+
             if reranker_device is None:
                 reranker_device = "cuda" if torch.cuda.is_available() else "cpu"
             try:
@@ -109,11 +115,13 @@ class RetrievalAgent:
 
     def retrieve(self, query: str, top_k: int = 5, *,
                  keyword_query: Optional[str] = None, broaden: bool = False,
-                 mode: str = "hybrid", routing: str = "shortlist") -> List[Dict]:
+                 mode: str = "hybrid", routing: str = "shortlist",
+                 rerank: bool = True) -> List[Dict]:
         """Retrieve using hybrid, dense, or keyword mode with the same rerank budget.
 
         The "hard" and "off" routing options support comparisons with the
-        previous category filter and with plain rank order.
+        previous category filter and with plain rank order. Passing rerank=False
+        preserves the fused shortlist order for controlled ablation experiments.
         """
         if mode not in {"hybrid", "dense", "keyword"}:
             raise ValueError(f"Unknown retrieval mode: {mode}")
@@ -156,7 +164,7 @@ class RetrievalAgent:
         results = [chunk.copy() for chunk in self._shortlist(
             ranked, hints if routing == "shortlist" else ()
         )]
-        if self.reranker is not None and results:
+        if rerank and self.reranker is not None and results:
             passages = [(query, chunk["text"]) for chunk in results]
             scores = np.asarray(self.reranker.predict(passages)).reshape(-1)
             for chunk, score in zip(results, scores):

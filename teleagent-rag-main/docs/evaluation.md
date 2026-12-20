@@ -64,3 +64,52 @@ the reference anchor is used solely for measurement. This is an oracle-source
 visibility audit, not a retrieval or answer-accuracy benchmark. It does not
 establish that the reference passage is retrieved, or that the model uses it.
 The archived pilot is unchanged.
+
+## Controlled retrieval ablations
+
+The frozen reference dataset at `data/evaluation/retrieval_reference_cases.json`
+contains the 25 pre-existing short-answer questions, section labels from their
+linked metadata rows, and literal reference anchors. It is not the archived
+60-question synthetic benchmark and the two scores must not be compared as if
+they were on the same dataset.
+
+A model-free BM25 baseline uses the existing saved index and metadata:
+
+```bash
+PYTHONPATH=src python -m teleagent_rag.evaluation.retrieval_ablation \
+  --variants keyword --out data/results/local/keyword.json
+```
+
+When the BGE embedding and reranking models and saved router are available,
+run all seven variants on that same set (CPU reranking is the default for
+Mac compatibility):
+
+```bash
+PYTHONPATH=src python -m teleagent_rag.evaluation.retrieval_ablation \
+  --out data/results/local/full_ablation.json
+```
+
+Use `--questions path/to/frozen.json` for another frozen schema-version-1
+dataset. The runner loads no generation model, passes identical raw questions
+to every variant, holds per-channel candidate budget and final cutoff fixed,
+warms each configuration, and rotates evaluation order. Hybrid still searches
+two channels, so its total initial search work differs from single-channel
+retrieval. Failed optional component loads stop the experiment rather than
+being reported as a working component. Reports include hashes of inputs,
+per-question retrieved IDs, section-match Hit@k/MRR, literal anchor coverage
+where available, and retrieval-only p50/p95 latency (excluding model loading
+and warmup). A literal anchor hit is not exhaustive passage relevance.
+
+| Comparison | Component examined |
+|---|---|
+| dense / keyword / hybrid | Candidate retrieval strategies |
+| hybrid vs hybrid_router | Soft category-aware shortlist |
+| hybrid vs hybrid_reranker | Cross-encoder reranking without routing |
+| hybrid_router vs hybrid_full | Cross-encoder reranking with soft routing |
+| hybrid_reranker / hybrid_full / hybrid_hard | Off / soft / hard routing with the same reranker |
+
+The saved [keyword reference run](../data/results/retrieval_ablation_keyword_reference.json)
+obtained section-match Hit@5 20/25 (80%), MRR 0.6813, and literal anchor
+Hit@5 20/25. Local latency p50 was approximately 4.39 ms and p95 6.76 ms.
+Only BM25 was run against the actual corpus in this experiment. Neural variants
+were tested with model-free stubs, not measured with the trained models.

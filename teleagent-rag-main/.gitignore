@@ -31,3 +31,6 @@ data/faiss_indexes/chunks.json
 data/results/_debug.txt
 data/faiss_indexes/*_meta.json.bak*
 data/results/archive/
+
+# Fresh local evaluation reports; deliberately archived reports stay tracked.
+data/results/local/

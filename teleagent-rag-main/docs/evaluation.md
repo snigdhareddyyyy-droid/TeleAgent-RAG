@@ -158,3 +158,13 @@ These are measurements of the lexical fallback only, not BGE or NLI model
 quality. Claim cases deliberately include minimal negations, wrong numbers and
 plausible unsupported facts. This controlled sample does not measure
 end-to-end answer quality or performance on realistic claim distributions.
+
+A subsequent local CPU run on Apple Silicon using PyTorch 2.15.0 and
+Transformers 4.57.6 succeeded after constraining PyTorch below 2.16 and
+installing SentencePiece. The [neural reference report](../data/results/verification_neural_reference.json)
+records BGE support decision accuracy 13/36 (36.11%) and NLI 35/36 (97.22%).
+BGE falsely accepted 23/24 unsupported claims; NLI falsely accepted 1/24.
+Both accepted all 12 supported claims. NLI corrected 22 decisions without
+introducing a new binary support-decision error on this set; three-way NLI
+label accuracy was 31/36 (86.11%). These are results on the small curated
+claim benchmark, not general verifier accuracy or answer-quality improvement.

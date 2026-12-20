@@ -108,6 +108,8 @@ class TeleAgentRAG:
         )
         self.generation_agent = GenerationAgent(
             model_name=models["lightweight"]["name"],
+            device=models["lightweight"].get("device", "auto"),
+            load_in_4bit=models["lightweight"].get("quantization", "int4") in {"int4", "nf4"},
             adapter_path=models["lightweight"].get("adapter_path"),
         )
         self.verification_agent = VerificationAgent(

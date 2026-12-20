@@ -160,7 +160,8 @@ def main():
             continue
         path = args.out / f"{name}.json"
         report = paired(rag) if name == "paired" else short_answers(rag, path)
-        report["device"] = torch.cuda.get_device_name() if torch.cuda.is_available() else "cpu"
+        report["device"] = rag.generation_agent.device
+        report["generation_precision"] = rag.generation_agent.precision
         report["model"] = rag.generation_agent.model_name
         path.write_text(json.dumps(report, indent=2), encoding="utf-8")
         print(report["summary"], flush=True)

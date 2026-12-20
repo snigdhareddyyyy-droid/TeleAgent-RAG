@@ -8,11 +8,11 @@ models:
     params: "8B"
     device: "auto"
     quantization: "int8"
-  # GenerationAgent selects CUDA with NF4 when available, otherwise CPU.
+  # Auto prefers CUDA/NF4, then Apple Silicon MPS/FP16, then CPU/FP32.
   lightweight:
     name: "AliMaatouk/Llama-3.2-3B-Tele-it"
     params: "3B"
-    device: "cpu"
+    device: "auto"
     quantization: "int4"
     # Optional LoRA adapter fine-tuned on TeleQnA. Leave null to use the base
     # model; set to e.g. "data/models/lora_adapter" after training.
@@ -32,7 +32,8 @@ models:
   reranker:
     name: "BAAI/bge-reranker-v2-m3"
     params: "560M"
-    device: "cuda"
+    # Auto uses CUDA if available, otherwise CPU. Explicit mps is opt-in.
+    device: "auto"
 
 retrieval:
   chunk_size_section: 2048

@@ -8,6 +8,7 @@ import numpy as np
 from typing import TYPE_CHECKING, Dict, List, Optional
 
 from ..ingestion.keyword_index import chunk_id
+from ..devices import resolve_device
 
 if TYPE_CHECKING:
     from ..ingestion.embedder import Embedder
@@ -51,8 +52,10 @@ class RetrievalAgent:
         if use_reranker:
             import torch
 
-            if reranker_device is None:
-                reranker_device = "cuda" if torch.cuda.is_available() else "cpu"
+            # Keep the smaller neural verifier/reranker on CPU by default on
+            # Apple Silicon, reserving unified memory for generation.
+            reranker_device = resolve_device(reranker_device, prefer_mps=False)
+            self.reranker_device = reranker_device
             try:
                 from sentence_transformers import CrossEncoder
 

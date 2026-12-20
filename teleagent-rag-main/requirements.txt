@@ -13,10 +13,10 @@ einops
 # 4-bit quantization for the generation LLM on consumer GPUs.
 # NOTE: bitsandbytes >=0.46 imports a torch inductor symbol that is absent in
 # torch 2.6, breaking the import. Pin to a torch-2.6-compatible release.
-bitsandbytes==0.45.3
+bitsandbytes==0.45.3; platform_system != 'Darwin'
 
 # LoRA fine-tuning (optional; see training/lora_finetune.py + docs/finetuning.md)
-peft>=0.11.0
+peft>=0.11.0,<1               # PEFT 1.0 drops Transformers 4.x support
 
 # Config
 pyyaml>=6.0

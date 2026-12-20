@@ -79,6 +79,40 @@ python -m src.teleagent_rag.evaluation.retrieval_benchmark --n 60
 python -m src.teleagent_rag.cli --ui
 ```
 
+### Local inference on Apple Silicon
+
+The default lightweight generation device is `auto`, which prefers CUDA,
+then Metal Performance Shaders (MPS), then CPU. CUDA keeps the NF4 path;
+MPS uses FP16 weights without bitsandbytes, and CPU uses FP32. Embedding
+and NLI remain on CPU by default; the retrieval reranker uses CUDA when
+available, otherwise CPU. An explicit `device: mps` is also supported for
+generation, embeddings and reranking. An unavailable explicit device raises a
+clear error rather than silently reporting a different backend.
+
+In the existing Apple Silicon virtual environment:
+
+```bash
+uv pip install --python .venv/bin/python -r requirements.txt
+.venv/bin/python -c "import torch; print(torch.__version__); print(torch.backends.mps.is_available())"
+PYTHONPATH=src .venv/bin/python -m teleagent_rag.model_loader --device mps --max-new-tokens 32
+```
+
+The model-loader command downloads the 3B base model if it is not already
+cached (several GB). Avoid running the 8B model on a memory-constrained Mac.
+For an end-to-end query, run `PYTHONPATH=src .venv/bin/python -m
+teleagent_rag.cli --query "What is RRC Reconfiguration?"` from this directory.
+To force CPU, set `models.lightweight.device: cpu` in the YAML config.
+Some PyTorch operations may require
+`PYTORCH_ENABLE_MPS_FALLBACK=1` set in the shell **before** Python starts;
+that enables per-operation CPU fallback and can affect latency. This is
+optional rather than silently enabled by the application.
+
+The dependency range excludes PyTorch 2.16+, which removed TorchScript APIs
+still used by DeBERTa in Transformers 4.x. The CPU verification benchmark
+was run locally with PyTorch 2.15.0. Device/precision behavior is covered by
+mocked loading tests; actual MPS model inference must be verified on the
+user's Metal-enabled runtime.
+
 ### Freeze retrieval evaluation inputs
 
 Generate the question set once, then reuse it for subsequent comparisons:

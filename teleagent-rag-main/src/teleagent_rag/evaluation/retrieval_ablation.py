@@ -200,9 +200,9 @@ def main():
         "k": k,
         "warmup_cases_per_variant": min(args.warmup, len(cases)),
         "embedding_model": config["models"]["embedding"]["name"] if retriever.embedder else None,
-        "embedding_device": embedding_device if retriever.embedder else None,
+        "embedding_device": retriever.embedder.device if retriever.embedder else None,
         "reranker_model": "BAAI/bge-reranker-v2-m3" if retriever.reranker is not None else None,
-        "reranker_device": args.reranker_device if retriever.reranker is not None else None,
+        "reranker_device": retriever.reranker_device if retriever.reranker is not None else None,
         "platform": platform.platform(),
         "variants": evaluate_variants(cases, retriever, args.variants, k=k, warmup=args.warmup),
     }

@@ -1,21 +1,24 @@
 """Embedding module using BGE-Large."""
 
-import torch
 import numpy as np
 from typing import List
 from sentence_transformers import SentenceTransformer
+
+from ..devices import resolve_device
 
 
 class Embedder:
     """BGE-Large embedding model wrapper."""
 
     def __init__(self, model_name: str = "BAAI/bge-large-en-v1.5", device: str = None):
-        if device is None:
-            device = "cuda" if torch.cuda.is_available() else "cpu"
+        device = resolve_device(device)
         self.device = device
         print(f"[*] Loading embedding model on {device.upper()}...")
         self.model = SentenceTransformer(model_name, device=device)
-        self.dim = self.model.get_sentence_embedding_dimension()
+        if hasattr(self.model, "get_embedding_dimension"):
+            self.dim = self.model.get_embedding_dimension()
+        else:
+            self.dim = self.model.get_sentence_embedding_dimension()
         print(f"[*] Embedding model loaded (dim={self.dim})")
 
     def embed(self, texts: List[str], batch_size: int = 32) -> np.ndarray:

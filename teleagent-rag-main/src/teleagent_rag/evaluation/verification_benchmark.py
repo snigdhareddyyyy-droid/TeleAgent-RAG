@@ -227,7 +227,7 @@ def main():
         "nli_confidence": config["verification"].get("nli_confidence", 0.70) if "nli" in agents else None,
         "nli_pair_budget": config["verification"].get("nli_pair_budget", 10) if "nli" in agents else None,
         "embedding_model": config["models"]["embedding"]["name"] if "similarity" in agents else None,
-        "embedding_device": device if "similarity" in agents else None,
+        "embedding_device": agents["similarity"].embedder.device if "similarity" in agents else None,
         "warmup_cases_per_mode": min(args.warmup, len(cases)),
         "platform": platform.platform(),
         "modes": evaluate_modes(cases, agents, threshold=threshold, warmup=args.warmup),

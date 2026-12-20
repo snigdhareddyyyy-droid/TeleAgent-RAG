@@ -5,10 +5,9 @@ Usage:
     python model_loader.py --model 8B   # Test with 8B model
 """
 
-import os
 import argparse
 import torch
-from pathlib import Path
+from .devices import generation_precision, resolve_device
 
 MODELS = {
     "3B": {
@@ -27,33 +26,24 @@ MODELS = {
 
 
 def get_device():
-    if torch.cuda.is_available():
-        return "cuda"
-    return "cpu"
+    return resolve_device()
 
 
-def load_model(model_id: str):
+def load_model(model_id: str, requested_device: str = "auto"):
     """Load model and tokenizer from HuggingFace with CPU/GPU auto-detection."""
     from transformers import AutoTokenizer, AutoModelForCausalLM
 
-    device = get_device()
+    device = resolve_device(requested_device)
     print(f"[*] Device: {device.upper()}")
     print(f"[*] Loading: {model_id}")
 
     tokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
 
-    if device == "cuda":
-        model = AutoModelForCausalLM.from_pretrained(
-            model_id,
-            torch_dtype=torch.float16,
-            trust_remote_code=True,
-        ).to("cuda")
-    else:
-        model = AutoModelForCausalLM.from_pretrained(
-            model_id,
-            torch_dtype=torch.float32,
-            trust_remote_code=True,
-        )
+    precision = generation_precision(device, load_in_4bit=False)
+    model = AutoModelForCausalLM.from_pretrained(
+        model_id, torch_dtype=torch.float16 if precision == "float16" else torch.float32,
+        trust_remote_code=True,
+    ).to(device)
 
     return model, tokenizer
 
@@ -82,7 +72,11 @@ def main():
         "--model", choices=["3B", "2B", "8B"], default="3B",
         help="Which Tele-LLM variant to load"
     )
+    parser.add_argument("--device", default="auto", help="auto, mps, cuda, or cpu")
+    parser.add_argument("--max-new-tokens", type=int, default=200)
     args = parser.parse_args()
+    if args.max_new_tokens <= 0:
+        parser.error("--max-new-tokens must be positive")
 
     config = MODELS[args.model]
     print(f"\n{'='*60}")
@@ -91,7 +85,7 @@ def main():
     print(f"  {config['desc']}")
     print(f"{'='*60}\n")
 
-    model, tokenizer = load_model(config["name"])
+    model, tokenizer = load_model(config["name"], requested_device=args.device)
 
     test_queries = [
         "Explain to me what EN-DC means in 5G telecommunications.",
@@ -106,7 +100,7 @@ def main():
             "You are a telecom expert assistant. Answer concisely.",
             query,
         )
-        response = generate(model, tokenizer, prompt)
+        response = generate(model, tokenizer, prompt, max_new_tokens=args.max_new_tokens)
         print(f"[A] {response[:300]}")
         if len(response) > 300:
             print(f"    ... (truncated, total {len(response)} chars)")

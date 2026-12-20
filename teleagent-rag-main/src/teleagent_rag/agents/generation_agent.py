@@ -11,6 +11,7 @@ from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
 
 from ..prompt_format import build_prompt
 from ..context_window import format_context, select_context_chunks
+from ..devices import generation_precision, resolve_device
 
 
 class GenerationAgent:
@@ -19,20 +20,22 @@ class GenerationAgent:
     def __init__(self, model_name: str = "AliMaatouk/Llama-3.2-3B-Tele-it",
                  device: str = None, load_in_4bit: bool = True,
                  adapter_path: str = None):
-        if device is None:
-            device = "cuda" if torch.cuda.is_available() else "cpu"
+        device = resolve_device(device)
         self.device = device
         self.model_name = model_name
+        self.precision = generation_precision(device, load_in_4bit)
 
-        print(f"[*] Loading generation model '{model_name}' on {device.upper()}"
-              f"{' (4-bit NF4)' if load_in_4bit and device == 'cuda' else ''}...")
+        print(f"[*] Loading generation model '{model_name}' on {device.upper()} "
+              f"({self.precision})...")
+        if load_in_4bit and self.precision != "nf4":
+            print("[*] CUDA NF4 is unavailable on this device; using the selected floating-point precision.")
 
         self.tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
         if self.tokenizer.pad_token_id is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
 
         model_kwargs = {"trust_remote_code": True}
-        if load_in_4bit and device == "cuda":
+        if self.precision == "nf4":
             # NF4 4-bit quantization: ~2.3 GB instead of ~6.5 GB fp16.
             model_kwargs["quantization_config"] = BitsAndBytesConfig(
                 load_in_4bit=True,
@@ -40,12 +43,12 @@ class GenerationAgent:
                 bnb_4bit_compute_dtype=torch.float16,
                 bnb_4bit_use_double_quant=True,
             )
-            model_kwargs["device_map"] = {"": 0}
+            model_kwargs["device_map"] = {"": int(device.split(":")[1]) if ":" in device else 0}
         else:
-            model_kwargs["torch_dtype"] = torch.float16 if device == "cuda" else torch.float32
+            model_kwargs["torch_dtype"] = torch.float16 if self.precision == "float16" else torch.float32
 
         self.model = AutoModelForCausalLM.from_pretrained(model_name, **model_kwargs)
-        if not (load_in_4bit and device == "cuda"):
+        if self.precision != "nf4":
             self.model = self.model.to(device)
 
         # Optionally attach a LoRA adapter fine-tuned on TeleQnA (see

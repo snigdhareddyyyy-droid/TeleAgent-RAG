@@ -113,3 +113,48 @@ obtained section-match Hit@5 20/25 (80%), MRR 0.6813, and literal anchor
 Hit@5 20/25. Local latency p50 was approximately 4.39 ms and p95 6.76 ms.
 Only BM25 was run against the actual corpus in this experiment. Neural variants
 were tested with model-free stubs, not measured with the trained models.
+
+## Frozen claim verification benchmark
+
+`data/evaluation/verification_claims.json` has 12 source excerpts drawn from the
+existing short-answer reference rows, each with a manually authored supported,
+contradicted and neutral claim plus an explanation of the label. Source
+document, section, and exact normalized text are checked against metadata.
+Labels apply only to the supplied premise; a true telecom fact can still be
+neutral if the premise does not establish it. The cases were constructed
+without verifier outputs, but have not been independently reviewed by a second
+annotator and are not a representative evaluation.
+
+Run the lexical fallback without ML models:
+
+```bash
+PYTHONPATH=src python -m teleagent_rag.evaluation.verification_benchmark \
+  --modes lexical --out data/results/local/verification_lexical.json
+```
+
+When the required BGE and CPU DeBERTa NLI model weights are available:
+
+```bash
+PYTHONPATH=src python -m teleagent_rag.evaluation.verification_benchmark \
+  --modes similarity nli --out data/results/local/verification_neural.json
+```
+
+The runner uses the same single claim and single premise for every mode,
+with no generation, retrieval, or retry. Lexical fallback is labeled separately
+from the default BGE embedding verifier; an NLI initialization failure cannot
+silently become a lexical comparison. It uses the configured faithfulness
+threshold (0.55) and NLI confidence cutoff (0.70), validates that one claim was
+checked, rotates mode order and excludes warmup. Reports include binary support
+precision, recall, F1, false positive and discovery rates, acceptance by gold
+label, paired decision differences, and verification-only p50/p95 latency.
+Only NLI additionally reports a three-class confusion matrix and label accuracy.
+Rejection of a contradiction as neutral is a correct binary support decision
+but an incorrect NLI label.
+
+The recorded [lexical reference run](../data/results/verification_lexical_reference.json)
+accepted 12/12 supported, 9/12 contradicted and 2/12 neutral claims: TP=12,
+FP=11, TN=13, FN=0, precision 52.17%, recall 100%, FPR 45.83%.
+These are measurements of the lexical fallback only, not BGE or NLI model
+quality. Claim cases deliberately include minimal negations, wrong numbers and
+plausible unsupported facts. This controlled sample does not measure
+end-to-end answer quality or performance on realistic claim distributions.

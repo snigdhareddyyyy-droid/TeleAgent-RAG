@@ -1,0 +1,340 @@
+{
+  "dataset": "data/evaluation/verification_claims.json",
+  "dataset_sha256": "5bbd49f65b9ce52264cf54317ba3d02443533b252d549cb7563462811caa9598",
+  "metadata_sha256": "0482b991b757af3f2fe28c34927c142276a740c1235184491fb07435e0b2c628",
+  "config_sha256": "c2ce732087c0f727d17006a1ce7713822154da4f9a6c5e3ddd50fc6212f0b63d",
+  "threshold": 0.55,
+  "nli_model": null,
+  "nli_confidence": null,
+  "nli_pair_budget": null,
+  "embedding_model": null,
+  "embedding_device": null,
+  "warmup_cases_per_mode": 1,
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "modes": {
+    "lexical": {
+      "summary": {
+        "n": 36,
+        "tp": 12,
+        "fp": 11,
+        "tn": 13,
+        "fn": 0,
+        "decision_accuracy": 0.694444,
+        "support_precision": 0.521739,
+        "support_recall": 1.0,
+        "support_f1": 0.685714,
+        "false_positive_rate": 0.458333,
+        "false_discovery_rate": 0.478261,
+        "by_gold_label": {
+          "supported": {
+            "n": 12,
+            "accepted": 12,
+            "acceptance_rate": 1.0
+          },
+          "contradicted": {
+            "n": 12,
+            "accepted": 9,
+            "acceptance_rate": 0.75
+          },
+          "neutral": {
+            "n": 12,
+            "accepted": 2,
+            "acceptance_rate": 0.166667
+          }
+        },
+        "p50_latency_s": 1.2e-05,
+        "p95_latency_s": 2.5e-05
+      },
+      "results": [
+        {
+          "id": "Q01-supported",
+          "group_id": "Q01",
+          "gold": "supported",
+          "accepted": true,
+          "score": 0.6667,
+          "latency_s": 2.9542001357185654e-05
+        },
+        {
+          "id": "Q01-contradicted",
+          "group_id": "Q01",
+          "gold": "contradicted",
+          "accepted": true,
+          "score": 0.75,
+          "latency_s": 1.5499999790336005e-05
+        },
+        {
+          "id": "Q01-neutral",
+          "group_id": "Q01",
+          "gold": "neutral",
+          "accepted": true,
+          "score": 0.75,
+          "latency_s": 2.3167000108514912e-05
+        },
+        {
+          "id": "Q03-supported",
+          "group_id": "Q03",
+          "gold": "supported",
+          "accepted": true,
+          "score": 0.8,
+          "latency_s": 1.729199902911205e-05
+        },
+        {
+          "id": "Q03-contradicted",
+          "group_id": "Q03",
+          "gold": "contradicted",
+          "accepted": true,
+          "score": 0.5714,
+          "latency_s": 1.383299968438223e-05
+        },
+        {
+          "id": "Q03-neutral",
+          "group_id": "Q03",
+          "gold": "neutral",
+          "accepted": false,
+          "score": 0.3333,
+          "latency_s": 1.1916999937966466e-05
+        },
+        {
+          "id": "Q04-supported",
+          "group_id": "Q04",
+          "gold": "supported",
+          "accepted": true,
+          "score": 0.7143,
+          "latency_s": 2.887499977077823e-05
+        },
+        {
+          "id": "Q04-contradicted",
+          "group_id": "Q04",
+          "gold": "contradicted",
+          "accepted": true,
+          "score": 0.7143,
+          "latency_s": 1.4292001651483588e-05
+        },
+        {
+          "id": "Q04-neutral",
+          "group_id": "Q04",
+          "gold": "neutral",
+          "accepted": false,
+          "score": 0.2857,
+          "latency_s": 1.266699837287888e-05
+        },
+        {
+          "id": "Q05-supported",
+          "group_id": "Q05",
+          "gold": "supported",
+          "accepted": true,
+          "score": 0.5714,
+          "latency_s": 1.1624999388004653e-05
+        },
+        {
+          "id": "Q05-contradicted",
+          "group_id": "Q05",
+          "gold": "contradicted",
+          "accepted": true,
+          "score": 0.8333,
+          "latency_s": 1.045800127030816e-05
+        },
+        {
+          "id": "Q05-neutral",
+          "group_id": "Q05",
+          "gold": "neutral",
+          "accepted": false,
+          "score": 0.3333,
+          "latency_s": 9.291999958804809e-06
+        },
+        {
+          "id": "Q06-supported",
+          "group_id": "Q06",
+          "gold": "supported",
+          "accepted": true,
+          "score": 0.8182,
+          "latency_s": 1.3208000382292084e-05
+        },
+        {
+          "id": "Q06-contradicted",
+          "group_id": "Q06",
+          "gold": "contradicted",
+          "accepted": true,
+          "score": 0.625,
+          "latency_s": 1.129100019170437e-05
+        },
+        {
+          "id": "Q06-neutral",
+          "group_id": "Q06",
+          "gold": "neutral",
+          "accepted": false,
+          "score": 0.375,
+          "latency_s": 1.0959000064758584e-05
+        },
+        {
+          "id": "Q07-supported",
+          "group_id": "Q07",
+          "gold": "supported",
+          "accepted": true,
+          "score": 0.9091,
+          "latency_s": 1.712500124995131e-05
+        },
+        {
+          "id": "Q07-contradicted",
+          "group_id": "Q07",
+          "gold": "contradicted",
+          "accepted": true,
+          "score": 0.7692,
+          "latency_s": 1.199999860546086e-05
+        },
+        {
+          "id": "Q07-neutral",
+          "group_id": "Q07",
+          "gold": "neutral",
+          "accepted": false,
+          "score": 0.4,
+          "latency_s": 1.1125001037726179e-05
+        },
+        {
+          "id": "Q09-supported",
+          "group_id": "Q09",
+          "gold": "supported",
+          "accepted": true,
+          "score": 0.7692,
+          "latency_s": 1.3124999895808287e-05
+        },
+        {
+          "id": "Q09-contradicted",
+          "group_id": "Q09",
+          "gold": "contradicted",
+          "accepted": true,
+          "score": 0.7692,
+          "latency_s": 1.195900040329434e-05
+        },
+        {
+          "id": "Q09-neutral",
+          "group_id": "Q09",
+          "gold": "neutral",
+          "accepted": false,
+          "score": 0.2,
+          "latency_s": 1.0290999853168614e-05
+        },
+        {
+          "id": "Q16-supported",
+          "group_id": "Q16",
+          "gold": "supported",
+          "accepted": true,
+          "score": 0.875,
+          "latency_s": 1.1457999789854512e-05
+        },
+        {
+          "id": "Q16-contradicted",
+          "group_id": "Q16",
+          "gold": "contradicted",
+          "accepted": false,
+          "score": 0.4286,
+          "latency_s": 1.0584000847302377e-05
+        },
+        {
+          "id": "Q16-neutral",
+          "group_id": "Q16",
+          "gold": "neutral",
+          "accepted": false,
+          "score": 0.3333,
+          "latency_s": 1.0375000783824362e-05
+        },
+        {
+          "id": "Q19-supported",
+          "group_id": "Q19",
+          "gold": "supported",
+          "accepted": true,
+          "score": 0.7143,
+          "latency_s": 1.17090003186604e-05
+        },
+        {
+          "id": "Q19-contradicted",
+          "group_id": "Q19",
+          "gold": "contradicted",
+          "accepted": true,
+          "score": 0.8571,
+          "latency_s": 1.0791000022436492e-05
+        },
+        {
+          "id": "Q19-neutral",
+          "group_id": "Q19",
+          "gold": "neutral",
+          "accepted": false,
+          "score": 0.4286,
+          "latency_s": 1.0624999049468897e-05
+        },
+        {
+          "id": "Q21-supported",
+          "group_id": "Q21",
+          "gold": "supported",
+          "accepted": true,
+          "score": 0.75,
+          "latency_s": 9.082999895326793e-06
+        },
+        {
+          "id": "Q21-contradicted",
+          "group_id": "Q21",
+          "gold": "contradicted",
+          "accepted": true,
+          "score": 0.8333,
+          "latency_s": 9.04199987417087e-06
+        },
+        {
+          "id": "Q21-neutral",
+          "group_id": "Q21",
+          "gold": "neutral",
+          "accepted": false,
+          "score": 0.25,
+          "latency_s": 9.41700091061648e-06
+        },
+        {
+          "id": "Q23-supported",
+          "group_id": "Q23",
+          "gold": "supported",
+          "accepted": true,
+          "score": 0.625,
+          "latency_s": 1.2000000424450263e-05
+        },
+        {
+          "id": "Q23-contradicted",
+          "group_id": "Q23",
+          "gold": "contradicted",
+          "accepted": false,
+          "score": 0.5,
+          "latency_s": 1.133399928221479e-05
+        },
+        {
+          "id": "Q23-neutral",
+          "group_id": "Q23",
+          "gold": "neutral",
+          "accepted": false,
+          "score": 0.4,
+          "latency_s": 1.2791000699508004e-05
+        },
+        {
+          "id": "Q25-supported",
+          "group_id": "Q25",
+          "gold": "supported",
+          "accepted": true,
+          "score": 0.6364,
+          "latency_s": 1.5208999684546143e-05
+        },
+        {
+          "id": "Q25-contradicted",
+          "group_id": "Q25",
+          "gold": "contradicted",
+          "accepted": false,
+          "score": 0.4615,
+          "latency_s": 2.2000000171829015e-05
+        },
+        {
+          "id": "Q25-neutral",
+          "group_id": "Q25",
+          "gold": "neutral",
+          "accepted": true,
+          "score": 0.625,
+          "latency_s": 1.1958998584304936e-05
+        }
+      ]
+    }
+  }
+}

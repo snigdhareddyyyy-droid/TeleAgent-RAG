@@ -1,0 +1,354 @@
+{
+  "schema_version": 1,
+  "description": "Manually curated single-claim triplets against normalized excerpts from existing reference metadata. Labels concern the supplied premise only, not general telecom truth. Constructed without verifier predictions; small controlled regression set, not a representative test set.",
+  "groups": [
+    {
+      "id": "Q01",
+      "evidence": {
+        "text": "The UE AS context is stored in NG-RAN and the UE",
+        "doc": "ts_138300v170000p",
+        "section_id": "58",
+        "metadata_row": 6761
+      },
+      "claims": [
+        {
+          "id": "Q01-supported",
+          "claim": "Both the NG-RAN and the UE store the UE AS context.",
+          "gold": "supported",
+          "reason": "The excerpt explicitly names both storage locations."
+        },
+        {
+          "id": "Q01-contradicted",
+          "claim": "The UE AS context is stored exclusively in the UE.",
+          "gold": "contradicted",
+          "reason": "Exclusively in the UE conflicts with storage in NG-RAN as well."
+        },
+        {
+          "id": "Q01-neutral",
+          "claim": "The UE AS context is encrypted in the NG-RAN.",
+          "gold": "neutral",
+          "reason": "The storage locations establish nothing about encryption."
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "evidence": {
+        "text": "The gNB-CU-CP terminates the E1 interface connected with the gNB-CU-UP and the F1-C interface connected with the gNB-DU.",
+        "doc": "ts_138401_rel17",
+        "section_id": "10",
+        "metadata_row": 17284
+      },
+      "claims": [
+        {
+          "id": "Q03-supported",
+          "claim": "The F1-C interface connects the gNB-CU-CP with the gNB-DU.",
+          "gold": "supported",
+          "reason": "These are the endpoints explicitly described."
+        },
+        {
+          "id": "Q03-contradicted",
+          "claim": "The F1-C interface does not connect the gNB-CU-CP with the gNB-DU.",
+          "gold": "contradicted",
+          "reason": "The excerpt explicitly describes this connection."
+        },
+        {
+          "id": "Q03-neutral",
+          "claim": "The F1-C interface uses SCTP for transport.",
+          "gold": "neutral",
+          "reason": "The transport protocol is not specified in the excerpt."
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "evidence": {
+        "text": "In the time domain, an SS/PBCH block consists of 4 OFDM symbols, numbered in increasing order from 0 to 3 within the SS/PBCH block",
+        "doc": "ts_138211_rel17",
+        "section_id": "7.4.3.1",
+        "metadata_row": 586
+      },
+      "claims": [
+        {
+          "id": "Q04-supported",
+          "claim": "An SS/PBCH block spans four OFDM symbols in time.",
+          "gold": "supported",
+          "reason": "Four time-domain OFDM symbols are explicitly stated."
+        },
+        {
+          "id": "Q04-contradicted",
+          "claim": "An SS/PBCH block spans five OFDM symbols in time.",
+          "gold": "contradicted",
+          "reason": "Five conflicts with the specified four symbols."
+        },
+        {
+          "id": "Q04-neutral",
+          "claim": "An SS/PBCH block spans 240 contiguous subcarriers in frequency.",
+          "gold": "neutral",
+          "reason": "The excerpt gives time-domain structure only."
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "evidence": {
+        "text": "The RRCReject message is used to reject an RRC connection establishment or an RRC connection resumption.",
+        "doc": "ts_138331v170100p",
+        "section_id": "376",
+        "metadata_row": 12467
+      },
+      "claims": [
+        {
+          "id": "Q05-supported",
+          "claim": "RRCReject can reject a request to resume an RRC connection.",
+          "gold": "supported",
+          "reason": "The excerpt explicitly includes connection resumption."
+        },
+        {
+          "id": "Q05-contradicted",
+          "claim": "RRCReject cannot reject an RRC connection resumption.",
+          "gold": "contradicted",
+          "reason": "The excerpt explicitly permits rejecting resumption."
+        },
+        {
+          "id": "Q05-neutral",
+          "claim": "RRCReject is transmitted on SRB0.",
+          "gold": "neutral",
+          "reason": "The excerpt does not identify a signalling radio bearer."
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "evidence": {
+        "text": "An RLC entity can be configured to perform data transfer in one of the following three modes: Transparent Mode (TM), Unacknowledged Mode (UM) or Acknowledged Mode (AM).",
+        "doc": "ts_138322_rel17",
+        "section_id": "8",
+        "metadata_row": 10087
+      },
+      "claims": [
+        {
+          "id": "Q06-supported",
+          "claim": "Transparent, unacknowledged and acknowledged modes are the three RLC data transfer modes.",
+          "gold": "supported",
+          "reason": "All three modes and the count are specified."
+        },
+        {
+          "id": "Q06-contradicted",
+          "claim": "An RLC entity has exactly four data transfer modes.",
+          "gold": "contradicted",
+          "reason": "Exactly four conflicts with the specified three."
+        },
+        {
+          "id": "Q06-neutral",
+          "claim": "Unacknowledged Mode uses a twelve-bit RLC sequence number.",
+          "gold": "neutral",
+          "reason": "The excerpt does not specify sequence number length."
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "evidence": {
+        "text": "t-Reassembly This timer is used by the receiving side of an AM RLC entity and receiving UM RLC entity in order to detect loss of RLC PDUs at lower layer",
+        "doc": "ts_138322_rel17",
+        "section_id": "7.3",
+        "metadata_row": 10261
+      },
+      "claims": [
+        {
+          "id": "Q07-supported",
+          "claim": "The receiving RLC entity uses t-Reassembly to detect lower-layer loss of RLC PDUs.",
+          "gold": "supported",
+          "reason": "The purpose and receiving side are explicitly identified."
+        },
+        {
+          "id": "Q07-contradicted",
+          "claim": "The receiving RLC entity does not use t-Reassembly to detect lower-layer loss of RLC PDUs.",
+          "gold": "contradicted",
+          "reason": "This negates the stated purpose."
+        },
+        {
+          "id": "Q07-neutral",
+          "claim": "The configured duration of t-Reassembly is 35 milliseconds.",
+          "gold": "neutral",
+          "reason": "No configured timer duration is given."
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "evidence": {
+        "text": "The purpose of the NG Setup procedure is to exchange application level data needed for the NG-RAN node and the AMF to correctly interoperate on the NG-C interface.",
+        "doc": "ts_138413_rel17",
+        "section_id": "8.7.1.1",
+        "metadata_row": 18808
+      },
+      "claims": [
+        {
+          "id": "Q09-supported",
+          "claim": "NG Setup exchanges application-level data for interoperability between the NG-RAN node and AMF.",
+          "gold": "supported",
+          "reason": "The statement paraphrases the stated purpose."
+        },
+        {
+          "id": "Q09-contradicted",
+          "claim": "NG Setup does not exchange application-level data between the NG-RAN node and AMF.",
+          "gold": "contradicted",
+          "reason": "It explicitly does exchange that data."
+        },
+        {
+          "id": "Q09-neutral",
+          "claim": "NG Setup uses non-UE-associated signalling.",
+          "gold": "neutral",
+          "reason": "The supplied excerpt does not specify signalling association."
+        }
+      ]
+    },
+    {
+      "id": "Q16",
+      "evidence": {
+        "text": "gNB Distributed Unit (gNB-DU): a logical node hosting RLC, MAC and PHY layers of the gNB or en-gNB, and its operation is partly controlled by gNB-CU.",
+        "doc": "ts_138401_rel17",
+        "section_id": "10",
+        "metadata_row": 17284
+      },
+      "claims": [
+        {
+          "id": "Q16-supported",
+          "claim": "The gNB-DU hosts the RLC, MAC and PHY layers.",
+          "gold": "supported",
+          "reason": "The three layers are explicitly named."
+        },
+        {
+          "id": "Q16-contradicted",
+          "claim": "The gNB-DU does not host the PHY layer.",
+          "gold": "contradicted",
+          "reason": "PHY is explicitly included."
+        },
+        {
+          "id": "Q16-neutral",
+          "claim": "The gNB-DU runs on dedicated physical hardware.",
+          "gold": "neutral",
+          "reason": "The excerpt defines a logical node without specifying physical deployment."
+        }
+      ]
+    },
+    {
+      "id": "Q19",
+      "evidence": {
+        "text": "In the frequency domain, an SS/PBCH block consists of 240 contiguous subcarriers with the subcarriers numbered in increasing order from 0 to 239 within the SS/PBCH block.",
+        "doc": "ts_138211_rel17",
+        "section_id": "7.4.3.1",
+        "metadata_row": 586
+      },
+      "claims": [
+        {
+          "id": "Q19-supported",
+          "claim": "An SS/PBCH block contains 240 adjacent subcarriers in frequency.",
+          "gold": "supported",
+          "reason": "The excerpt states 240 contiguous subcarriers."
+        },
+        {
+          "id": "Q19-contradicted",
+          "claim": "An SS/PBCH block contains 239 contiguous subcarriers in frequency.",
+          "gold": "contradicted",
+          "reason": "239 is the last index, not the number of subcarriers."
+        },
+        {
+          "id": "Q19-neutral",
+          "claim": "An SS/PBCH block consists of four OFDM symbols in time.",
+          "gold": "neutral",
+          "reason": "The excerpt describes the frequency domain, not time-domain extent."
+        }
+      ]
+    },
+    {
+      "id": "Q21",
+      "evidence": {
+        "text": "SCI format 2-C can be used only for unicast.",
+        "doc": "ts_138212_rel17",
+        "section_id": "8.4.1.3",
+        "metadata_row": 2029
+      },
+      "claims": [
+        {
+          "id": "Q21-supported",
+          "claim": "SCI format 2-C is restricted to unicast.",
+          "gold": "supported",
+          "reason": "Only unicast is explicitly permitted."
+        },
+        {
+          "id": "Q21-contradicted",
+          "claim": "SCI format 2-C can be used for broadcast.",
+          "gold": "contradicted",
+          "reason": "Broadcast conflicts with only unicast."
+        },
+        {
+          "id": "Q21-neutral",
+          "claim": "SCI format 2-C contains a four-bit HARQ process number.",
+          "gold": "neutral",
+          "reason": "The excerpt does not describe individual fields."
+        }
+      ]
+    },
+    {
+      "id": "Q23",
+      "evidence": {
+        "text": "t-StatusProhibit This timer is used by the receiving side of an AM RLC entity in order to prohibit transmission of a STATUS PDU",
+        "doc": "ts_138322_rel17",
+        "section_id": "7.3",
+        "metadata_row": 10261
+      },
+      "claims": [
+        {
+          "id": "Q23-supported",
+          "claim": "An AM RLC receiver uses t-StatusProhibit to prevent transmission of a STATUS PDU.",
+          "gold": "supported",
+          "reason": "The excerpt specifies this receiving-side function."
+        },
+        {
+          "id": "Q23-contradicted",
+          "claim": "The AM RLC receiver uses t-StatusProhibit to permit unrestricted transmission of STATUS PDUs.",
+          "gold": "contradicted",
+          "reason": "Unrestricted transmission conflicts with the timer's prohibition function."
+        },
+        {
+          "id": "Q23-neutral",
+          "claim": "The configured duration of t-StatusProhibit is 20 milliseconds.",
+          "gold": "neutral",
+          "reason": "The timer's permitted duration is not included."
+        }
+      ]
+    },
+    {
+      "id": "Q25",
+      "evidence": {
+        "text": "The SL UE can support inter-UE coordination (IUC) in Mode 2, whereby a UE-A sends information about resources to UE-B, which UE-B then uses for resource (re)selection.",
+        "doc": "ts_138300v170000p",
+        "section_id": "16.9.8",
+        "metadata_row": 7747
+      },
+      "claims": [
+        {
+          "id": "Q25-supported",
+          "claim": "In sidelink Mode 2, UE-B uses the resource information received from UE-A for resource selection or reselection.",
+          "gold": "supported",
+          "reason": "The excerpt explicitly specifies the receiving UE's use."
+        },
+        {
+          "id": "Q25-contradicted",
+          "claim": "In sidelink Mode 2, UE-B does not use the resource information received from UE-A for resource selection or reselection.",
+          "gold": "contradicted",
+          "reason": "This denies the explicitly described use."
+        },
+        {
+          "id": "Q25-neutral",
+          "claim": "UE-A sends the Mode 2 coordination information using SCI format 2-C.",
+          "gold": "neutral",
+          "reason": "The excerpt does not specify the signalling format."
+        }
+      ]
+    }
+  ]
+}

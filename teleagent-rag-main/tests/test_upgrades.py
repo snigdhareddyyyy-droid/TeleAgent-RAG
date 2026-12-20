@@ -338,3 +338,27 @@ def test_memory_filters_answers_at_read_time():
     assert "verified " + "x" * 192 not in context
     assert "ungrounded answer" not in context and "old question 2" not in context
     assert len(memory) == 5 and memory.turns[-1].answer == "ungrounded answer"
+
+
+def test_generation_verification_and_public_sources_share_prompt_excerpts():
+    chunks = [passage("Unrelated filler. " * 70 + "T304 expiry initiates recovery.")
+              for _ in range(5)]
+    for i, chunk in enumerate(chunks):
+        chunk["chunk_id"] = str(i)
+        chunk["relevance"] = .9
+    rag, history = pipeline([chunks])
+    verified = []
+
+    def verify(answer, evidence, **kwargs):
+        verified.extend(evidence)
+        return {"is_faithful": True, "needs_retrieval": False, "score": 1.0}
+
+    rag.verification_agent.verify = verify
+    result = rag.query("What happens on T304 expiry?")
+    generated = next(step[2] for step in history if step[0] == "generation")
+    assert generated == verified
+    assert len(generated) == len(result.sources) == 4
+    assert [chunk["text"] for chunk in generated] == [source["text"] for source in result.sources]
+    assert all("T304 expiry initiates recovery." in chunk["text"] for chunk in generated)
+    assert all(len(chunk["text"]) <= 600 for chunk in generated)
+    assert len(chunks[0]["text"]) > 600

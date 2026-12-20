@@ -18,6 +18,7 @@ from .ingestion.embedder import Embedder
 from .ingestion.indexer import VectorStore
 from .ingestion.keyword_index import chunk_id, tokenize
 from .memory.conversation import ConversationMemory
+from .context_window import select_context_chunks
 
 
 @dataclass
@@ -43,6 +44,7 @@ class RAGState(TypedDict, total=False):
     search_query: str
     intent: str
     chunks: List[Dict]
+    prompt_chunks: List[Dict]
     abbreviation: Optional[tuple]
     definition_found: bool
     relevance: Optional[float]
@@ -303,10 +305,15 @@ class TeleAgentRAG:
             draft = self.generation_agent.complete(system, user, max_new_tokens=384)
         else:
             feedback = self._verification_feedback(state.get("verification", {}))
+            prompt_chunks = select_context_chunks(
+                state["chunks"], state["question"],
+            )
             draft = self.generation_agent.generate(
-                state["question"], state["chunks"], intent=state["intent"],
+                state["question"], prompt_chunks, intent=state["intent"],
                 conversation_context=state["conversation_context"], verification_feedback=feedback,
             )
+            return {"draft": draft, "attempts": state["attempts"] + 1,
+                    "prompt_chunks": prompt_chunks}
         return {"draft": draft, "attempts": state["attempts"] + 1}
 
     @staticmethod
@@ -332,7 +339,7 @@ class TeleAgentRAG:
 
     def _verify(self, state: RAGState) -> RAGState:
         return {"verification": self.verification_agent.verify(
-            state["draft"], state["chunks"], threshold=self.threshold
+            state["draft"], state.get("prompt_chunks", state["chunks"]), threshold=self.threshold
         )}
 
     def _after_verification(self, state: RAGState) -> str:
@@ -398,7 +405,9 @@ class TeleAgentRAG:
         relevance = state["relevance"]
         grounded = relevance is not None and relevance >= self.relevance_gate
         result = RAGResult(
-            question=question, answer=answer, sources=self._format_sources(state["chunks"]),
+            question=question, answer=answer, sources=self._format_sources(
+                state.get("prompt_chunks", state["chunks"]), full_text="prompt_chunks" in state,
+            ),
             verification=verification, attempts=state["attempts"], faithful=faithful,
             parsed_query=state["parsed_query"], latency=time.perf_counter() - started,
             relevance=relevance or 0.0,
@@ -407,13 +416,13 @@ class TeleAgentRAG:
         self.memory.add_turn(question, answer, result.sources, faithful)
         return result
 
-    def _format_sources(self, chunks: List[Dict]) -> List[Dict]:
+    def _format_sources(self, chunks: List[Dict], *, full_text: bool = False) -> List[Dict]:
         """Keep citation positions aligned with the public source list."""
         out = []
         for chunk in chunks:
             text = chunk["text"]
             out.append({
-                "text": (text[:200] + "...") if len(text) > 200 else text,
+                "text": text if full_text or len(text) <= 200 else text[:200] + "...",
                 "section_id": chunk.get("section_id", ""),
                 "doc": chunk.get("doc", ""),
                 "distance": chunk.get("distance", 0),

@@ -79,7 +79,7 @@ def paired_case(rag, item, reference, base_first):
                 chunks = rag.retrieval_agent.retrieve(
                     query, top_k=rag.top_k, keyword_query=question, broaden=True
                 ) or chunks
-            context = rag.generation_agent._build_context(chunks, max_chunks=4, char_budget=500)
+            context = rag.generation_agent._build_context(chunks, max_chunks=4, char_budget=500, query=question)
         row[arm], row[arm + "_raw"] = answer(rag.generation_agent, item, context if arm == "rag" else "")
         row[arm + "_s"] = round(perf_counter() - start, 4)
     row["retrieved"] = [int(c["index"]) for c in chunks]

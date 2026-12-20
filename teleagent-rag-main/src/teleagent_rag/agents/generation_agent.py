@@ -10,6 +10,7 @@ import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
 
 from ..prompt_format import build_prompt
+from ..context_window import format_context, select_context_chunks
 
 
 class GenerationAgent:
@@ -115,21 +116,16 @@ class GenerationAgent:
     PROMPT_CHUNKS = 4
 
     def _build_context(self, context_chunks: list, max_chunks: int = PROMPT_CHUNKS,
-                       char_budget: int = 600) -> str:
-        parts = []
-        for i, chunk in enumerate(context_chunks[:max_chunks]):
-            sec = chunk.get("section_id", "")
-            doc = chunk.get("doc", "")
-            tag = f"{doc} {sec}".strip()
-            header = f"[Source {i+1}]" + (f" ({tag})" if tag else "")
-            parts.append(f"{header}\n{chunk['text'][:char_budget].strip()}")
-        return "\n\n".join(parts)
+                       char_budget: int = 600, *, query: str = "") -> str:
+        return format_context(select_context_chunks(
+            context_chunks, query, max_chunks=max_chunks, char_budget=char_budget,
+        ))
 
     def generate(self, query: str, context_chunks: list,
                  max_new_tokens: int = 256, intent: str = "general", *,
                  conversation_context: str = "", verification_feedback: str = "") -> str:
         """Generate an answer from the question and the retrieved evidence."""
-        context = self._build_context(context_chunks)
+        context = self._build_context(context_chunks, query=query)
         user_msg = (
             f"Context from 3GPP specifications:\n{context}\n\n"
             f"Question: {query}"
@@ -150,7 +146,7 @@ class GenerationAgent:
             "Use timer names, message names, and clause numbers only when they are in the "
             "question or excerpts. Do not quote an excerpt or write an answer."
         )
-        passages = self._build_context(chunks, max_chunks=3, char_budget=400)
+        passages = self._build_context(chunks, max_chunks=3, char_budget=400, query=question)
         user = (f"Retrieved excerpts:\n{passages}\n\nOriginal question: {question}\n\n"
                 "Search keywords for the unanswered part (or null):")
         return self.complete(system, user, max_new_tokens=40,
@@ -198,7 +194,7 @@ class GenerationAgent:
         """
         opts = "\n".join(f"{i+1}. {opt}" for i, opt in enumerate(options))
         if context_chunks:
-            context = self._build_context(context_chunks, max_chunks=4, char_budget=500)
+            context = self._build_context(context_chunks, max_chunks=4, char_budget=500, query=question)
             user_msg = (
                 f"Context from 3GPP specifications:\n{context}\n\n"
                 f"Question: {question}\n\nOptions:\n{opts}"

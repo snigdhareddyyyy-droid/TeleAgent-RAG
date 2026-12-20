@@ -15,7 +15,7 @@ The first command writes a fresh run under `data/results/local/`. Use `paired` o
 - Take the first 50 as a random slice. Add eight distinct, purposefully selected questions from the remaining 450 to increase coverage. Keep the 50-question estimate separate from the enriched 58-question pilot. Both are small.
 - Before inference, check for positive evidence in `data/faiss_indexes/main_meta.json`. The [scope manifest](../data/evaluation/scope.csv) lists 11 supported items, including three from the random slice. Other rows are outside the confirmed set. Absence from this list does not prove absence of a supporting clause. The separate Standards specifications group uses the original dataset category and includes other releases and IEEE standards.
 - Each manifest row gives the original TeleQnA ID, spec and clause or page, zero-based metadata row and a literal evidence fragment. Some extracted section IDs are page numbers. The runner checks the document and fragment before scoring. Within each result, `retrieved` lists metadata row numbers in rank order.
-- Both arms use the same loaded 3B NF4 model, LoRA, system prompt, question, options and greedy eight-token cap. Alternate which arm goes first. Only the RAG arm adds context. It uses the expanded dense query, original BM25 query, RRF, 15+5 policy and at most 20 reranker candidates. Below 0.50, widen once without the router reservation. Keep five results and show the first four truncated to 500 characters each. There is no relevance-based switch to closed-book in this comparison.
+- Both arms use the same loaded 3B NF4 model, LoRA, system prompt, question, options and greedy eight-token cap. Alternate which arm goes first. Only the RAG arm adds context. It uses the expanded dense query, original BM25 query, RRF, 15+5 policy and at most 20 reranker candidates. Below 0.50, widen once without the router reservation. Keep five results and show the first four within 500 characters each. The archived pilot used prefixes; new runs select query-aware contiguous windows. There is no relevance-based switch to closed-book in this comparison.
 - A leading in-range number or `Option N:` selects a choice. Invalid responses count as errors. The JSON retains the raw completions. This tests retrieval with a fixed MCQ prompt. Planning, conversation, verification and open-ended generation retries are excluded.
 - Wins and losses count questions where only one arm was right, from the RAG perspective. The literal anchor flags diagnose whether a reference fragment survived retrieval and prompt truncation. Equivalent passages can use different wording. Inspect the excerpts before attributing an error to retrieval or generation.
 
@@ -26,7 +26,7 @@ The [25 cases](../data/evaluation/short_answers.csv) are AI-curated from the ind
 Each case calls `query(use_memory=False)` with the same request for one short sentence and a numbered citation. The normal graph, similarity verifier, optional planner and three-draft limit remain enabled. Score the returned text independently of the runtime verification flag.
 
 1. **Correct** requires the requested fact, including all requested components, with no material error affecting that fact. Accept equivalent terminology. Score source attribution separately from factual content. A refusal, omission or contradiction fails.
-2. **Supported** requires explicit valid `[Source N]` references whose returned source previews support the requested fact. Ancillary details are outside this citation metric. A missing or out-of-range citation, a merely topical match or an excerpt too short to verify the claim fails. Grade this separately from correctness. This strict measure assesses the evidence visible through the public source list, which truncates each passage to 200 characters. A full document may contain additional support.
+2. **Supported** requires explicit valid `[Source N]` references whose returned source previews support the requested fact. Ancillary details are outside this citation metric. A missing or out-of-range citation, a merely topical match or an excerpt too short to verify the claim fails. Grade this separately from correctness. This strict measure assesses the evidence visible through the public source list. The archived pilot truncated each passage to 200 characters; new ordinary QA runs return the actual prompt excerpts (up to 600 characters) and verify those same excerpts. A full document may contain additional support.
 3. Record the reason for each decision. Report counts over all questions, along with how many have valid citation numbers and how many pass both checks. Keep the similarity pass flag for error analysis only.
 
 ## Timing
@@ -50,3 +50,17 @@ The two in-scope gains were the sidelink physical channel (4933) and the later-e
 The [short-answer run](../data/results/pilot/short_answers.json) illustrates a separate limitation. All 25 final drafts passed the runtime similarity check, including Q14, which denied that RRCRelease can suspend a connection. The benchmark reference in TS 38.331 clause 6.2.2 explicitly permits suspension. Q15 named E1 correctly but cited source 5, whose preview omitted the evidence available in sources 1 and 2. Q19 and Q20 gave correct clause references in prose, which do not qualify as bracketed source links.
 
 During most of the paired run an earlier interactive TeleAgent session was also loaded. It was closed near the end of that run, before short answers began. The model was already warm from the MCQs when short answers started. No claim about isolated GPU throughput or peak memory is inferred from these timings.
+
+## Model-free context-window audit
+
+```bash
+PYTHONPATH=src python -m teleagent_rag.evaluation.context_audit
+```
+
+With the existing 25 short-answer reference rows and a fixed 600-character
+budget, the prefix exposed 18 reference anchors; query-aware windows exposed
+23 (six gains and one loss). Selection uses the question and passage only;
+the reference anchor is used solely for measurement. This is an oracle-source
+visibility audit, not a retrieval or answer-accuracy benchmark. It does not
+establish that the reference passage is retrieved, or that the model uses it.
+The archived pilot is unchanged.

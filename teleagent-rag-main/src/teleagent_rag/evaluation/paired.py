@@ -51,11 +51,18 @@ def sample_questions(scope):
     return sample + [pool[key] for key in scope if key not in ids]
 
 
-def answer(agent, item, context=""):
+def answer(agent, item, context="", *, mode="free"):
     options = "\n".join(f"{i}. {value}" for i, value in enumerate(item["options"], 1))
     prompt = f"Question: {item['question']}\n\nOptions:\n{options}\n\nAnswer (number only):"
     if context:
         prompt = f"Context from 3GPP specifications:\n{context}\n\n{prompt}"
+    if mode == "constrained":
+        raw = agent.complete_choice(SYSTEM, prompt, len(item["options"]))
+        if raw.strip() in {str(i) for i in range(1, len(item["options"]) + 1)}:
+            return int(raw.strip()), raw
+        raise RuntimeError(f"Constrained generation produced invalid option: {raw!r}")
+    if mode != "free":
+        raise ValueError(f"Unknown answer mode: {mode}")
     raw = agent.complete(SYSTEM, prompt, max_new_tokens=8)
     choice = re.match(r"(?:option\s*)?(\d+)(?=$|[.):])", raw.strip(), re.I)
     if choice and 1 <= int(choice[1]) <= len(item["options"]):

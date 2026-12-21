@@ -191,8 +191,8 @@ that the historical model never saw them.
 
 The runner loads the generation model once and uses PEFT's
 `disable_adapter()` context manager for the base arms. The tokenizer,
-inference precision, prompt template, greedy decoding and 8-token answer
-budget remain constant. Retrieval is performed independently of the model
+inference precision, prompt template and decoding protocol remain constant
+within a run. Retrieval is performed independently of the model
 arm, including at most one existing low-relevance broadening retry. Both RAG
 arms receive exactly the same query-aware excerpts (up to four, 500
 characters each). It records the context hash, source IDs and reference
@@ -204,8 +204,8 @@ Run a two-question smoke test on Apple Silicon (cached generation weights):
 
 ```bash
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src python -m teleagent_rag.evaluation.adapter_ablation \
-  --device mps --variant keyword --limit 2 \
-  --out data/results/local/adapter_smoke.json
+  --device mps --variant keyword --limit 2 --answer-mode constrained \
+  --out data/results/local/adapter_constrained_smoke.json
 ```
 
 Prepare the full hybrid evidence without loading the generation model:
@@ -223,7 +223,7 @@ falling back. Then reuse the frozen context for the full evaluation:
 ```bash
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src python -m teleagent_rag.evaluation.adapter_ablation \
   --device mps --contexts-in data/results/local/adapter_hybrid_contexts.json \
-  --out data/results/local/adapter_ablation.json
+  --answer-mode constrained --out data/results/local/adapter_ablation.json
 ```
 
 Omit the device override for automatic device selection on other hardware.
@@ -264,3 +264,20 @@ truncated text and answers containing multiple options. These are not
 representative accuracy measurements and cannot establish a fine-tuning
 or RAG benefit. Preserve the report as a compatibility test, not a full
 evaluation.
+
+
+### Constrained MCQ scoring
+
+The original strict free-output protocol remains available as
+`--answer-mode free` (the default, eight generated tokens). For a comparison
+of MCQ selection ability rather than answer-format compliance, explicitly
+choose `--answer-mode constrained`. All arms receive the same assistant
+prefix `Option ` and greedily generate exactly one token restricted to the
+valid option digits. The tokenizer must represent each digit as a distinct
+single token; otherwise the run fails. No arbitrary default answer is used.
+
+This is forced-choice accuracy, not free-form answer accuracy or evidence
+faithfulness. Reports record the selected protocol, generation budget and
+thread environment. Do not compare its scores directly with the earlier
+free-generation smoke or paired pilot. First run the two-question constrained
+smoke test above, then evaluate the complete frozen sample.

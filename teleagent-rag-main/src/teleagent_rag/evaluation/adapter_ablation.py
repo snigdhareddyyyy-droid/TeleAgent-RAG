@@ -5,6 +5,7 @@ from contextlib import nullcontext
 import gc
 import hashlib
 import json
+import os
 from pathlib import Path
 from time import perf_counter
 
@@ -81,15 +82,15 @@ def validate_contexts(items, contexts):
             raise ValueError(f"Context hash mismatch for {row['id']}")
 
 
-def _predict(agent, item, context, arm):
+def _predict(agent, item, context, arm, answer_mode):
     adapter_enabled, use_rag = ARMS[arm]
     # PEFT's context manager disables and then restores the adapter, avoiding a
     # second copy of the base model and keeping tokenizer and dtype identical.
     with nullcontext() if adapter_enabled else agent.model.disable_adapter():
-        return answer(agent, item, context if use_rag else "")
+        return answer(agent, item, context if use_rag else "", mode=answer_mode)
 
 
-def evaluate(items, contexts, agent, *, warmup=1, clock=perf_counter):
+def evaluate(items, contexts, agent, *, warmup=1, clock=perf_counter, answer_mode="free"):
     if not items or warmup < 0:
         raise ValueError("Expected nonempty items and nonnegative warmup")
     validate_contexts(items, contexts)
@@ -100,7 +101,7 @@ def evaluate(items, contexts, agent, *, warmup=1, clock=perf_counter):
     names = list(ARMS)
     for item, row in zip(items[:warmup], contexts[:warmup]):
         for arm in names:
-            _predict(agent, item, row["context"], arm)
+            _predict(agent, item, row["context"], arm, answer_mode)
 
     rows = []
     for i, (item, frozen) in enumerate(zip(items, contexts)):
@@ -111,7 +112,7 @@ def evaluate(items, contexts, agent, *, warmup=1, clock=perf_counter):
         offset = i % len(names)
         for arm in names[offset:] + names[:offset]:
             start = clock()
-            prediction, raw = _predict(agent, item, frozen["context"], arm)
+            prediction, raw = _predict(agent, item, frozen["context"], arm, answer_mode)
             row["arms"][arm] = {
                 "prediction": prediction, "raw": raw,
                 "generation_s": round(clock() - start, 6),
@@ -179,6 +180,8 @@ def main():
     parser.add_argument("--limit", type=int, help="Use a prefix for a smoke run, not the full benchmark")
     parser.add_argument("--device", default=None, help="Generation device override")
     parser.add_argument("--warmup", type=int, default=1)
+    parser.add_argument("--answer-mode", choices=("free", "constrained"), default="free",
+                        help="Strict free output (8 tokens) or one-token valid option selection")
     context_group = parser.add_mutually_exclusive_group()
     context_group.add_argument("--contexts-in", type=Path, help="Reuse exactly these frozen excerpts")
     context_group.add_argument("--contexts-out", type=Path, help="Save retrieved excerpts for later reuse")
@@ -262,7 +265,7 @@ def main():
         load_in_4bit=model.get("quantization", "int4") in {"int4", "nf4"},
         adapter_path=str(adapter_path),
     )
-    rows = evaluate(items, contexts, agent, warmup=args.warmup)
+    rows = evaluate(items, contexts, agent, warmup=args.warmup, answer_mode=args.answer_mode)
     groups = {"overall": rows, "random_50": [r for r in rows if r["random_50"]],
               "in_scope": [r for r in rows if r["in_scope"]],
               "standards": [r for r in rows if r["category"] == "Standards specifications"]}
@@ -271,7 +274,11 @@ def main():
         "full_sample": len(items) == len(all_items), "base_model": model["name"],
         "adapter_config_sha256": file_sha256(adapter_path / "adapter_config.json"),
         "adapter_weights_sha256": adapter_hash, "device": agent.device,
-        "generation_precision": agent.precision, "max_new_tokens": 8,
+        "generation_precision": agent.precision,
+        "answer_mode": args.answer_mode,
+        "thread_environment": {key: os.environ.get(key) for key in
+                               ("OMP_NUM_THREADS", "MKL_NUM_THREADS")},
+        "max_new_tokens": 1 if args.answer_mode == "constrained" else 8,
         "warmup_cases_per_arm": min(args.warmup, len(items)),
         "context_manifest": {key: value for key, value in frozen.items() if key != "contexts"},
         "summary": {name: summarize(group) for name, group in groups.items() if group},

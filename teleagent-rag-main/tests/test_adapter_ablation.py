@@ -119,3 +119,64 @@ def test_adapter_is_restored_even_on_inference_error():
     with pytest.raises(RuntimeError, match="test failure"):
         evaluate([item], [frozen(item)], SimpleNamespace(model=model, complete=fail), warmup=0)
     assert model.enabled
+
+
+def test_constrained_mode_same_protocol_across_four_arms():
+    from teleagent_rag.evaluation.paired import answer
+    model = FakeModel()
+    calls = []
+
+    def complete_choice(system, prompt, option_count):
+        calls.append((model.enabled, "exact retrieved excerpt" in prompt, option_count))
+        return "2" if not model.enabled else "1"
+
+    agent = SimpleNamespace(model=model, complete_choice=complete_choice)
+    item = case("one")
+    rows = evaluate([item], [frozen(item)], agent, warmup=0, answer_mode="constrained")
+    assert calls == [(adapter, rag, 2) for adapter, rag in ARMS.values()]
+    assert [rows[0]["arms"][arm]["prediction"] for arm in ARMS] == [2, 1, 2, 1]
+    assert model.enabled
+
+    agent.complete_choice = lambda *args: "1 and 2"
+    with pytest.raises(RuntimeError, match="invalid option"):
+        answer(agent, item, mode="constrained")
+
+
+def test_choice_generation_restricts_single_token_to_option_numbers():
+    import torch
+    from teleagent_rag.agents.generation_agent import GenerationAgent
+
+    class Inputs(dict):
+        def to(self, device):
+            return self
+
+    class Tokenizer:
+        pad_token_id = 0
+
+        def encode(self, digit, add_special_tokens=False):
+            return [int(digit) + 10]
+
+        def decode(self, tokens, **kwargs):
+            return str(int(tokens[0]) - 10)
+
+        def __call__(self, text, **kwargs):
+            assert text.endswith("Option ")
+            return Inputs(input_ids=torch.tensor([[1, 2, 3]]))
+
+    def generate(**kwargs):
+        assert kwargs["max_new_tokens"] == 1
+        assert kwargs["do_sample"] is False
+        allowed = kwargs["prefix_allowed_tokens_fn"](0, kwargs["input_ids"][0])
+        assert allowed == [11, 12, 13]
+        return torch.tensor([[1, 2, 3, 12]])
+
+    agent = GenerationAgent.__new__(GenerationAgent)
+    agent.tokenizer = Tokenizer()
+    agent.model = SimpleNamespace(device="cpu", generate=generate)
+    agent._eot_ids = [0]
+    assert agent.complete_choice("system", "question", 3) == "2"
+    with pytest.raises(ValueError, match="1 to 9"):
+        agent.complete_choice("system", "question", 10)
+    agent.tokenizer.encode = lambda *args, **kwargs: [11, 12]
+    with pytest.raises(ValueError, match="single unambiguous"):
+        agent.complete_choice("system", "question", 3)

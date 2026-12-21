@@ -157,7 +157,7 @@ class GenerationAgent:
 
     def complete(self, system: str, user: str, max_new_tokens: int,
                  *, repetition_penalty: float = 1.0, assistant_prefix: str = "",
-                 stop_at: str = "") -> str:
+                 stop_at: str = "", allowed_token_ids=None) -> str:
         """Run a bounded deterministic completion with the shared Tele-Llama."""
         prompt = build_prompt(system, user) + assistant_prefix
         enc = self.tokenizer(prompt, return_tensors="pt",
@@ -166,6 +166,11 @@ class GenerationAgent:
         gen_inputs = dict(enc)
         if stop_at:
             gen_inputs.update(stop_strings=[stop_at], tokenizer=self.tokenizer)
+
+        if allowed_token_ids is not None:
+            if max_new_tokens != 1 or not allowed_token_ids:
+                raise ValueError("Token restriction requires exactly one generated token and nonempty choices")
+            gen_inputs["prefix_allowed_tokens_fn"] = lambda batch_id, input_ids: allowed_token_ids
 
         with torch.no_grad():
             outputs = self.model.generate(
@@ -187,6 +192,23 @@ class GenerationAgent:
             if idx > 0:
                 text = text[:idx].strip()
         return assistant_prefix + text
+
+    def complete_choice(self, system: str, user: str, option_count: int) -> str:
+        """Greedily select a single valid option-number token, without a fallback."""
+        if not 1 <= option_count <= 9:
+            raise ValueError("One-token option scoring supports 1 to 9 options")
+        candidates = []
+        for i in range(1, option_count + 1):
+            digit = str(i)
+            tokens = self.tokenizer.encode(digit, add_special_tokens=False)
+            if len(tokens) != 1 or self.tokenizer.decode(tokens).strip() != digit:
+                raise ValueError(f"Option {digit!r} is not a single unambiguous tokenizer token")
+            candidates.append(tokens[0])
+        if len(set(candidates)) != option_count:
+            raise ValueError("Option tokens must be distinct")
+        raw = self.complete(system, user, max_new_tokens=1,
+                            assistant_prefix="Option ", allowed_token_ids=candidates)
+        return raw.removeprefix("Option ")
 
     def answer_mcq(self, question: str, options: list,
                    context_chunks: list = None) -> int:

@@ -94,7 +94,7 @@ In the existing Apple Silicon virtual environment:
 ```bash
 uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python -c "import torch; print(torch.__version__); print(torch.backends.mps.is_available())"
-PYTHONPATH=src .venv/bin/python -m teleagent_rag.model_loader --device mps --max-new-tokens 32
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src .venv/bin/python -m teleagent_rag.model_loader --device mps --max-new-tokens 32
 ```
 
 The model-loader command downloads the 3B base model if it is not already
@@ -110,8 +110,14 @@ optional rather than silently enabled by the application.
 The dependency range excludes PyTorch 2.16+, which removed TorchScript APIs
 still used by DeBERTa in Transformers 4.x. The CPU verification benchmark
 was run locally with PyTorch 2.15.0. Device/precision behavior is covered by
-mocked loading tests; actual MPS model inference must be verified on the
-user's Metal-enabled runtime.
+mocked loading tests. A two-question adapter benchmark has also completed on
+Apple Silicon using MPS FP16. A prior checkpoint-loading SIGSEGV occurred
+inside the OpenMP runtime, with separate PyTorch, FAISS and scikit-learn
+libomp libraries present. Setting `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1`
+before Python starts resolved the observed crash. This limits CPU threading,
+not Metal acceleration; it is a documented workaround, not a guarantee for
+all dependency combinations. Use the same thread settings for benchmark
+comparisons.
 
 ### Freeze retrieval evaluation inputs
 

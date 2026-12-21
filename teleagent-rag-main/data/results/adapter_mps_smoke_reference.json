@@ -1,0 +1,311 @@
+{
+  "dataset_sha256": "cba159b1638efbeec158bf86a4c2f7bc50eae6bc431ef063189cff0e2a9c565f",
+  "config_sha256": "e621c4c827beb08524636a5216acc29ffc4add0d63f988a057aa29a73d789743",
+  "full_sample": false,
+  "base_model": "AliMaatouk/Llama-3.2-3B-Tele-it",
+  "adapter_config_sha256": "26b3da6de44df66ef48245697f9196fce8dbf7f0e305349bddda3835790c3b36",
+  "adapter_weights_sha256": "11cbd25f04e4296e7a04b28084e94130a389f6713ab3a68d028b9b2faba9c4d4",
+  "device": "mps",
+  "generation_precision": "float16",
+  "max_new_tokens": 8,
+  "warmup_cases_per_arm": 1,
+  "context_manifest": {
+    "schema_version": 1,
+    "dataset_sha256": "cba159b1638efbeec158bf86a4c2f7bc50eae6bc431ef063189cff0e2a9c565f",
+    "retrieval_variant": "keyword",
+    "config_sha256": "e621c4c827beb08524636a5216acc29ffc4add0d63f988a057aa29a73d789743",
+    "index_sha256": "95f8adc8132bee0d04647da45accae56d2c34e7a19f2cba6bcca126d3a133287",
+    "metadata_sha256": "3663b7c51b828624b6106596f6bbe8a6734e355ea4ae5163847b335eb7cb708b",
+    "router_sha256": null,
+    "candidate_k_per_channel": 20,
+    "top_k": 5,
+    "embedding_model": null,
+    "embedding_device": null,
+    "reranker_device": null
+  },
+  "summary": {
+    "overall": {
+      "n": 2,
+      "empty_context": 0,
+      "base_closed": {
+        "correct": 0,
+        "accuracy": 0.0,
+        "invalid": 2,
+        "p50_s": 0.423,
+        "p95_s": 0.461
+      },
+      "adapter_closed": {
+        "correct": 1,
+        "accuracy": 0.5,
+        "invalid": 1,
+        "p50_s": 0.482,
+        "p95_s": 0.562
+      },
+      "base_rag": {
+        "correct": 0,
+        "accuracy": 0.0,
+        "invalid": 2,
+        "p50_s": 0.791,
+        "p95_s": 0.814
+      },
+      "adapter_rag": {
+        "correct": 0,
+        "accuracy": 0.0,
+        "invalid": 2,
+        "p50_s": 0.882,
+        "p95_s": 0.907
+      },
+      "effects": {
+        "adapter_effect_closed": {
+          "wins": 1,
+          "losses": 0,
+          "net_correct": 1,
+          "accuracy_delta_pp": 50.0
+        },
+        "adapter_effect_rag": {
+          "wins": 0,
+          "losses": 0,
+          "net_correct": 0,
+          "accuracy_delta_pp": 0.0
+        },
+        "rag_effect_base": {
+          "wins": 0,
+          "losses": 0,
+          "net_correct": 0,
+          "accuracy_delta_pp": 0.0
+        },
+        "rag_effect_adapter": {
+          "wins": 0,
+          "losses": 1,
+          "net_correct": -1,
+          "accuracy_delta_pp": -50.0
+        }
+      },
+      "interaction_pp": -50.0
+    },
+    "random_50": {
+      "n": 2,
+      "empty_context": 0,
+      "base_closed": {
+        "correct": 0,
+        "accuracy": 0.0,
+        "invalid": 2,
+        "p50_s": 0.423,
+        "p95_s": 0.461
+      },
+      "adapter_closed": {
+        "correct": 1,
+        "accuracy": 0.5,
+        "invalid": 1,
+        "p50_s": 0.482,
+        "p95_s": 0.562
+      },
+      "base_rag": {
+        "correct": 0,
+        "accuracy": 0.0,
+        "invalid": 2,
+        "p50_s": 0.791,
+        "p95_s": 0.814
+      },
+      "adapter_rag": {
+        "correct": 0,
+        "accuracy": 0.0,
+        "invalid": 2,
+        "p50_s": 0.882,
+        "p95_s": 0.907
+      },
+      "effects": {
+        "adapter_effect_closed": {
+          "wins": 1,
+          "losses": 0,
+          "net_correct": 1,
+          "accuracy_delta_pp": 50.0
+        },
+        "adapter_effect_rag": {
+          "wins": 0,
+          "losses": 0,
+          "net_correct": 0,
+          "accuracy_delta_pp": 0.0
+        },
+        "rag_effect_base": {
+          "wins": 0,
+          "losses": 0,
+          "net_correct": 0,
+          "accuracy_delta_pp": 0.0
+        },
+        "rag_effect_adapter": {
+          "wins": 0,
+          "losses": 1,
+          "net_correct": -1,
+          "accuracy_delta_pp": -50.0
+        }
+      },
+      "interaction_pp": -50.0
+    },
+    "in_scope": {
+      "n": 1,
+      "empty_context": 0,
+      "base_closed": {
+        "correct": 0,
+        "accuracy": 0.0,
+        "invalid": 1,
+        "p50_s": 0.38,
+        "p95_s": 0.38
+      },
+      "adapter_closed": {
+        "correct": 0,
+        "accuracy": 0.0,
+        "invalid": 1,
+        "p50_s": 0.393,
+        "p95_s": 0.393
+      },
+      "base_rag": {
+        "correct": 0,
+        "accuracy": 0.0,
+        "invalid": 1,
+        "p50_s": 0.816,
+        "p95_s": 0.816
+      },
+      "adapter_rag": {
+        "correct": 0,
+        "accuracy": 0.0,
+        "invalid": 1,
+        "p50_s": 0.855,
+        "p95_s": 0.855
+      },
+      "effects": {
+        "adapter_effect_closed": {
+          "wins": 0,
+          "losses": 0,
+          "net_correct": 0,
+          "accuracy_delta_pp": 0.0
+        },
+        "adapter_effect_rag": {
+          "wins": 0,
+          "losses": 0,
+          "net_correct": 0,
+          "accuracy_delta_pp": 0.0
+        },
+        "rag_effect_base": {
+          "wins": 0,
+          "losses": 0,
+          "net_correct": 0,
+          "accuracy_delta_pp": 0.0
+        },
+        "rag_effect_adapter": {
+          "wins": 0,
+          "losses": 0,
+          "net_correct": 0,
+          "accuracy_delta_pp": 0.0
+        }
+      },
+      "interaction_pp": 0.0
+    }
+  },
+  "results": [
+    {
+      "id": "3771",
+      "question": "What does GERAN stand for?",
+      "options": [
+        "Geographical Routing and Network",
+        "Group Call Service and Coverage",
+        "GSM/EDGE Radio Access Network",
+        "GPRS MS and Session",
+        "Group Controller and Session"
+      ],
+      "gold": 3,
+      "category": "Lexicon",
+      "random_50": true,
+      "in_scope": true,
+      "evidence": {
+        "id": "3771",
+        "context": "[Source 1] (ts_138423_rel17 9.2.3.65)\n>E-UTRAN Cell \n \n \n \n \n>>Last Visited E-UTRAN \nCell Information \nM \n \nOCTET STRING \nDefined in TS 36.413 [31]. >UTRAN Cell \n \n \n \n \n>>Last Visited UTRAN \nCell Information \nM \n \nOCTET STRING \nDefined in TS 25.413 [32]. >GERAN Cell \n \n \n \n \n>>Last Visited GERAN \nCell Information \nM \n \nOCTET STRING \nDefined in TS 36.413 [31].\n\n[Source 2] (ts_138413_rel17 9.3.1.97)\n9.3.1.97 \n \n>E-UTRAN Cell \n \n \n \n \n>>Last Visited E-UTRAN \nCell Information \nM \n \nOCTET STRING \nDefined in TS 36.413 [16]. \n>UTRAN Cell \n \n \n \n \n>>Last Visited UTRAN \nCell Information \nM \n \nOCTET STRING \nDefined in TS 25.413 [28]. \n>GERAN Cell \n \n \n \n \n>>Last Visited GERAN \nCell Information \nM \n \nOCTET STRING \nDefined in TS 36.413 [16]. \n \n\n \nETSI \nETSI TS 138 413 V17.9.0 (2024-08)\n\n[Source 3] (ts_138423_rel17 9.2.3.65)\nCell \n \n \n \n \n>>Last Visited UTRAN \nCell Information \nM \n \nOCTET STRING \nDefined in TS 25.413 [32]. \n>GERAN Cell \n \n \n \n \n>>Last Visited GERAN \nCell Information \nM \n \nOCTET STRING \nDefined in TS 36.413 [31].\n\n[Source 4] (ts_138413_rel17 10.1)\nThe information stated in subclauses 10.2, 10.3 and 10.4, to be included in the message used when reporting an error, is \nwhat at minimum shall be included. Other optional information elements within the message may also be included, if \navailable. This is also valid for the case when the reporting is done with a response message. The latter is an exception \nto what is stated in subclause 4.1.",
+        "context_sha256": "6305dcecf8ff55efa9fe384032ec2ff0c484cd2de0caf19d37886cfd4e8623a5",
+        "retrieved_ids": [
+          "8f2d2451e5bc4a5921710b72d96f31412f9e151c3aa5692556b4f55170c95569",
+          "0f239a34521a7eaa3010b42d44c112efb0c78d2229a4cf5010a661309271a6e1",
+          "821f1d62d7a02b9e43c06f0e11ffdd4d96cdd0ca4903f162fbfd3ac3b46a57a6",
+          "1818e3fb96b02f4afff43b591c6877c5d8de48787a144f65ff03e0b27e12afe2",
+          "b3d4e096c02eed9bca3f79f1a0670ce38b53be1a5d24bc3159ffcd7b88d2187c"
+        ],
+        "retrieval_s": 0.002128,
+        "broadened": false,
+        "anchor_topk": false,
+        "anchor_prompt": false
+      },
+      "arms": {
+        "base_closed": {
+          "prediction": null,
+          "raw": "Explanation: GERAN stands for Global System",
+          "generation_s": 0.380115
+        },
+        "adapter_closed": {
+          "prediction": null,
+          "raw": "GERAN stands for GSM/EDGE Radio",
+          "generation_s": 0.393416
+        },
+        "base_rag": {
+          "prediction": null,
+          "raw": "Explanation: \nThe correct answer is",
+          "generation_s": 0.816497
+        },
+        "adapter_rag": {
+          "prediction": null,
+          "raw": "GERAN stands for GSM/EDGE Radio",
+          "generation_s": 0.854879
+        }
+      }
+    },
+    {
+      "id": "6672",
+      "question": "What are the limitations of energy harvesting from natural sources?",
+      "options": [
+        "Natural energy sources are intermittent and uncontrollable.",
+        "Energy harvesting from natural sources causes interference in communication services.",
+        "Energy harvesting from natural sources is expensive and difficult to implement.",
+        "Natural energy sources are not sufficient to support wireless devices.",
+        "Energy harvesting from natural sources requires line-of-sight communication."
+      ],
+      "gold": 1,
+      "category": "Research overview",
+      "random_50": true,
+      "in_scope": false,
+      "evidence": {
+        "id": "6672",
+        "context": "[Source 1] (ts_138300v170000p 5.5)\n5.5 \nTransport Channels \nThe physical layer offers information transfer services to MAC and higher layers. The physical layer transport services \nare described by how and with what characteristics data are transferred over the radio interface. An adequate term for \nthis is \"Transport Channel\". This should be clearly separated from the classification of what is transported, which \nrelates to the concept of logical channels at MAC sublayer. Downlink transport channel types are: \n1.\n\n[Source 2] (ts_138300v170000p 16.13.2)\n16.13.2 Capabilities \nCA, MR-DC, DAPS, CPC and IAB related capabilities are not supported by RedCap UEs, as defined together with \nother limitations in TS 38.306 [11]. It is up to the network to prevent RedCap UEs from using radio capabilities not \nintended for RedCap UEs.\n\n[Source 3] (ts_138300v170000p 15.4.1)\n15.4.1 \nGeneral \nThe aim of this function is to reduce operational expenses through energy savings. \nThe function allows, for example in a deployment where capacity boosters can be distinguished from cells providing \nbasic coverage, to optimize energy consumption enabling the possibility for an E-UTRA or NR cell providing \nadditional capacity via single or dual connectivity, to be switched off when its capacity is no longer needed and to be re-\nactivated on a need basis.\n\n[Source 4] (ts_138300v170000p 15.4.2.1)\n15.4.2.1 \nIntra-system energy saving \nThe solution builds upon the possibility for the NG-RAN node owning a capacity booster cell to autonomously decide \nto switch-off such cell to lower energy consumption (inactive state). The decision is typically based on cell load \ninformation, consistently with configured information. The switch-off decision may also be taken by O&M.",
+        "context_sha256": "6519d80c74b72de44b44787214bdbfe62d1de41b5fcd8b06bcd32f32ca9cb054",
+        "retrieved_ids": [
+          "b3d4e096c02eed9bca3f79f1a0670ce38b53be1a5d24bc3159ffcd7b88d2187c",
+          "7c9871754229bd1e50475b53c2e4ffbe5d694aefba1cf08dfc6424c3eddb9ddf",
+          "9ef4f86bc854cf6770cdaef921d158ef5b20c49ec8f5be59d5fc8a437b0630dc",
+          "b0ccce02885d2ce7111548653d7e65785e4c1c2576ba2486a67835c5c6082b9c",
+          "db8dd9cb8b71a0542c06b08b82e9273f0860d216e1fa4d720959f8b84c81d9f8"
+        ],
+        "retrieval_s": 0.004398,
+        "broadened": false
+      },
+      "arms": {
+        "adapter_closed": {
+          "prediction": 1,
+          "raw": "Option 1: Natural energy sources are",
+          "generation_s": 0.570804
+        },
+        "base_rag": {
+          "prediction": null,
+          "raw": "The correct answer is 1. Natural",
+          "generation_s": 0.764522
+        },
+        "adapter_rag": {
+          "prediction": null,
+          "raw": "Options 1 and 4 state that",
+          "generation_s": 0.909244
+        },
+        "base_closed": {
+          "prediction": null,
+          "raw": "The best answer is 1. Natural",
+          "generation_s": 0.464897
+        }
+      }
+    }
+  ]
+}

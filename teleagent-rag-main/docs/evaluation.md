@@ -203,7 +203,7 @@ rotate across questions.
 Run a two-question smoke test on Apple Silicon (cached generation weights):
 
 ```bash
-PYTHONPATH=src python -m teleagent_rag.evaluation.adapter_ablation \
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src python -m teleagent_rag.evaluation.adapter_ablation \
   --device mps --variant keyword --limit 2 \
   --out data/results/local/adapter_smoke.json
 ```
@@ -211,7 +211,7 @@ PYTHONPATH=src python -m teleagent_rag.evaluation.adapter_ablation \
 Prepare the full hybrid evidence without loading the generation model:
 
 ```bash
-PYTHONPATH=src python -m teleagent_rag.evaluation.adapter_ablation \
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src python -m teleagent_rag.evaluation.adapter_ablation \
   --variant hybrid_full --prepare-only \
   --contexts-out data/results/local/adapter_hybrid_contexts.json
 ```
@@ -221,7 +221,7 @@ indexes. Missing required retrieval components fail rather than silently
 falling back. Then reuse the frozen context for the full evaluation:
 
 ```bash
-PYTHONPATH=src python -m teleagent_rag.evaluation.adapter_ablation \
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src python -m teleagent_rag.evaluation.adapter_ablation \
   --device mps --contexts-in data/results/local/adapter_hybrid_contexts.json \
   --out data/results/local/adapter_ablation.json
 ```
@@ -246,3 +246,21 @@ QLoRA versus full fine-tuning or of different quantization methods. They do not
 measure claim faithfulness, orchestrator verification/retry, or end-to-end
 troubleshooting quality. The small, partially enriched pilot should not be
 treated as a representative test set.
+
+
+### Apple Silicon smoke result
+
+The [two-question smoke report](../data/results/adapter_mps_smoke_reference.json)
+was generated locally on MPS FP16 with `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1`,
+using keyword-only retrieval. A previous attempt crashed inside libomp
+while loading the first checkpoint shard. The shell-level thread limit
+resolved that observed crash; multiple native OpenMP libraries were loaded,
+but the exact underlying interaction has not been isolated.
+
+All eight timed generations completed, establishing inference compatibility
+for this smoke test. The strict free-generation parser accepted only one of
+eight outputs. Seven outputs were invalid, including explanations with
+truncated text and answers containing multiple options. These are not
+representative accuracy measurements and cannot establish a fine-tuning
+or RAG benefit. Preserve the report as a compatibility test, not a full
+evaluation.

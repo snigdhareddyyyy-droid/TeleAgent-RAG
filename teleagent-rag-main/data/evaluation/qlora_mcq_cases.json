@@ -1,0 +1,918 @@
+{
+  "schema_version": 1,
+  "description": "Fixed 58-question paired pilot: first 50 of seed-42 shuffled TeleQnA plus 8 distinct scope cases from first 500. Matches script holdout convention; historical training data exposure not independently verified.",
+  "teleqna_sha256": "1d983dc64288da6ccb280228d6e3bd1fb6e992438dd375f3d456a37d53be9e2b",
+  "cases": [
+    {
+      "id": "3771",
+      "question": "What does GERAN stand for?",
+      "options": [
+        "Geographical Routing and Network",
+        "Group Call Service and Coverage",
+        "GSM/EDGE Radio Access Network",
+        "GPRS MS and Session",
+        "Group Controller and Session"
+      ],
+      "gold": 3,
+      "category": "Lexicon",
+      "random_50": true,
+      "reference": {
+        "id": "3771",
+        "source": "38.331 p30",
+        "metadata_row": "10557",
+        "anchor": "GERAN GSM/EDGE Radio Access Network"
+      }
+    },
+    {
+      "id": "6672",
+      "question": "What are the limitations of energy harvesting from natural sources?",
+      "options": [
+        "Natural energy sources are intermittent and uncontrollable.",
+        "Energy harvesting from natural sources causes interference in communication services.",
+        "Energy harvesting from natural sources is expensive and difficult to implement.",
+        "Natural energy sources are not sufficient to support wireless devices.",
+        "Energy harvesting from natural sources requires line-of-sight communication."
+      ],
+      "gold": 1,
+      "category": "Research overview",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "7261",
+      "question": "What is the purpose of IUC in NR Sidelink enhancement? [3GPP Release 17]",
+      "options": [
+        "To indicate QoS requirements",
+        "To enable inter-UE coordination",
+        "To support power saving",
+        "To provide relay selection",
+        "To handle network authorization"
+      ],
+      "gold": 2,
+      "category": "Standards overview",
+      "random_50": true,
+      "reference": {
+        "id": "7261",
+        "source": "38.300 16.9.8",
+        "metadata_row": "7747",
+        "anchor": "Inter-UE Coordination (IUC)"
+      }
+    },
+    {
+      "id": "760",
+      "question": "What is the purpose of the ultra-lean design principle in NR?",
+      "options": [
+        "To allocate frequency bands dynamically based on traffic demands",
+        "To minimize control plane and synchronization signal transmissions",
+        "To support multi-transmission and reception point",
+        "To provide power savings for user equipments",
+        "To enable multi-hop integrated access and backhaul"
+      ],
+      "gold": 2,
+      "category": "Research publications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "3779",
+      "question": "What is the focus of resource rationing in wireless Federated Learning?",
+      "options": [
+        "Selecting the same number of mobile devices in each learning round.",
+        "Minimizing the total amount of resources used in each learning round.",
+        "Imposing equal energy constraints in every learning round.",
+        "Allocating different resources across learning rounds to optimize convergence."
+      ],
+      "gold": 4,
+      "category": "Research publications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "1772",
+      "question": "What type of modulation scheme is used in visible light backscatter communications systems?",
+      "options": [
+        "Chirp spread spectrum (CSS)",
+        "On-off keying (OOK)",
+        "Pulse amplitude modulation (PAM)",
+        "Frequency-shift keying (FSK)",
+        "Orthogonal frequency-division multiplexing (OFDM)"
+      ],
+      "gold": 2,
+      "category": "Research overview",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "7509",
+      "question": "What is the purpose of the SMF Service Context Transfer procedures? [3GPP Release 18]",
+      "options": [
+        "To gracefully close the Source SMF",
+        "To transfer the Service Context from the Target SMF Instance to the Source SMF Instance",
+        "To retrieve the context from an endpoint address in the indirect mode",
+        "To notify the consumers subscribed to changes in the resource",
+        "To transfer context-specific information between SMF Sets"
+      ],
+      "gold": 5,
+      "category": "Standards specifications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "2679",
+      "question": "What is the theoretical bit packing for QPSK modulation?",
+      "options": [
+        "1 bit/Hz",
+        "2 bits/Hz",
+        "3 bits/Hz",
+        "4 bits/Hz"
+      ],
+      "gold": 2,
+      "category": "Research publications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "2305",
+      "question": "Which scattering mechanism mainly attenuates the FSO (free-space optics) beam?",
+      "options": [
+        "Rayleigh scattering",
+        "Mie scattering",
+        "Non-selective scattering",
+        "Scattering Loss",
+        "Cloud Attenuation"
+      ],
+      "gold": 2,
+      "category": "Research publications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "9215",
+      "question": "What are computation-intensive applications?",
+      "options": [
+        "Applications that consume a large amount of battery",
+        "Applications that require a high computational capability",
+        "Applications that use MEC servers for computation",
+        "Applications that optimize the trajectory of UAVs",
+        "Applications that are deployed close to end users"
+      ],
+      "gold": 2,
+      "category": "Research publications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "3625",
+      "question": "What is the maximum transmission power in the U-NII-3 band in the United States?",
+      "options": [
+        "24 dBm",
+        "26 dBm",
+        "28 dBm",
+        "30 dBm",
+        "32 dBm"
+      ],
+      "gold": 4,
+      "category": "Standards overview",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "4236",
+      "question": "What is the mission of the O-RAN Alliance?",
+      "options": [
+        "To develop LTE and 5G NR RAN architectures.",
+        "To facilitate open, intelligent, virtualized, and fully interoperable next generation RANs.",
+        "To update specifications for the community every three months.",
+        "To merge the C-RAN Alliance and the xRAN Forum.",
+        "To extend the current RAN standards."
+      ],
+      "gold": 2,
+      "category": "Research publications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "9005",
+      "question": "What are the two new application scenarios introduced by 5G?",
+      "options": [
+        "mMTC and URLLC",
+        "PHB and QOS",
+        "SISO and MIMO",
+        "OFDM and CDMA",
+        "AMI and ON-OFF"
+      ],
+      "gold": 1,
+      "category": "Research publications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "5924",
+      "question": "What is the role of the mmWave bridge service node, also known as the customer premise equipment (CPE)?",
+      "options": [
+        "Upconverts the cell signal to mmWave frequency",
+        "Downconverts the cell signal to the original sub-6 GHz frequency",
+        "Transmits the cell signal to the user equipment (UE)",
+        "Provides the donor cell at a sub-6 GHz frequency",
+        "Transmits the RF signals to and from the buildings over mmWave frequencies"
+      ],
+      "gold": 2,
+      "category": "Research publications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "3093",
+      "question": "What is the purpose of cookies in IKE key determination?",
+      "options": [
+        "To provide confidentiality for key exchange",
+        "To authenticate the Diffie-Hellman exchange",
+        "To prevent clogging attacks",
+        "To negotiate a group for key exchange",
+        "To distribute secret keys"
+      ],
+      "gold": 3,
+      "category": "Research publications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "7590",
+      "question": "What is the advantage of using non-overlapping windows in single-carrier (SC) modulation in the THz band?",
+      "options": [
+        "Non-overlapping windows minimize frequency-selective fading",
+        "Non-overlapping windows enable low-complexity modulation and demodulation",
+        "Non-overlapping windows maximize spectral efficiency",
+        "Non-overlapping windows reduce energy consumption",
+        "Non-overlapping windows support higher data rates"
+      ],
+      "gold": 2,
+      "category": "Research overview",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "4736",
+      "question": "What is the purpose of a Permissioned Distributed Ledger (PDL)?",
+      "options": [
+        "To enable trust among network actors",
+        "To provide low latency services",
+        "To reduce CAPEX and OPEX",
+        "To evaluate the resource and performance overhead",
+        "To introduce a blockchain-based architecture"
+      ],
+      "gold": 1,
+      "category": "Research publications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "4366",
+      "question": "What is the tradeoff involved in cooperative multiband cognitive radio networks?",
+      "options": [
+        "Spatial diversity and sampling requirements",
+        "Detection performance and compression ratio",
+        "Channel-state information and detection reliability",
+        "Spectrum sensing and cooperative cooperation"
+      ],
+      "gold": 1,
+      "category": "Research overview",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "4056",
+      "question": "What is the term used to describe the use of quantum computing capabilities on top of multi-agent reinforcement learning (MARL)?",
+      "options": [
+        "Quantum-convergent learning algorithms (QCLA)",
+        "Quantum computing algorithms (QCA)",
+        "Quantum-controlled autonomous systems (QCAS)",
+        "Quantum-aided multi-agent systems (QAMS)",
+        "Quantum multi-agent reinforcement learning (QMARL)"
+      ],
+      "gold": 5,
+      "category": "Research publications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "4178",
+      "question": "What is the tradeoff between control-plane overheads and user-plane QoS (Quality-of-Service) in SDN (Software-Defined Network) architectures?",
+      "options": [
+        "High control-plane overheads and low user-plane QoS",
+        "Low control-plane overheads and high user-plane QoS",
+        "High control-plane overheads and high user-plane QoS",
+        "Low control-plane overheads and low user-plane QoS",
+        "Equal control-plane overheads and user-plane QoS"
+      ],
+      "gold": 2,
+      "category": "Research overview",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "1287",
+      "question": "Which message contains the low layer configuration for the UE? [3GPP Release 17]",
+      "options": [
+        "INITIAL UE MESSAGE",
+        "DL RRC MESSAGE TRANSFER",
+        "RRC CONNECTION SETUP COMPLETE",
+        "UL RRC MESSAGE TRANSFER",
+        "INITIAL UL RRC MESSAGE TRANSFER"
+      ],
+      "gold": 5,
+      "category": "Standards specifications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "8343",
+      "question": "What are the three categories into which the traffic types that cellular networks should cater for UAVs (Unmanned Aerial Vehicles) can be classified?",
+      "options": [
+        "Downlink data, Uplink data, and Synchronization and control",
+        "Primary and secondary synchronization signals, Physical downlink control channel, and Resource allocation control",
+        "Synchronization and radio control, Command and control, and Application data",
+        "Downlink synchronization, Uplink synchronization, and Data traffic",
+        "All of the above"
+      ],
+      "gold": 3,
+      "category": "Research overview",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "4623",
+      "question": "Which company has deployed the most satellites for its Starlink constellation?",
+      "options": [
+        "Amazon",
+        "OneWeb",
+        "Teledesic",
+        "TeleSAT",
+        "SpaceX"
+      ],
+      "gold": 5,
+      "category": "Research overview",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "2066",
+      "question": "What is the advantage of using meta molecules?",
+      "options": [
+        "They enable spatial and temporal decoupling of the molecule injection and the information modulation process",
+        "They allow for a reset of the switching and can be re-written multiple times",
+        "They facilitate longer lifetimes of proteins",
+        "They enable higher-order modulation schemes",
+        "They alter the propagation behavior of polymersomes"
+      ],
+      "gold": 4,
+      "category": "Research publications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "9099",
+      "question": "Which identity is used for identification of slot format? [3GPP Release 17]",
+      "options": [
+        "RA-RNTI",
+        "TPC-PUCCH-RNTI",
+        "TPC-PUSCH-RNTI",
+        "TPC-SRS-RNTI",
+        "SFI-RNTI"
+      ],
+      "gold": 5,
+      "category": "Standards specifications",
+      "random_50": true,
+      "reference": {
+        "id": "9099",
+        "source": "38.300 8.1",
+        "metadata_row": "6813",
+        "anchor": "SFI-RNTI: identification of slot format"
+      }
+    },
+    {
+      "id": "5950",
+      "question": "Which resource allocation issue involves selecting devices to participate in each training round and is limited by the training time of the slowest participating devices?",
+      "options": [
+        "Participant Selection",
+        "Joint Radio and Computation Resource Management",
+        "Adaptive Aggregation",
+        "Incentive Mechanism"
+      ],
+      "gold": 1,
+      "category": "Research overview",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "1547",
+      "question": "What is the purpose of the P_hash function in the TLS (Transport Layer Security) protocol?",
+      "options": [
+        "To generate secure bytes for cryptographic parameters",
+        "To generate nonce values for the handshake messages",
+        "To encrypt and decrypt application-layer data",
+        "To verify the authenticity of the finished message",
+        "To synchronize parts of a system"
+      ],
+      "gold": 1,
+      "category": "Research publications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "7599",
+      "question": "Which of the following is NOT a technical challenge for MEC (Mobile Edge Computing) systems?",
+      "options": [
+        "Network Integration",
+        "Application Portability",
+        "Security",
+        "Performance",
+        "Regulatory and Legal Considerations"
+      ],
+      "gold": 5,
+      "category": "Research overview",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "313",
+      "question": "What is the high quality criterion for reporting a PLMN to the NAS in the E-UTRA and NB-IoT case? [3GPP Release 17]",
+      "options": [
+        "Measured RSRP value greater than or equal to -110 dBm",
+        "Measured RSRP value less than -110 dBm",
+        "Measured RSRP value greater than or equal to -100 dBm",
+        "Measured RSRP value less than -100 dBm",
+        "Measured RSRP value greater than or equal to -120 dBm"
+      ],
+      "gold": 1,
+      "category": "Standards specifications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "8321",
+      "question": "What is the definition of SDU loss probability?",
+      "options": [
+        "The ratio of total incorrect service data units (SDUs) to total successfully transferred service data units plus incorrect service data units in a specified sample.",
+        "The ratio of total lost service data units (SDUs) to total transmitted service data units in a specified sample.",
+        "The ratio of total misdelivered service data units (SDUs) to total service data units transferred between a specified source and destination user in a specified sample.",
+        "The time elapsed from the invocation of the service request to the corresponding service request indication at the Service Receiver.",
+        "The total number of successfully transferred service data units (SDUs) in a transfer sample divided by the input/output time for that sample."
+      ],
+      "gold": 2,
+      "category": "Lexicon",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "3916",
+      "question": "What valuable information can be revealed by properly utilizing VANETs (Vehicular communications networks) big data?",
+      "options": [
+        "Network characterizations",
+        "Network performance evaluation",
+        "Network management optimization",
+        "All of the above",
+        "None of the above"
+      ],
+      "gold": 4,
+      "category": "Research publications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "5943",
+      "question": "Which standard covers many medical devices and contains EMC requirements? [IEEE C95.1]",
+      "options": [
+        "IEC 60601 -1-2",
+        "EN 45502 -1",
+        "ISO 14708- 1",
+        "AAMI TIR18:2010",
+        "IEEE Std C95.1-2019"
+      ],
+      "gold": 1,
+      "category": "Standards specifications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "3162",
+      "question": "What allows a station to synchronize its hopping pattern when joining an 802.11 frequency-hopping network? [IEEE 802.11]",
+      "options": [
+        "Hop pattern number",
+        "Hop index",
+        "Timestamp field",
+        "Beacon frames"
+      ],
+      "gold": 4,
+      "category": "Standards overview",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "2010",
+      "question": "What protocol can be used to reveal network misconfigurations and detect faults or anomalies?",
+      "options": [
+        "Internet control message protocol (ICMP)",
+        "Border gateway protocol (BGP)",
+        "Simple network management protocol (SNMP)",
+        "Network operations protocol (NOP)"
+      ],
+      "gold": 2,
+      "category": "Research publications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "7296",
+      "question": "When is AS security applied in the SDT procedure? [3GPP Release 18]",
+      "options": [
+        "Before initiating the SDT procedure.",
+        "During the ongoing SDT procedure.",
+        "After successful completion of the SDT procedure.",
+        "Before the UE transitions to RRC_IDLE state.",
+        "Before the UE transitions to RRC_CONNECTED state."
+      ],
+      "gold": 2,
+      "category": "Standards specifications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "4163",
+      "question": "What is the restriction on the transmission of a CMMG PPDU by a CMMG STA? [IEEE 802.11]",
+      "options": [
+        "The <CMMG-MCS, NSS> tuple and bandwidth used should be in the Rx Supported CMMG-MCS and NSS Set",
+        "The Protocol Version field in the Frame Control field should be equal to 0",
+        "The A-MPDU should contain only MPDUs as specified in the relevant table",
+        "The Maximum A-MPDU Length Exponent field should indicate the maximum A-MPDU length",
+        "The HT Protection field should be set to non-HT mixed mode"
+      ],
+      "gold": 1,
+      "category": "Standards specifications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "8426",
+      "question": "What is the purpose of a Topological Service Area? [3GPP Release 18]",
+      "options": [
+        "To define a group of UE within a PLMN domain",
+        "To identify a set of parameters associated with an EEC",
+        "To specify access to a functional entity in the EDN",
+        "To translate one UE location value to another",
+        "To define the location of the UE within the network"
+      ],
+      "gold": 3,
+      "category": "Standards specifications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "4080",
+      "question": "In the Vehicle as a Client scenario, what are the main limitations of caching services on highways?",
+      "options": [
+        "Harsh communication environments",
+        "High-density vehicles",
+        "Sparse distribution of edge servers and intermittent connections",
+        "Frequently-changing content requirements"
+      ],
+      "gold": 3,
+      "category": "Research overview",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "4026",
+      "question": "What is the goal of an MDP (Markov decision process)?",
+      "options": [
+        "To maximize the decision epochs",
+        "To calculate the immediate reward",
+        "To minimize the expected total reward",
+        "To find an optimal policy"
+      ],
+      "gold": 4,
+      "category": "Research overview",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "2345",
+      "question": "What is the purpose of employing simultaneous wireless information and power transfer (SWIPT) in cooperative NOMA (non-orthogonal multiple access)?",
+      "options": [
+        "To achieve a larger outage probability slope",
+        "To increase the reception reliability of users with stronger channel conditions",
+        "To utilize the stronger channel condition user as an energy harvesting relay",
+        "To reduce system complexity and overhead",
+        "To divide users into multiple pairs/groups"
+      ],
+      "gold": 3,
+      "category": "Research publications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "324",
+      "question": "Which receiver structure combines the RF (radio frequency) front-ends of information decoding and energy harvesting receivers?",
+      "options": [
+        "Time switching (TS) receiver",
+        "Power splitting (PS) receiver",
+        "Integrated receiver (IntRx)",
+        "Antenna switching (AS)",
+        "Broadcast receiver"
+      ],
+      "gold": 3,
+      "category": "Research publications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "2733",
+      "question": "Which of the following deep learning libraries provides a sophisticated visualization tool called TensorBoard?",
+      "options": [
+        "MXNET",
+        "Theano",
+        "Caffe",
+        "PyTorch",
+        "TensorFlow"
+      ],
+      "gold": 5,
+      "category": "Research overview",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "704",
+      "question": "Which protocol is suitable for traffic with medium latency requirements?",
+      "options": [
+        "LTE-style four-way handshaking",
+        "Fast-grant multiple access (FGMA)",
+        "Immediate RRC connection (IRC)",
+        "Semi-persistent scheduling",
+        "Grant-free multiple access (GFMA)"
+      ],
+      "gold": 2,
+      "category": "Research overview",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "5877",
+      "question": "What benefits does FL (Federated Learning) bring to industrial IoT (Internet of Things) applications in Industry 4.0?",
+      "options": [
+        "FL allows for decentralized learning and coordination among robotics for industrial tasks.",
+        "FL does not provide any solutions for resource management in industrial IoT applications.",
+        "FL is only useful for optimizing network resource management in industrial FL-IoT systems.",
+        "FL is not applicable for industrial IoT applications in Industry 4.0."
+      ],
+      "gold": 1,
+      "category": "Research overview",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "7875",
+      "question": "Which solutions have been specified to support highly reliable and low latency communication for LTE? [3GPP Release 18]",
+      "options": [
+        "Semi-static CFI configuration and PDSCH repetition",
+        "UL SPS repetition and PDCP packet duplication",
+        "Granular time reference provision and PDCP packet duplication",
+        "PDSCH repetition and Granular time reference provision"
+      ],
+      "gold": 1,
+      "category": "Standards specifications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "1651",
+      "question": "What determines the serving core network operator for a non-supporting UE in a network broadcasting a multiple PLMN-id list? [3GPP Release 17]",
+      "options": [
+        "The serving core network operator located nearest to the UE",
+        "The operator configuration",
+        "The type of radio access technology used by the UE",
+        "The number of PLMN-id lists broadcasted by the network",
+        "The core network operator selected by a supporting UE"
+      ],
+      "gold": 2,
+      "category": "Standards specifications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "585",
+      "question": "What are the transmission media used in LANs?",
+      "options": [
+        "Wireless and coaxial cable only",
+        "Fiber-optic cable and radio only",
+        "Wire-pair, coaxial cable, fiber-optic cable, and radio"
+      ],
+      "gold": 3,
+      "category": "Research publications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "4625",
+      "question": "What is the purpose of mobile edge computing (MEC)?",
+      "options": [
+        "To deploy MEC servers close to end users",
+        "To increase the battery capacity of mobile devices",
+        "To reduce the computation capability of mobile devices",
+        "To establish short-distance line-of-sight (LoS) links for computation tasks offloading",
+        "To improve the QoE of mobile users"
+      ],
+      "gold": 5,
+      "category": "Research publications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "3939",
+      "question": "What is the purpose of the Change Cipher Spec Protocol in TLS (Transport Layer Security)?",
+      "options": [
+        "To encrypt the compressed message and MAC",
+        "To update the cipher suite to be used on the connection",
+        "To add padding before encryption",
+        "To compute the message authentication code (MAC)",
+        "To convey TLS-related alerts"
+      ],
+      "gold": 2,
+      "category": "Research publications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "1603",
+      "question": "How can distortion from other user equipment be suppressed?",
+      "options": [
+        "Distortion from other user equipment cannot be suppressed.",
+        "Distortion from other user equipment is cancelled by the base station.",
+        "Distortion from other user equipment is coherently combined with the desired signal.",
+        "Distortion from other user equipment can be suppressed by precoding and combining."
+      ],
+      "gold": 4,
+      "category": "Research publications",
+      "random_50": true,
+      "reference": null
+    },
+    {
+      "id": "1241",
+      "question": "What does a '1' value for a bit in the TRS availability indication field indicate? [3GPP Release 17]",
+      "options": [
+        "Change to a current assumption for the availability of TRS resource sets",
+        "No change to the availability of TRS resource sets",
+        "Unavailability of associated TRS resource sets",
+        "Validity of TRS resource sets",
+        "Presence of associated TRS resource sets"
+      ],
+      "gold": 5,
+      "category": "Standards specifications",
+      "random_50": false,
+      "reference": {
+        "id": "1241",
+        "source": "38.213 10.4A",
+        "metadata_row": "3553",
+        "anchor": "A value of '1' for a bit of the bitmap indicates presence of associated TRS resource sets"
+      }
+    },
+    {
+      "id": "1185",
+      "question": "What is the maximum number of CBR range configurations for sidelink communication congestion control? [3GPP Release 17]",
+      "options": [
+        "8",
+        "7",
+        "16",
+        "15",
+        "12"
+      ],
+      "gold": 1,
+      "category": "Standards specifications",
+      "random_50": false,
+      "reference": {
+        "id": "1185",
+        "source": "38.331 6.4",
+        "metadata_row": "16521",
+        "anchor": "maxCBR-Config-r16 INTEGER ::= 8"
+      }
+    },
+    {
+      "id": "4933",
+      "question": "Which physical channel carries data from a UE for sidelink communication and V2X sidelink communication? [3GPP Release 17]",
+      "options": [
+        "PSBCH",
+        "PSDCH",
+        "PSCCH",
+        "PSSCH"
+      ],
+      "gold": 4,
+      "category": "Standards specifications",
+      "random_50": false,
+      "reference": {
+        "id": "4933",
+        "source": "38.321 5.22.1.1",
+        "metadata_row": "9056",
+        "anchor": "PSSCH duration(s) in which transmission of SL-SCH"
+      }
+    },
+    {
+      "id": "9454",
+      "question": "Which message is used to confirm the successful completion of a PC5 RRC AS reconfiguration? [3GPP Release 17]",
+      "options": [
+        "RRCReconfigurationSidelink",
+        "MeasurementReportSidelink",
+        "RRCReconfigurationCompleteSidelink",
+        "NotificationMessageSidelink",
+        "UECapabilityEnquirySidelink"
+      ],
+      "gold": 3,
+      "category": "Standards specifications",
+      "random_50": false,
+      "reference": {
+        "id": "9454",
+        "source": "38.331 6.6.2",
+        "metadata_row": "16599",
+        "anchor": "RRCReconfigurationCompleteSidelink message is used to confirm"
+      }
+    },
+    {
+      "id": "9001",
+      "question": "How is the last symbol of the PDCCH triggering the CSI report(s) determined when the PDCCH reception includes two PDCCH candidates? [3GPP Release 17]",
+      "options": [
+        "The PDCCH candidate that ends earlier in time is used",
+        "The PDCCH candidate that ends later in time is used",
+        "The PDCCH candidate with the higher power is used",
+        "The PDCCH candidate with the lower power is used",
+        "The PDCCH candidate with the higher number of symbols is used"
+      ],
+      "gold": 2,
+      "category": "Standards specifications",
+      "random_50": false,
+      "reference": {
+        "id": "9001",
+        "source": "38.214 5.4",
+        "metadata_row": "5373",
+        "anchor": "PDCCH candidate that ends later in time is used"
+      }
+    },
+    {
+      "id": "9613",
+      "question": "What is the purpose of VarLogMeasConfig? [3GPP Release 17]",
+      "options": [
+        "To configure the logging of measurements performed by the UE in RRC_IDLE and RRC_INACTIVE states",
+        "To configure the logging of measurements performed by the UE in RRC_CONNECTED state",
+        "To configure the logging of measurements performed by the UE in RRC_IDLE state only",
+        "To configure the logging of measurements performed by the UE in RRC_INACTIVE state only",
+        "To configure the logging of measurements performed by the UE during mobility events"
+      ],
+      "gold": 1,
+      "category": "Standards specifications",
+      "random_50": false,
+      "reference": {
+        "id": "9613",
+        "source": "38.331 7.4",
+        "metadata_row": "16689",
+        "anchor": "The UE variable VarLogMeasConfig includes the configuration"
+      }
+    },
+    {
+      "id": "7703",
+      "question": "What does the term 'serving cell' refer to when the procedures are applied for MCG? [3GPP Release 17]",
+      "options": [
+        "Primary cell of the SCG",
+        "Serving cell belonging to the MCG",
+        "Serving cell belonging to the SCG",
+        "PUCCH-SCell",
+        "PUCCH-PathlossReferenceRS"
+      ],
+      "gold": 2,
+      "category": "Standards specifications",
+      "random_50": false,
+      "reference": {
+        "id": "7703",
+        "source": "38.213 7.2",
+        "metadata_row": "2295",
+        "anchor": "serving cell belonging to the MCG"
+      }
+    },
+    {
+      "id": "2025",
+      "question": "Which identity is used for UE identification temporarily used for scheduling during the random access procedure? [3GPP Release 17]",
+      "options": [
+        "CI-RNTI",
+        "RA-RNTI",
+        "Temporary C-RNTI",
+        "Random value for contention resolution",
+        "I-RNTI"
+      ],
+      "gold": 3,
+      "category": "Standards specifications",
+      "random_50": false,
+      "reference": {
+        "id": "2025",
+        "source": "38.300 8.1",
+        "metadata_row": "6813",
+        "anchor": "Temporary C-RNTI: UE identification temporarily used for scheduling"
+      }
+    }
+  ]
+}

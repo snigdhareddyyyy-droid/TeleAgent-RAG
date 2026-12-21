@@ -168,3 +168,81 @@ Both accepted all 12 supported claims. NLI corrected 22 decisions without
 introducing a new binary support-decision error on this set; three-way NLI
 label accuracy was 31/36 (86.11%). These are results on the small curated
 claim benchmark, not general verifier accuracy or answer-quality improvement.
+
+## Adapter × RAG factorial ablation
+
+The previous paired pilot compared closed-book and RAG prompts **with the
+adapter already loaded**. To separate the effect of the saved QLoRA-trained
+adapter from the effect of retrieved evidence, evaluate four conditions:
+
+| Arm | Adapter | Retrieved excerpts |
+|---|---|---|
+| base_closed | disabled | none |
+| adapter_closed | enabled | none |
+| base_rag | disabled | fixed |
+| adapter_rag | enabled | same fixed excerpts |
+
+The manifest `data/evaluation/qlora_mcq_cases.json` freezes the 58 questions
+from the earlier paired pilot (50 random questions and 8 additional scope
+questions, 11 in scope overall). It records the source dataset hash, options,
+gold answers and reference anchors. The questions follow the training
+script's seed-42 holdout convention; this does not independently establish
+that the historical model never saw them.
+
+The runner loads the generation model once and uses PEFT's
+`disable_adapter()` context manager for the base arms. The tokenizer,
+inference precision, prompt template, greedy decoding and 8-token answer
+budget remain constant. Retrieval is performed independently of the model
+arm, including at most one existing low-relevance broadening retry. Both RAG
+arms receive exactly the same query-aware excerpts (up to four, 500
+characters each). It records the context hash, source IDs and reference
+anchor visibility. Invalid option outputs count as incorrect. Warmup
+generations are excluded from timing, and the four arm execution orders
+rotate across questions.
+
+Run a two-question smoke test on Apple Silicon (cached generation weights):
+
+```bash
+PYTHONPATH=src python -m teleagent_rag.evaluation.adapter_ablation \
+  --device mps --variant keyword --limit 2 \
+  --out data/results/local/adapter_smoke.json
+```
+
+Prepare the full hybrid evidence without loading the generation model:
+
+```bash
+PYTHONPATH=src python -m teleagent_rag.evaluation.adapter_ablation \
+  --variant hybrid_full --prepare-only \
+  --contexts-out data/results/local/adapter_hybrid_contexts.json
+```
+
+This requires the embedding and reranker weights, saved router and corpus
+indexes. Missing required retrieval components fail rather than silently
+falling back. Then reuse the frozen context for the full evaluation:
+
+```bash
+PYTHONPATH=src python -m teleagent_rag.evaluation.adapter_ablation \
+  --device mps --contexts-in data/results/local/adapter_hybrid_contexts.json \
+  --out data/results/local/adapter_ablation.json
+```
+
+Omit the device override for automatic device selection on other hardware.
+Choose new output filenames for repeat runs: existing reports are not
+overwritten. The keyword-only smoke run is not a full hybrid comparison.
+
+For each question group, the report includes four accuracies, invalid answers,
+generation-only p50/p95 latency, pairwise wins/losses and accuracy changes in
+percentage points. Interpret the comparisons as:
+
+- adapter effect without evidence = adapter_closed − base_closed
+- adapter effect with evidence = adapter_rag − base_rag
+- RAG effect for the base model = base_rag − base_closed
+- RAG effect for the adapted model = adapter_rag − adapter_closed
+- interaction = adapter effect with evidence − adapter effect without evidence
+
+Retrieval time is reported separately per question. These are MCQ comparisons
+of existing weights at the same inference precision, **not** a comparison of
+QLoRA versus full fine-tuning or of different quantization methods. They do not
+measure claim faithfulness, orchestrator verification/retry, or end-to-end
+troubleshooting quality. The small, partially enriched pilot should not be
+treated as a representative test set.

@@ -17,8 +17,6 @@ import time
 import random
 import argparse
 
-from ..orchestrator import TeleAgentRAG
-
 TELEQNA_PATH = "data/TeleQnA/extracted/teleqna_parsed.json"
 GOLD_RE = re.compile(r"option\s*(\d+)", re.IGNORECASE)
 
@@ -49,6 +47,8 @@ def load_questions():
 
 def run(n=100, seed=42, baseline=False, category=None, top_k=5,
         gate=0.62, out="data/results/mcq_benchmark.json"):
+    from ..orchestrator import TeleAgentRAG
+
     items = load_questions()
     if category:
         items = [it for it in items if it["category"] == category]

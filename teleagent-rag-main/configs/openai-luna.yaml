@@ -1,0 +1,61 @@
+# OpenAI generation with the same local retrieval and similarity verifier as the baseline.
+# Run from the TeleAgent application directory. The key is read from the environment.
+models:
+  generation:
+    name: AliMaatouk/LLama-3-8B-Tele-it
+    params: 8B
+    device: auto
+    quantization: int8
+  lightweight:
+    backend: openai_chat
+    name: gpt-6-luna
+    api_key_env: OPENAI_API_KEY
+    reasoning_effort: none
+  verification:
+    name: AliMaatouk/Gemma-2-2B-Tele
+    params: 2B
+    device: auto
+    quantization: int8
+  embedding:
+    name: BAAI/bge-large-en-v1.5
+    params: 335M
+    device: cpu
+  reranker:
+    name: BAAI/bge-reranker-v2-m3
+    params: 560M
+    device: mps
+retrieval:
+  chunk_size_section: 2048
+  chunk_size_paragraph: 512
+  chunk_overlap: 128
+  top_k_retrieve: 20
+  top_k_rerank: 5
+  similarity_threshold: 0.65
+  index_type: Flat
+  relevance_gate: 0.5
+verification:
+  mode: similarity
+  nli_model: cross-encoder/nli-deberta-v3-xsmall
+  nli_pair_budget: 10
+  nli_confidence: 0.7
+  faithfulness_threshold: 0.55
+  max_retry_attempts: 3
+  use_reranker: false
+router:
+  input_dim: 1024
+  hidden_dim: 256
+  num_categories: 4
+  categories:
+  - rrc
+  - oran
+  - optimization
+  - general
+evaluation:
+  teleqna_path: data/TeleQnA
+  teleqna_password: teleqnadataset
+  benchmark_sample_size: 100
+paths:
+  data_dir: data
+  index_dir: data/faiss_indexes
+  docs_dir: data/3gpp_docs
+  models_cache: data/models

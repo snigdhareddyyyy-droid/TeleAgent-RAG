@@ -169,9 +169,31 @@ docker compose up
 The `docker-compose.yml` mounts a persistent volume (`hf_cache`) for HuggingFace
 model downloads, so models are only downloaded once. Subsequent starts are fast.
 
+### Hosted answer generation
+
+Choose [OpenRouter GPT-6 Luna](configs/openrouter-luna.yaml) or [direct OpenAI GPT-6 Luna](configs/openai-luna.yaml). Set `OPENROUTER_API_KEY` or `OPENAI_API_KEY` in the environment that launches TeleAgent. The config stores the variable name. The API receives the question, numbered excerpts and any conversation context or verification feedback included in the prompt. Retrieval and verification run locally.
+
+The supplied configs use MPS reranking to match the Apple Silicon benchmark. On other hardware, set `models.reranker.device` to an available backend.
+
+```bash
+PYTHONPATH=src python -m teleagent_rag.cli --config configs/openrouter-luna.yaml \
+  --query "How many OFDM symbols does an SS/PBCH block occupy?"
+
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src \
+  python -m teleagent_rag.evaluation.paired short_answers --threads 1 \
+  --config configs/openrouter-luna.yaml --out data/results/local/luna-similarity
+
+PYTHONPATH=src python -m teleagent_rag.evaluation.grade \
+  data/results/local/luna-similarity/short_answers.json data/results/local/luna-similarity/grades.csv
+```
+
+To compare patched NLI, set `verification.mode: nli` in a copy of the same config and use a new output directory. Grade both runs against the frozen 25 answers and their visible cited excerpts. [Evaluation protocol](docs/evaluation.md#short-answers) · [Full benchmark comparison](../README.md#end-to-end-short-answers)
+
 ---
 
 ## Results
+
+See the [repository evaluation results](../README.md#evaluation-results) for the local retrieval, adapter, verifier and hosted-generation studies, with linked reports and grades. The earlier reference runs follow below.
 
 ### Paired TeleQnA pilot
 

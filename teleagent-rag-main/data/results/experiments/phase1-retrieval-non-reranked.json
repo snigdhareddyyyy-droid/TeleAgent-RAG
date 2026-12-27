@@ -1,0 +1,2103 @@
+{
+  "dataset": "data/evaluation/retrieval_reference_cases.json",
+  "dataset_sha256": "f57222796c41c658438187decf99b159cce21f2ef0fe31a0da021067470f8d96",
+  "config_sha256": "e621c4c827beb08524636a5216acc29ffc4add0d63f988a057aa29a73d789743",
+  "index_sha256": "95f8adc8132bee0d04647da45accae56d2c34e7a19f2cba6bcca126d3a133287",
+  "metadata_sha256": "3663b7c51b828624b6106596f6bbe8a6734e355ea4ae5163847b335eb7cb708b",
+  "router_sha256": "3b9f158306a8948da110294802f29b55190b0e9f4058b1ceb64ee2b933e823ca",
+  "candidate_k_per_channel": 20,
+  "rerank_shortlist_limit": 20,
+  "k": 5,
+  "warmup_cases_per_variant": 1,
+  "embedding_model": "BAAI/bge-large-en-v1.5",
+  "embedding_device": "cpu",
+  "reranker_model": null,
+  "reranker_device": null,
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "variants": {
+    "dense": {
+      "settings": {
+        "mode": "dense",
+        "routing": "off",
+        "rerank": false
+      },
+      "summary": {
+        "n": 25,
+        "k": 5,
+        "MRR": 0.5767,
+        "top1_accuracy": 0.48,
+        "topk_accuracy": 0.8,
+        "avg_relevant_hits_at_k": 1.32,
+        "p50_latency_s": 0.037215,
+        "p95_latency_s": 0.04679,
+        "anchor_cases": 25,
+        "anchor_topk_rate": 0.72
+      },
+      "results": [
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "58",
+          "question": "In NR RRC_CONNECTED where is the UE AS context stored?",
+          "rank": 0,
+          "rr": 0.0,
+          "hit_top1": false,
+          "hit_topk": false,
+          "relevant_hits_at_k": 0,
+          "id": "Q01",
+          "latency_s": 0.035672124999109656,
+          "retrieved_ids": [
+            "761d32159b640a4c4b682ebac191037c5baed71e6f8e0a74703172500082e203",
+            "3b5f718eff5f713182bd3fb53148b69e51c89d6544bb4b708c0839931dfd6aa6",
+            "8f5f46a483746f774da028a77aa9f091fd1890c80db5c5bca8a0acc90d98c595",
+            "79fea044c85987af87a7060a16b7fea248db5df1493e3739be102fd1c35c1534",
+            "b6107c8be8899ebf615eb34c9ec858188c90024a8176244ea6206ca4c60cd179"
+          ],
+          "anchor_topk": false
+        },
+        {
+          "gold_doc": "ts_138331v170100p",
+          "gold_section": "88",
+          "question": "For NR reconfiguration with sync on the MCG without sl-PathSwitchConfig which timer is started for the SpCell?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 1,
+          "id": "Q02",
+          "latency_s": 0.048994541000865865,
+          "retrieved_ids": [
+            "726997ac5030169912db01b87ae6dfa46f5f76111c122262bda52a192113fb23",
+            "d84f0bfeca51d93c3ca222632acc444a66b8f9ba111de5d4780a80a32806205e",
+            "e1ab988c9e16b9011abe9c34bc3ee068091406c5e7643153339607c8564ab63f",
+            "83885b1e604b0c65e7aacb13016dabd014673bcbcf7dd68a470d28232af5544a",
+            "e432f84418f77cfeeca9b84d3b1fe1f47d9660a4fffbfb628850a633deb46bc5"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138401_rel17",
+          "gold_section": "10",
+          "question": "Which two gNB components does F1-C connect?",
+          "rank": 0,
+          "rr": 0.0,
+          "hit_top1": false,
+          "hit_topk": false,
+          "relevant_hits_at_k": 0,
+          "id": "Q03",
+          "latency_s": 0.041186457998264814,
+          "retrieved_ids": [
+            "eae82936c04c56a494c11690a875517aeba5ebe735fac6f4cc7bb26147e0ed43",
+            "8e12d928b3135540ea5592518fc09ee1b62298064669d4bbc795558e1e779011",
+            "f6f4006b0d627a148b8658bf57fb31df6cddfa0558c7906a551832043bfeae06",
+            "90306a37056ae628916d1cb455f40b13f223f3a6b36c41549bef7de6dd8e364d",
+            "5e4831f743b44de7107b13f18e10781fc7304116bc126f68debc2c4e93369469"
+          ],
+          "anchor_topk": false
+        },
+        {
+          "gold_doc": "ts_138211_rel17",
+          "gold_section": "7.4.3.1",
+          "question": "How many OFDM symbols does an NR SS/PBCH block occupy?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 1,
+          "id": "Q04",
+          "latency_s": 0.035638792000099784,
+          "retrieved_ids": [
+            "2afff970070df2911d0dd7028e5793b533524031b0de98bef999b854f6fab5b3",
+            "d261b5453638576bc2945790eb8d986d78ae4351b429d3e9dcfd1d297c8e0752",
+            "7e067e12e7efafe173c8959665881a3c984ef142526e42cd4c46159817d6e516",
+            "be75a6d5fb508616459aacb118c0fc672f594e3d2e2ed6c0485ed2eeded60278",
+            "0edfb5886fb28b9f620cdb82bb9d32c7523cde528ade182482c7c73dd18458d6"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138331v170100p",
+          "gold_section": "376",
+          "question": "Which two procedures can the network reject using RRCReject?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 1,
+          "id": "Q05",
+          "latency_s": 0.04364420899946708,
+          "retrieved_ids": [
+            "a7043d8ff2e968f2f196dd8a6a572b1a3458fe80d3e71de68f3a61fa31aa8f9b",
+            "ba70846269622183de922639b8137ab1c8526f42b8f5aeaaf85dcadd5e94074d",
+            "b1fa1c884660817ea67ba9b4ae5dbec3c431ed053bd636d45c306a49cc6cca39",
+            "4b94328b5fa23115bb22093a7c8e9406b3a845e7244baffbbeb1a07bbb77d356",
+            "d79285f289a0a8dd6d9d1384206cac3347e67e1228cf500f6bf3d7b227dbc263"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138322_rel17",
+          "gold_section": "8",
+          "question": "What are the three data transfer modes of NR RLC?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 1,
+          "id": "Q06",
+          "latency_s": 0.04168795900113764,
+          "retrieved_ids": [
+            "77dd4331bae91d9893db53dd84cadf64142d593c1aa7bf42ee6b06e9e941fdad",
+            "91abd974271598db20ded3a72cc695a8a8ad70dc52cb43f00e22cf5ffba6d490",
+            "3fdda41da41ff5004e94a9e6833a679f3ea10748c2560d22a304aa0dfdb1ccc9",
+            "ebae7589352a9cd67f78b7b243f0d6546d0af41e713952850c7ff6263d33ef1e",
+            "230caaee5e4a7ead03edd030e64072057841d6835af895259e1cbd7f5ccac37b"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138322_rel17",
+          "gold_section": "7.3",
+          "question": "What does t-Reassembly detect in NR RLC?",
+          "rank": 3,
+          "rr": 0.3333333333333333,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 1,
+          "id": "Q07",
+          "latency_s": 0.034695875001489185,
+          "retrieved_ids": [
+            "f5872b100f315f7ee0e779d111345c68d37892fb6ac74aa6ac4413bf2f51bebd",
+            "a457d5d86ef9d9fa7ce19d833169bccf9b28898aa6df8a30f39a03dbed445b64",
+            "ffc09242cbcb93a62e8b9c20c69e15f5ba51ade4727a970d36215d312d66a080",
+            "211ea881f3ea5f11c00a918358fc43390165e7f9b6ab8cadd79ed77004667267",
+            "cd4311746228a12f252a3697862dd0d7ae4e912af55d296d504c519d9718430f"
+          ],
+          "anchor_topk": false
+        },
+        {
+          "gold_doc": "ts_138413_rel17",
+          "gold_section": "8.7.1.1",
+          "question": "Which NGAP procedure runs first once the TNL association is operational?",
+          "rank": 3,
+          "rr": 0.3333333333333333,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q08",
+          "latency_s": 0.03335312499984866,
+          "retrieved_ids": [
+            "770ef8ca0416f0587a18f0f58521cba3118273973a642d838f3030f39c97a60a",
+            "10eba4d47b41efc532cdf2450e90599c787a406d339b5bcf8ff81319269bc945",
+            "f65eff2ede209ea55f9df7d28a5af5a0b7f352779cf2c0fa961dd7cc1d05a44d",
+            "4d5a903eb1fdf6e1961890813bf6fe3ea229c8c187378b461d7fcae2ad0501e3",
+            "9ea7511cebbcf549f7d09628500c4f5c1da8458d4d3017856728c6b712456190"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138413_rel17",
+          "gold_section": "8.7.1.1",
+          "question": "Which two types of nodes exchange data in the NG Setup procedure?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q09",
+          "latency_s": 0.042823042000236455,
+          "retrieved_ids": [
+            "4d5a903eb1fdf6e1961890813bf6fe3ea229c8c187378b461d7fcae2ad0501e3",
+            "f65eff2ede209ea55f9df7d28a5af5a0b7f352779cf2c0fa961dd7cc1d05a44d",
+            "4c74aadc3c0617dbaa4b41df46fb493bdaa9bd70385211f5766897c20eef8d29",
+            "3d98e96b98e1a74cf25840f7a16469f58d7d18f92c2b95c9f02a347b23abc6fa",
+            "7e4c13feae225d35d6cc781b91f06d42a0e8c439b25bef38e606d7cb307bdec2"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138423_rel17",
+          "gold_section": "8.4.1.1",
+          "question": "What is exchanged during Xn Setup between two NG-RAN nodes?",
+          "rank": 3,
+          "rr": 0.3333333333333333,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 1,
+          "id": "Q10",
+          "latency_s": 0.033562791999429464,
+          "retrieved_ids": [
+            "589a6b74227b7329ad874f140966cc7cb8948cf344000e83e5695c146aae7d36",
+            "6c374c76dd3509aca71b7a665b6c67a8ebf9fd5ab60893b574b4b281a1d8f460",
+            "9ea7511cebbcf549f7d09628500c4f5c1da8458d4d3017856728c6b712456190",
+            "4c74aadc3c0617dbaa4b41df46fb493bdaa9bd70385211f5766897c20eef8d29",
+            "dbbe51a2e552f600b248336186f8d087b4013996a83ec2962c10d57912d43178"
+          ],
+          "anchor_topk": false
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "6.1",
+          "question": "In NR which sublayer offers logical channels to RLC?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q11",
+          "latency_s": 0.04157041600046796,
+          "retrieved_ids": [
+            "7beab19aac7967cc870f76572a72e7cba2436d9056cfd8189d664fb994d6ed53",
+            "c3125b269757c32ea0a41a2699455166bd0738ac85609f187b4c1cc9f2d649ee",
+            "fecc413551dfd71da6c70e2f3a22608fd362d8a470643ca0cd23621dde415af4",
+            "ff9558fa102d7e6a5f4aa961d4b862b43559569b9af6f23b3b377192f812123d",
+            "496c43d86a8b4a5ecf52e2955a50780e89e26db4ad2b0d7f70a95f8eade7d2a9"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "6.1",
+          "question": "Which NR sublayer offers radio bearers to SDAP?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q12",
+          "latency_s": 0.042557792003208306,
+          "retrieved_ids": [
+            "496c43d86a8b4a5ecf52e2955a50780e89e26db4ad2b0d7f70a95f8eade7d2a9",
+            "7beab19aac7967cc870f76572a72e7cba2436d9056cfd8189d664fb994d6ed53",
+            "f1b2e63461c4dbbc69a22d9954893814dc9c029d0c3c84192283d53c4710262a",
+            "c7639046d20ce499a0a09345e2f0f76092abd13fdfdb1b06794f7af38f5c7430",
+            "7f32d0c2cb73ed3cbe164ee3085d7526ef1998613af3afa588c3d483eb0a2627"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138331v170100p",
+          "gold_section": "391",
+          "question": "Which NR RRC message confirms successful RRC connection establishment?",
+          "rank": 0,
+          "rr": 0.0,
+          "hit_top1": false,
+          "hit_topk": false,
+          "relevant_hits_at_k": 0,
+          "id": "Q13",
+          "latency_s": 0.04324049999922863,
+          "retrieved_ids": [
+            "990bbbed7e0581b03a49370b26118b3a5003be2301edefff065166ffec84d10b",
+            "d1f2f8f7c3f797f30da0797a36f2e3cb3d126e9b90c86acf39fbbcac3ea3ee60",
+            "ee4b5d32b1f43b00f35736ff33114a880d65ff2603b05eeff0409bef1a7f9a4f",
+            "a7043d8ff2e968f2f196dd8a6a572b1a3458fe80d3e71de68f3a61fa31aa8f9b",
+            "8b8f99bff427b6b32362fa3b62eae23b8e6156b8b8f8038206222b5224fed5b1"
+          ],
+          "anchor_topk": false
+        },
+        {
+          "gold_doc": "ts_138331v170100p",
+          "gold_section": "377",
+          "question": "Can an NR RRCRelease command the suspension of an RRC connection?",
+          "rank": 0,
+          "rr": 0.0,
+          "hit_top1": false,
+          "hit_topk": false,
+          "relevant_hits_at_k": 0,
+          "id": "Q14",
+          "latency_s": 0.03521208299935097,
+          "retrieved_ids": [
+            "7e049051b7ef7f40f3d3e54ee854e38d4d81dda16188e7fa074fbb1e4270622b",
+            "8302d2b7f9c08ec03170c11faacdd27d7b60bef64260c403e338783f46712bb4",
+            "ea979c788b8dcbb372c516ea3a69f692fb3fb0856ee29186d623683b361ae3bb",
+            "f31a3f68e571938d9053c810878d97b1fc4d4edf30093c907e7a925eee054ccd",
+            "635ab7854761db7cda1136b5bdc2e674157fb945019e774ba6f99045c06abe2b"
+          ],
+          "anchor_topk": false
+        },
+        {
+          "gold_doc": "ts_138401_rel17",
+          "gold_section": "10",
+          "question": "Which interface links the gNB-CU-CP with the gNB-CU-UP?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q15",
+          "latency_s": 0.036976125000364846,
+          "retrieved_ids": [
+            "98db69e352741fecc06e0a9e7a2fc4a3d7b3ab81393ec1567e50645bf121062d",
+            "f2a55dd714a6ff19f009dca22e51687574a3d152eae9f1c4963ea75ab84c5fc3",
+            "dfde1b7394c12c14262a683fb6736cb356e19dd69e23f1274c133160f932d970",
+            "f6f4006b0d627a148b8658bf57fb31df6cddfa0558c7906a551832043bfeae06",
+            "969d8dc5e3fde8555408cdbca6f0cc897f694d0396a66b0b291b62d2354dbbf4"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138401_rel17",
+          "gold_section": "10",
+          "question": "In a split gNB which unit hosts the RLC MAC and PHY layers?",
+          "rank": 4,
+          "rr": 0.25,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q16",
+          "latency_s": 0.03721033399779117,
+          "retrieved_ids": [
+            "93f7a4451fc74c7246ad3a626189bf5ea94defcf7955e0133b4e801606fd71de",
+            "97280803c06b3c0465fcb6c22f371784147f59886f82f3ef1a1e30b814b02cfc",
+            "3274d514e21a8a71fcc3be572a2b60b0c2a0bf040e96020614833b6029f81f60",
+            "a070c3a49e8906c8387645ee02f0a9879f1915924ca8130709efe928e9d36f07",
+            "ccd46d1eb772250d02c02ec388f40822c065db3d03cdd36508f6d1d44c574a84"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138401_rel17",
+          "gold_section": "21",
+          "question": "Which identifier uniquely identifies a UE over NG within the AMF?",
+          "rank": 3,
+          "rr": 0.3333333333333333,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q17",
+          "latency_s": 0.03865774999940186,
+          "retrieved_ids": [
+            "f63e1811a9f5ec821026297aee02679040f3f94becba3124ec6d3abb0dd3d5e8",
+            "022803fd7d3c7be6b1cd7f21e840d42e0ec0b7c599553c05d73f52f9c76aae26",
+            "a946a3e913a388ca3b3364b4c951909984743c8934f92e188d20cd73467bbb48",
+            "6083ba84c8d52bd2c83836d0056df2ed183202b18302289e5365619d087d2fac",
+            "888c5f30132c669a7e86368e0b006eb7b9776588eae9188505e22ea4beedaddc"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "63",
+          "question": "In NR which RNTI identifies the random access response in the downlink?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q18",
+          "latency_s": 0.03659808299926226,
+          "retrieved_ids": [
+            "bd04fdbc0599c46b346376784846c346d0aaa991c00cbb40d5e71773528011b1",
+            "9833d331dd7fe1deb88b9688ee8d870b703f18a16a2bdff11a435aa2aa5851da",
+            "bfcdc818f1017159e417681863e88c8c0f66b6dbfc8110dd21366823f733b26a",
+            "5f9660ea6ccbc00532a2ef473a4ba442acfe2c48ce7206b07d83dddc6bf3b567",
+            "cdc36756741b0d4bdfb0df76d12de78cb0e468f25c8858775d9cc8941edc5314"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138211_rel17",
+          "gold_section": "7.4.3.1",
+          "question": "What is the width of an SS/PBCH block in subcarriers?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q19",
+          "latency_s": 0.03704508300143061,
+          "retrieved_ids": [
+            "2afff970070df2911d0dd7028e5793b533524031b0de98bef999b854f6fab5b3",
+            "4b60c2b69891cbcefa73ded13c9de68771c2e4dfca997ff58cc6b579ea71c5c7",
+            "e831fadc1117375d0747a9bb02e2627aa9bbade5c88711629f64b65d2cc3396c",
+            "d261b5453638576bc2945790eb8d986d78ae4351b429d3e9dcfd1d297c8e0752",
+            "61066e69377245d1357a96f4840da811ffccce2c02ca7727ddb854b1125a9598"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138212_rel17",
+          "gold_section": "8.4.1.3",
+          "question": "In SCI format 2-C how many bits are allocated to the Destination ID?",
+          "rank": 4,
+          "rr": 0.25,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 1,
+          "id": "Q20",
+          "latency_s": 0.0364700409991201,
+          "retrieved_ids": [
+            "0f6558f7331deca69378e68564606395515cd2fab335aac493fb7e98e6a9458c",
+            "f3b6dac54c94e6081cebbd84078d37957a687562ae2f79d127c6d83914ad50b4",
+            "21fe3f60adf28bfd736485fbdd9a34788874d02b9313ab220f24a9a3105b5a01",
+            "89f289baf27a083fa55fc91ebe71abaf13c70932f372742c0b4d7b36d1e32596",
+            "ec40248eba2500aeaf087c48bead745a01687462feeff2e562375342153e10c1"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138212_rel17",
+          "gold_section": "8.4.1.3",
+          "question": "Can SCI format 2-C be used for broadcast or only for unicast?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 3,
+          "id": "Q21",
+          "latency_s": 0.038459583000076236,
+          "retrieved_ids": [
+            "3e919279cd5f26bbd2c503e0f5974a27dcc8710591d8d38287a2e04f56d70f76",
+            "8f83036a77ad7e3a1cf55386c64607635cc37bd62f54289f0e9d1f90d1f6e298",
+            "89f289baf27a083fa55fc91ebe71abaf13c70932f372742c0b4d7b36d1e32596",
+            "f7268da64b0a461705fad79b9e1d99114c8c28d963e493ce4dc2ae0cd90a7f83",
+            "665ecbe1ec59f08b5cc8ef395a55f05afcd862435b50ea274de7436fcb0f65d5"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "7.10",
+          "question": "Does TS 38.300 support segmentation of RRC messages in both uplink and downlink?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 3,
+          "id": "Q22",
+          "latency_s": 0.03721474999838392,
+          "retrieved_ids": [
+            "36e44b741358741bc562b42783456d7fb92b4aa6ed33171f1bf3b3fd32a6f4b1",
+            "6d28daa67e97c4d41672c596b7632a028cc9bfe4fec6ae88b64863769991ef84",
+            "a34e1221523db950c50c3a2329bb626bcc204fffae467c7e8e6ba4396153d709",
+            "664a0a3e07a9e7107fbfa6e6982d8ee93c0df60072766174490296ec6dd5ef39",
+            "164d4b008f94840c09bc9c58a06108a228158664206c88774ea31894dd87c40a"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138322_rel17",
+          "gold_section": "7.3",
+          "question": "Which timer stops an AM RLC receiver from sending a STATUS PDU too frequently?",
+          "rank": 4,
+          "rr": 0.25,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 1,
+          "id": "Q23",
+          "latency_s": 0.03704341699994984,
+          "retrieved_ids": [
+            "704cbbe2d549cc6e274fd363f9990411b43a1387a77130d292116ebe230d99e4",
+            "f609cf7a54def6feb580ead51fbf080263c3c173804c909832bc3bf5bb0c2fcc",
+            "46e65cb82b8b52d5e9cab8648cb2de954b4fdcdd8eb0e9958ead5a85392c7a81",
+            "bd5b3fe42650b0055a488c66e0a167b64e681ef6b8fd4ac9305ce92059dabcde",
+            "ab68035002c5d20ec03eb708822439c7bbaa540f5068ddee627056e5f07b93ba"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "58",
+          "question": "In RRC_CONNECTED who controls UE mobility?",
+          "rank": 3,
+          "rr": 0.3333333333333333,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 1,
+          "id": "Q24",
+          "latency_s": 0.040906417001679074,
+          "retrieved_ids": [
+            "3b5f718eff5f713182bd3fb53148b69e51c89d6544bb4b708c0839931dfd6aa6",
+            "bec13dc2e13b226a3982b10704245e481191d964903f5b5368362b52c90cc31c",
+            "d14a6ec2919554cf5d1f7fa00e0c7ed1110ea6e0df0f2009ab3b041c9333a5e2",
+            "405acfafad5a0654dd390f7c78a89a8ad2fb81241330b20a0926b53620724f3c",
+            "8efdf70ddd81abd08345e32cc69b5b6e7605eeef920f7cdceb9f349733e9a97f"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "16.9.8",
+          "question": "In NR sidelink Mode 2 what does UE-B use the resource information from UE-A for during inter-UE coordination?",
+          "rank": 0,
+          "rr": 0.0,
+          "hit_top1": false,
+          "hit_topk": false,
+          "relevant_hits_at_k": 0,
+          "id": "Q25",
+          "latency_s": 0.04757616700226208,
+          "retrieved_ids": [
+            "264db50c2c18feb25d27945aab9dd5e394571f421064294e8682adadf2e9b1e7",
+            "0d6fb91ac614eb65398fde9365c1c7cdb462086b9031a611374b515b386e4e28",
+            "8d6f33d699f4d94432c1c3fe6dc24f353534b587b8163009e2f09f04108afcfc",
+            "9107fac0e14a18749636b8eb906afdf8e13876a3773c029353f9b7060d6fec52",
+            "9214f3f10ed312c9ac26ba13eee5871f50a3c9516aa2c67b17cf3e2cfdc4eee0"
+          ],
+          "anchor_topk": false
+        }
+      ]
+    },
+    "keyword": {
+      "settings": {
+        "mode": "keyword",
+        "routing": "off",
+        "rerank": false
+      },
+      "summary": {
+        "n": 25,
+        "k": 5,
+        "MRR": 0.6813,
+        "top1_accuracy": 0.6,
+        "topk_accuracy": 0.8,
+        "avg_relevant_hits_at_k": 1.6,
+        "p50_latency_s": 0.004238,
+        "p95_latency_s": 0.006742,
+        "anchor_cases": 25,
+        "anchor_topk_rate": 0.8
+      },
+      "results": [
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "58",
+          "question": "In NR RRC_CONNECTED where is the UE AS context stored?",
+          "rank": 5,
+          "rr": 0.2,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 1,
+          "id": "Q01",
+          "latency_s": 0.006595625000045402,
+          "retrieved_ids": [
+            "2576348e7aec2113dec434a340b262b9a6c4dd5c49b15863d368bd22d8653e18",
+            "2373769df60dbe8638a633316d14393b354519c007be8142e54f0d6c6aa90e6c",
+            "4020ee74f92bd688ba782c7178ae1766426d665d1a97670ebaa5fbe5815331e3",
+            "768488ec1de3451b372476fb6c3ed5c31ae146e3330b83726bbceb63d758dcd3",
+            "d14a6ec2919554cf5d1f7fa00e0c7ed1110ea6e0df0f2009ab3b041c9333a5e2"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138331v170100p",
+          "gold_section": "88",
+          "question": "For NR reconfiguration with sync on the MCG without sl-PathSwitchConfig which timer is started for the SpCell?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q02",
+          "latency_s": 0.006252041002881015,
+          "retrieved_ids": [
+            "726997ac5030169912db01b87ae6dfa46f5f76111c122262bda52a192113fb23",
+            "4c3f5d6a2987219db64aa8b000fb9370b995a04e5a9e85048694a3e7c443deec",
+            "cd0bb930d93298382059b6727cd205b8cfe6a858a3b350e33dbc9ab78a57a7e7",
+            "d84f0bfeca51d93c3ca222632acc444a66b8f9ba111de5d4780a80a32806205e",
+            "7892d3a3ea8da5787f31ea3561fb4cb6f209f5fc228b58e824679bc8c406c9b8"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138401_rel17",
+          "gold_section": "10",
+          "question": "Which two gNB components does F1-C connect?",
+          "rank": 0,
+          "rr": 0.0,
+          "hit_top1": false,
+          "hit_topk": false,
+          "relevant_hits_at_k": 0,
+          "id": "Q03",
+          "latency_s": 0.0008981250030046795,
+          "retrieved_ids": [
+            "f52b2843e059763f467c19a8b99270009c27aee4f9736cd2ba5c74b47ff871ce",
+            "c0beef17e5aa6a277d44c5c23fb6db5d7a2798e867308ba1a2761c0f6c3b1e6c",
+            "11185cb0719559704278dc82715b851ed709b2cfe825a4d6c163af56cd170b4b",
+            "a31e0ec543360a2b769283ada00a2763ead2408a7ff76dfae0f8a3ea55a8df3f",
+            "39ae59ec79aae9b4bda4322a73710e8f73f7f3522ff9b2d5da66113185443eae"
+          ],
+          "anchor_topk": false
+        },
+        {
+          "gold_doc": "ts_138211_rel17",
+          "gold_section": "7.4.3.1",
+          "question": "How many OFDM symbols does an NR SS/PBCH block occupy?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q04",
+          "latency_s": 0.0013472500031639356,
+          "retrieved_ids": [
+            "2bfff91adef505ad47246b4865c4d697b08de7b453eed0e666c7e830e1fc733b",
+            "2afff970070df2911d0dd7028e5793b533524031b0de98bef999b854f6fab5b3",
+            "518585065a1ec58e58e44749409804feb8558c41135e3d735bb5e5a97ea25d49",
+            "20640209f90e3a69bf9aa189b01163048b3336510e7ca05748e76d64cd0a6a74",
+            "25e964305d0f2c4da1b9808f2ad2b9d1c3993885c0cf54f06bbc84063bc601ec"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138331v170100p",
+          "gold_section": "376",
+          "question": "Which two procedures can the network reject using RRCReject?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q05",
+          "latency_s": 0.0034249999989697244,
+          "retrieved_ids": [
+            "a7043d8ff2e968f2f196dd8a6a572b1a3458fe80d3e71de68f3a61fa31aa8f9b",
+            "d2f6c1fee51c4d536dbb1341bf0e7210471c7eb6b3d636c4135cafe308135bd0",
+            "ba70846269622183de922639b8137ab1c8526f42b8f5aeaaf85dcadd5e94074d",
+            "49e6f42425efe4151269a0562e1be3875bcbb6ec026b2e78e30776c30bb8d27f",
+            "b5600e1baf53bf8fee7f1557938558c8bec948d28c3d56b152c0f20826ea7e1a"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138322_rel17",
+          "gold_section": "8",
+          "question": "What are the three data transfer modes of NR RLC?",
+          "rank": 2,
+          "rr": 0.5,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 1,
+          "id": "Q06",
+          "latency_s": 0.004657625002437271,
+          "retrieved_ids": [
+            "197fa61bfc21889ad2e5bacc3fb7af679ff051e5f5fa09cf1c686e5da75a1525",
+            "b4734222c21434ba10ce16c8ce67176ff64851e9f0fa07945e3dcfba8cef5a13",
+            "4b16182ae1a84927c619d93b2383693fa58fc60b838d2ac5d8ae647b8208da1c",
+            "9aca4a93f3233f4155ee7d72ebe47b2b917f204f87e27ba6e7b7ae8efd18b6bf",
+            "b3d4e096c02eed9bca3f79f1a0670ce38b53be1a5d24bc3159ffcd7b88d2187c"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138322_rel17",
+          "gold_section": "7.3",
+          "question": "What does t-Reassembly detect in NR RLC?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 3,
+          "id": "Q07",
+          "latency_s": 0.0021644170010404196,
+          "retrieved_ids": [
+            "8c33c490cc113922255d3cc394ce1f5c701d32cc35ea7ade3f499d1bd18765cb",
+            "bd5b3fe42650b0055a488c66e0a167b64e681ef6b8fd4ac9305ce92059dabcde",
+            "37ded6f749ac1506e7e1051ee3e6f06f63eb75c8c0cf54788ba45bd49cf38eb8",
+            "ffc09242cbcb93a62e8b9c20c69e15f5ba51ade4727a970d36215d312d66a080",
+            "cd4311746228a12f252a3697862dd0d7ae4e912af55d296d504c519d9718430f"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138413_rel17",
+          "gold_section": "8.7.1.1",
+          "question": "Which NGAP procedure runs first once the TNL association is operational?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q08",
+          "latency_s": 0.004238292000081856,
+          "retrieved_ids": [
+            "f65eff2ede209ea55f9df7d28a5af5a0b7f352779cf2c0fa961dd7cc1d05a44d",
+            "4d5a903eb1fdf6e1961890813bf6fe3ea229c8c187378b461d7fcae2ad0501e3",
+            "c87bab47bc6133fc349ffe5bbeb708eab9d39dee5a6e9fbdc4851f1aadf03de9",
+            "6669bfbbcabdfed6872b222b480ec920082e3a388f5ca3e8535e61b5364147e8",
+            "87bf86b88957eec318f0aa15423c448e63f7ea39f9f0c6d1285c8a7a4165f959"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138413_rel17",
+          "gold_section": "8.7.1.1",
+          "question": "Which two types of nodes exchange data in the NG Setup procedure?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 1,
+          "id": "Q09",
+          "latency_s": 0.005823375002364628,
+          "retrieved_ids": [
+            "4d5a903eb1fdf6e1961890813bf6fe3ea229c8c187378b461d7fcae2ad0501e3",
+            "6669bfbbcabdfed6872b222b480ec920082e3a388f5ca3e8535e61b5364147e8",
+            "8b5270d2f6edba1bf510d97d934c79c9005a2eac5d803b6025a8555fa510d4cb",
+            "c87bab47bc6133fc349ffe5bbeb708eab9d39dee5a6e9fbdc4851f1aadf03de9",
+            "7e4c13feae225d35d6cc781b91f06d42a0e8c439b25bef38e606d7cb307bdec2"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138423_rel17",
+          "gold_section": "8.4.1.1",
+          "question": "What is exchanged during Xn Setup between two NG-RAN nodes?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q10",
+          "latency_s": 0.0024367919977521524,
+          "retrieved_ids": [
+            "8b5270d2f6edba1bf510d97d934c79c9005a2eac5d803b6025a8555fa510d4cb",
+            "c4f7287c5d8da9e2cd65b10de45dfe876a2f8f78a043b85a8d6a5e6d8b3c122a",
+            "bf466ec4b58e879a8c5a8e05444bf8feea690dbd3a1765eae40446987776fb65",
+            "c87bab47bc6133fc349ffe5bbeb708eab9d39dee5a6e9fbdc4851f1aadf03de9",
+            "c4e372ccbe4e2fb5142ca9ed12d6f7e055058658d8eeb91998c2f16156cdbfbf"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "6.1",
+          "question": "In NR which sublayer offers logical channels to RLC?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q11",
+          "latency_s": 0.0035862500008079223,
+          "retrieved_ids": [
+            "df8b62d28c8a565dbfee39973bb1744b030d2a4cfedd9ce9d676eb8d04f9ad10",
+            "7beab19aac7967cc870f76572a72e7cba2436d9056cfd8189d664fb994d6ed53",
+            "b3d4e096c02eed9bca3f79f1a0670ce38b53be1a5d24bc3159ffcd7b88d2187c",
+            "7f32d0c2cb73ed3cbe164ee3085d7526ef1998613af3afa588c3d483eb0a2627",
+            "fecc413551dfd71da6c70e2f3a22608fd362d8a470643ca0cd23621dde415af4"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "6.1",
+          "question": "Which NR sublayer offers radio bearers to SDAP?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q12",
+          "latency_s": 0.002496541001164587,
+          "retrieved_ids": [
+            "df8b62d28c8a565dbfee39973bb1744b030d2a4cfedd9ce9d676eb8d04f9ad10",
+            "7beab19aac7967cc870f76572a72e7cba2436d9056cfd8189d664fb994d6ed53",
+            "7f32d0c2cb73ed3cbe164ee3085d7526ef1998613af3afa588c3d483eb0a2627",
+            "f1b2e63461c4dbbc69a22d9954893814dc9c029d0c3c84192283d53c4710262a",
+            "45eb84015a3a3c970f9bbc821aea14c289f50a01cd7e310dd4f7db57aea2a352"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138331v170100p",
+          "gold_section": "391",
+          "question": "Which NR RRC message confirms successful RRC connection establishment?",
+          "rank": 0,
+          "rr": 0.0,
+          "hit_top1": false,
+          "hit_topk": false,
+          "relevant_hits_at_k": 0,
+          "id": "Q13",
+          "latency_s": 0.0015355830000771675,
+          "retrieved_ids": [
+            "ee4b5d32b1f43b00f35736ff33114a880d65ff2603b05eeff0409bef1a7f9a4f",
+            "d2f6c1fee51c4d536dbb1341bf0e7210471c7eb6b3d636c4135cafe308135bd0",
+            "cf64f9de915b38f374a5d84248cd48afc50b8878d3cd7d4e3bd491865f80a9f0",
+            "fb918f287b0ee2ccbe05e3b4516270d698062d7805be0e26ae8de4efde8cdd8b",
+            "f31a3f68e571938d9053c810878d97b1fc4d4edf30093c907e7a925eee054ccd"
+          ],
+          "anchor_topk": false
+        },
+        {
+          "gold_doc": "ts_138331v170100p",
+          "gold_section": "377",
+          "question": "Can an NR RRCRelease command the suspension of an RRC connection?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q14",
+          "latency_s": 0.004845041999942623,
+          "retrieved_ids": [
+            "87720a9e803034044ee9dc13977fec90aa1203ba9ba2c9afee59bbddb0c6f53c",
+            "2a7680bad5fb1c003e7e319521bfc446d68497812fc2762880d12d854377a9d3",
+            "7e049051b7ef7f40f3d3e54ee854e38d4d81dda16188e7fa074fbb1e4270622b",
+            "b6da3518079ce2e5c0fcda74c8bf33e5d1c725dbfa8dee3ecbff0616f63b9c4d",
+            "5f40ffc78339f44b0488a240b4db07ffa12e96e9199f16179453b776a9044ad6"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138401_rel17",
+          "gold_section": "10",
+          "question": "Which interface links the gNB-CU-CP with the gNB-CU-UP?",
+          "rank": 0,
+          "rr": 0.0,
+          "hit_top1": false,
+          "hit_topk": false,
+          "relevant_hits_at_k": 0,
+          "id": "Q15",
+          "latency_s": 0.0034402919991407543,
+          "retrieved_ids": [
+            "f6f4006b0d627a148b8658bf57fb31df6cddfa0558c7906a551832043bfeae06",
+            "98884728bbfe8ece3fcd9a3e24153995dc77260f830b5614ff5a72cbec2e100f",
+            "319c7133a62412cad9dba033b8c7e52ef969cfe6acf0bd746a7d2c6c11fd9ac9",
+            "775f2b9d004ebf6a92a08686a85d15904ba19ae63026d021e1235aa70d569c21",
+            "d71ad58465fb2ff3147436ca7471ba02894e8f70a32245a469a89cd4f47b03e5"
+          ],
+          "anchor_topk": false
+        },
+        {
+          "gold_doc": "ts_138401_rel17",
+          "gold_section": "10",
+          "question": "In a split gNB which unit hosts the RLC MAC and PHY layers?",
+          "rank": 2,
+          "rr": 0.5,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 1,
+          "id": "Q16",
+          "latency_s": 0.005982750000839587,
+          "retrieved_ids": [
+            "97280803c06b3c0465fcb6c22f371784147f59886f82f3ef1a1e30b814b02cfc",
+            "a070c3a49e8906c8387645ee02f0a9879f1915924ca8130709efe928e9d36f07",
+            "93f7a4451fc74c7246ad3a626189bf5ea94defcf7955e0133b4e801606fd71de",
+            "d9d0acb49ecc5b6bff3aacc6df3202da1d222ebb7f176d8322ed3d0dc060486c",
+            "335715ce31f35094e44ae79bcd11549eea4bdcf1718c89fe1ec98f9d1f36e993"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138401_rel17",
+          "gold_section": "21",
+          "question": "Which identifier uniquely identifies a UE over NG within the AMF?",
+          "rank": 2,
+          "rr": 0.5,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 1,
+          "id": "Q17",
+          "latency_s": 0.004779999999300344,
+          "retrieved_ids": [
+            "022803fd7d3c7be6b1cd7f21e840d42e0ec0b7c599553c05d73f52f9c76aae26",
+            "2ffbcd9844d73b94b4a4a20aa9bc9f9b280ba3827186899f6536a7d6743523a7",
+            "60350c9e42586800d4da45d0c6a76b3747be972cbe1e80626575c25f54b05527",
+            "edc2b7658f369e76bf23c51ecf81047cafe3781413b030f02744fb321e9c59c2",
+            "8a2150d24e025f29073adce71fc515e2661b3e625c3090d9d89cfc3f46bbd968"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "63",
+          "question": "In NR which RNTI identifies the random access response in the downlink?",
+          "rank": 3,
+          "rr": 0.3333333333333333,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q18",
+          "latency_s": 0.004387375000078464,
+          "retrieved_ids": [
+            "14aa8ce7273aca1f59f45ee765a938a7be9e88d8709b0b5ca2dacda6a3b50380",
+            "3e20a3d537d91e54e71197b1aa2fd11bc1c65db3685d9e000ef3fce69fb54fb8",
+            "bfcdc818f1017159e417681863e88c8c0f66b6dbfc8110dd21366823f733b26a",
+            "37750e8f6390458b0c85b18b4f1d9a475a74ce687587cbd7573a152c913bdc91",
+            "bd04fdbc0599c46b346376784846c346d0aaa991c00cbb40d5e71773528011b1"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138211_rel17",
+          "gold_section": "7.4.3.1",
+          "question": "What is the width of an SS/PBCH block in subcarriers?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q19",
+          "latency_s": 0.006492833999800496,
+          "retrieved_ids": [
+            "2afff970070df2911d0dd7028e5793b533524031b0de98bef999b854f6fab5b3",
+            "fce69589fc4ca49db198058f0da8ae8669a226e39b5776a8249a0645fa294318",
+            "4b60c2b69891cbcefa73ded13c9de68771c2e4dfca997ff58cc6b579ea71c5c7",
+            "fb05f9b88b8e8d3ad38e16d7e47f90bb2289def51a8a0a4ea2322897ac1b9484",
+            "0edfb5886fb28b9f620cdb82bb9d32c7523cde528ade182482c7c73dd18458d6"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138212_rel17",
+          "gold_section": "8.4.1.3",
+          "question": "In SCI format 2-C how many bits are allocated to the Destination ID?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 3,
+          "id": "Q20",
+          "latency_s": 0.005578000000241445,
+          "retrieved_ids": [
+            "8f83036a77ad7e3a1cf55386c64607635cc37bd62f54289f0e9d1f90d1f6e298",
+            "89f289baf27a083fa55fc91ebe71abaf13c70932f372742c0b4d7b36d1e32596",
+            "6073dc3e6c80f402e91b59098886b0d2e5ea251ea7883a361a3f6ce1191af1a2",
+            "3e919279cd5f26bbd2c503e0f5974a27dcc8710591d8d38287a2e04f56d70f76",
+            "e51b4e7dca0da4fe2723b96c96e59cf0d4bf39a3e77f84053df37df2696fbfe2"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138212_rel17",
+          "gold_section": "8.4.1.3",
+          "question": "Can SCI format 2-C be used for broadcast or only for unicast?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 3,
+          "id": "Q21",
+          "latency_s": 0.003970916997786844,
+          "retrieved_ids": [
+            "3e919279cd5f26bbd2c503e0f5974a27dcc8710591d8d38287a2e04f56d70f76",
+            "8f83036a77ad7e3a1cf55386c64607635cc37bd62f54289f0e9d1f90d1f6e298",
+            "89f289baf27a083fa55fc91ebe71abaf13c70932f372742c0b4d7b36d1e32596",
+            "dba42fe055a7d794867214fb8832a9edb7b4a17c24442f6b5b6fd9905dcd9350",
+            "dfe71cf87a99519a20a3b70aa1a457a19ac3a2fc16714a82679a6fd1ec8f1881"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "7.10",
+          "question": "Does TS 38.300 support segmentation of RRC messages in both uplink and downlink?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 3,
+          "id": "Q22",
+          "latency_s": 0.007234999997308478,
+          "retrieved_ids": [
+            "36e44b741358741bc562b42783456d7fb92b4aa6ed33171f1bf3b3fd32a6f4b1",
+            "6d28daa67e97c4d41672c596b7632a028cc9bfe4fec6ae88b64863769991ef84",
+            "a34e1221523db950c50c3a2329bb626bcc204fffae467c7e8e6ba4396153d709",
+            "f86af034ecaae181b7ae38ae2519bfc7af75530d937df5254131bf2eb4c49c23",
+            "0c968aba29a0bcc7e6b59de185e95fab3a64f07f4abb1ca3f9ffd9c639272689"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138322_rel17",
+          "gold_section": "7.3",
+          "question": "Which timer stops an AM RLC receiver from sending a STATUS PDU too frequently?",
+          "rank": 0,
+          "rr": 0.0,
+          "hit_top1": false,
+          "hit_topk": false,
+          "relevant_hits_at_k": 0,
+          "id": "Q23",
+          "latency_s": 0.0027317499989294447,
+          "retrieved_ids": [
+            "ab68035002c5d20ec03eb708822439c7bbaa540f5068ddee627056e5f07b93ba",
+            "9b5a89a01688483c9adbcabd3cf82135923ecb8e652e57bed6668f606bbfa27a",
+            "e6420bae383f088928d72674c1793944c6fab635bb2bb1c8a161cbbc73edfe7f",
+            "e22c8a1ad611094e78f51b400222bb5313115fb5424938e7c4f952d5f4f867e0",
+            "e8f0292ee7fe7b40eca38a492b64e33f538c6da5db0b515e7eef067056bbddaa"
+          ],
+          "anchor_topk": false
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "58",
+          "question": "In RRC_CONNECTED who controls UE mobility?",
+          "rank": 0,
+          "rr": 0.0,
+          "hit_top1": false,
+          "hit_topk": false,
+          "relevant_hits_at_k": 0,
+          "id": "Q24",
+          "latency_s": 0.0029358339997997973,
+          "retrieved_ids": [
+            "6ff184843fd7608ea4f5dbcede23885bc0577969a73b02bc1d244c4179784a18",
+            "405acfafad5a0654dd390f7c78a89a8ad2fb81241330b20a0926b53620724f3c",
+            "9d58b3a4b9d8b4d08d4be7a0617250289e3a03867f672d0400dd2b68be315e7d",
+            "c023df1f3a77c67fe7f806132677c18c03d3a508afb2f3239383d14daf50b753",
+            "8efdf70ddd81abd08345e32cc69b5b6e7605eeef920f7cdceb9f349733e9a97f"
+          ],
+          "anchor_topk": false
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "16.9.8",
+          "question": "In NR sidelink Mode 2 what does UE-B use the resource information from UE-A for during inter-UE coordination?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 3,
+          "id": "Q25",
+          "latency_s": 0.006778374998248182,
+          "retrieved_ids": [
+            "14a47cbcb2f914859fe3765cee92a27a53267a8ba29d798df2c915788426d18c",
+            "8c80f2058fd277293f449fced3e9daffa3e668e0f473951d26e47a0cefc78847",
+            "d4926133dac1a77bd01c2b6176325aa754f4906f7fceb7d9454e4e9ddbec51e0",
+            "d8af0bd073da3fb6a35c5c2436202b6b5a19622946e8d9290a63f63969db7c5a",
+            "ec9773bfbaa31fff9322079761d48939f35a6934dfd208e0af047dc19c14f209"
+          ],
+          "anchor_topk": true
+        }
+      ]
+    },
+    "hybrid": {
+      "settings": {
+        "mode": "hybrid",
+        "routing": "off",
+        "rerank": false
+      },
+      "summary": {
+        "n": 25,
+        "k": 5,
+        "MRR": 0.6947,
+        "top1_accuracy": 0.6,
+        "topk_accuracy": 0.84,
+        "avg_relevant_hits_at_k": 1.72,
+        "p50_latency_s": 0.043439,
+        "p95_latency_s": 0.052373,
+        "anchor_cases": 25,
+        "anchor_topk_rate": 0.8
+      },
+      "results": [
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "58",
+          "question": "In NR RRC_CONNECTED where is the UE AS context stored?",
+          "rank": 0,
+          "rr": 0.0,
+          "hit_top1": false,
+          "hit_topk": false,
+          "relevant_hits_at_k": 0,
+          "id": "Q01",
+          "latency_s": 0.04353933299717028,
+          "retrieved_ids": [
+            "79fea044c85987af87a7060a16b7fea248db5df1493e3739be102fd1c35c1534",
+            "751cdb3b8bdd6cea403cce0b79199362e38a9496e8ce8a3b6d4b5f7c0098a6c4",
+            "768488ec1de3451b372476fb6c3ed5c31ae146e3330b83726bbceb63d758dcd3",
+            "bf7741e61e860b083267324798a50e6e13fd1ccc06b9f401d0bb39237573b0e9",
+            "761d32159b640a4c4b682ebac191037c5baed71e6f8e0a74703172500082e203"
+          ],
+          "anchor_topk": false
+        },
+        {
+          "gold_doc": "ts_138331v170100p",
+          "gold_section": "88",
+          "question": "For NR reconfiguration with sync on the MCG without sl-PathSwitchConfig which timer is started for the SpCell?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q02",
+          "latency_s": 0.059408999997685896,
+          "retrieved_ids": [
+            "726997ac5030169912db01b87ae6dfa46f5f76111c122262bda52a192113fb23",
+            "d84f0bfeca51d93c3ca222632acc444a66b8f9ba111de5d4780a80a32806205e",
+            "4c3f5d6a2987219db64aa8b000fb9370b995a04e5a9e85048694a3e7c443deec",
+            "cd0bb930d93298382059b6727cd205b8cfe6a858a3b350e33dbc9ab78a57a7e7",
+            "25f6433160f152e333b34f58bd46ee34921a29773dc8388f9bb43cec413441cd"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138401_rel17",
+          "gold_section": "10",
+          "question": "Which two gNB components does F1-C connect?",
+          "rank": 5,
+          "rr": 0.2,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 1,
+          "id": "Q03",
+          "latency_s": 0.044364042001689086,
+          "retrieved_ids": [
+            "11185cb0719559704278dc82715b851ed709b2cfe825a4d6c163af56cd170b4b",
+            "c0beef17e5aa6a277d44c5c23fb6db5d7a2798e867308ba1a2761c0f6c3b1e6c",
+            "f6f4006b0d627a148b8658bf57fb31df6cddfa0558c7906a551832043bfeae06",
+            "f52b2843e059763f467c19a8b99270009c27aee4f9736cd2ba5c74b47ff871ce",
+            "98db69e352741fecc06e0a9e7a2fc4a3d7b3ab81393ec1567e50645bf121062d"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138211_rel17",
+          "gold_section": "7.4.3.1",
+          "question": "How many OFDM symbols does an NR SS/PBCH block occupy?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 3,
+          "id": "Q04",
+          "latency_s": 0.037366917000326794,
+          "retrieved_ids": [
+            "2afff970070df2911d0dd7028e5793b533524031b0de98bef999b854f6fab5b3",
+            "4b60c2b69891cbcefa73ded13c9de68771c2e4dfca997ff58cc6b579ea71c5c7",
+            "20640209f90e3a69bf9aa189b01163048b3336510e7ca05748e76d64cd0a6a74",
+            "2bfff91adef505ad47246b4865c4d697b08de7b453eed0e666c7e830e1fc733b",
+            "d261b5453638576bc2945790eb8d986d78ae4351b429d3e9dcfd1d297c8e0752"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138331v170100p",
+          "gold_section": "376",
+          "question": "Which two procedures can the network reject using RRCReject?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 1,
+          "id": "Q05",
+          "latency_s": 0.045959166000102414,
+          "retrieved_ids": [
+            "a7043d8ff2e968f2f196dd8a6a572b1a3458fe80d3e71de68f3a61fa31aa8f9b",
+            "ba70846269622183de922639b8137ab1c8526f42b8f5aeaaf85dcadd5e94074d",
+            "d2f6c1fee51c4d536dbb1341bf0e7210471c7eb6b3d636c4135cafe308135bd0",
+            "b1fa1c884660817ea67ba9b4ae5dbec3c431ed053bd636d45c306a49cc6cca39",
+            "4b94328b5fa23115bb22093a7c8e9406b3a845e7244baffbbeb1a07bbb77d356"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138322_rel17",
+          "gold_section": "8",
+          "question": "What are the three data transfer modes of NR RLC?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q06",
+          "latency_s": 0.047561167000822024,
+          "retrieved_ids": [
+            "b4734222c21434ba10ce16c8ce67176ff64851e9f0fa07945e3dcfba8cef5a13",
+            "91abd974271598db20ded3a72cc695a8a8ad70dc52cb43f00e22cf5ffba6d490",
+            "77dd4331bae91d9893db53dd84cadf64142d593c1aa7bf42ee6b06e9e941fdad",
+            "197fa61bfc21889ad2e5bacc3fb7af679ff051e5f5fa09cf1c686e5da75a1525",
+            "3fdda41da41ff5004e94a9e6833a679f3ea10748c2560d22a304aa0dfdb1ccc9"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138322_rel17",
+          "gold_section": "7.3",
+          "question": "What does t-Reassembly detect in NR RLC?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 1,
+          "id": "Q07",
+          "latency_s": 0.03952324999772827,
+          "retrieved_ids": [
+            "ffc09242cbcb93a62e8b9c20c69e15f5ba51ade4727a970d36215d312d66a080",
+            "a457d5d86ef9d9fa7ce19d833169bccf9b28898aa6df8a30f39a03dbed445b64",
+            "cd4311746228a12f252a3697862dd0d7ae4e912af55d296d504c519d9718430f",
+            "211ea881f3ea5f11c00a918358fc43390165e7f9b6ab8cadd79ed77004667267",
+            "b0b2f1c0d9c7ffc7d7bf254decee79e5fec7c60b3eec2201ea8ad823f1319e18"
+          ],
+          "anchor_topk": false
+        },
+        {
+          "gold_doc": "ts_138413_rel17",
+          "gold_section": "8.7.1.1",
+          "question": "Which NGAP procedure runs first once the TNL association is operational?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q08",
+          "latency_s": 0.03926895800032071,
+          "retrieved_ids": [
+            "f65eff2ede209ea55f9df7d28a5af5a0b7f352779cf2c0fa961dd7cc1d05a44d",
+            "4d5a903eb1fdf6e1961890813bf6fe3ea229c8c187378b461d7fcae2ad0501e3",
+            "9ea7511cebbcf549f7d09628500c4f5c1da8458d4d3017856728c6b712456190",
+            "770ef8ca0416f0587a18f0f58521cba3118273973a642d838f3030f39c97a60a",
+            "10eba4d47b41efc532cdf2450e90599c787a406d339b5bcf8ff81319269bc945"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138413_rel17",
+          "gold_section": "8.7.1.1",
+          "question": "Which two types of nodes exchange data in the NG Setup procedure?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q09",
+          "latency_s": 0.04732987499664887,
+          "retrieved_ids": [
+            "4d5a903eb1fdf6e1961890813bf6fe3ea229c8c187378b461d7fcae2ad0501e3",
+            "f65eff2ede209ea55f9df7d28a5af5a0b7f352779cf2c0fa961dd7cc1d05a44d",
+            "6669bfbbcabdfed6872b222b480ec920082e3a388f5ca3e8535e61b5364147e8",
+            "7e4c13feae225d35d6cc781b91f06d42a0e8c439b25bef38e606d7cb307bdec2",
+            "9ea7511cebbcf549f7d09628500c4f5c1da8458d4d3017856728c6b712456190"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138423_rel17",
+          "gold_section": "8.4.1.1",
+          "question": "What is exchanged during Xn Setup between two NG-RAN nodes?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q10",
+          "latency_s": 0.039924542001244845,
+          "retrieved_ids": [
+            "8b5270d2f6edba1bf510d97d934c79c9005a2eac5d803b6025a8555fa510d4cb",
+            "9ea7511cebbcf549f7d09628500c4f5c1da8458d4d3017856728c6b712456190",
+            "4c74aadc3c0617dbaa4b41df46fb493bdaa9bd70385211f5766897c20eef8d29",
+            "dbbe51a2e552f600b248336186f8d087b4013996a83ec2962c10d57912d43178",
+            "589a6b74227b7329ad874f140966cc7cb8948cf344000e83e5695c146aae7d36"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "6.1",
+          "question": "In NR which sublayer offers logical channels to RLC?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q11",
+          "latency_s": 0.048043875001894776,
+          "retrieved_ids": [
+            "7beab19aac7967cc870f76572a72e7cba2436d9056cfd8189d664fb994d6ed53",
+            "fecc413551dfd71da6c70e2f3a22608fd362d8a470643ca0cd23621dde415af4",
+            "9ba2b03a9a8b3b1c6c30f1f348acfad6c81820ea340d53ff2a6ffb26bb8735a8",
+            "d741afaaca1bd1b87423749c1718646fa0f11cc7f5616a23700d88a386bfa3b9",
+            "df8b62d28c8a565dbfee39973bb1744b030d2a4cfedd9ce9d676eb8d04f9ad10"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "6.1",
+          "question": "Which NR sublayer offers radio bearers to SDAP?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q12",
+          "latency_s": 0.04472866699870792,
+          "retrieved_ids": [
+            "7beab19aac7967cc870f76572a72e7cba2436d9056cfd8189d664fb994d6ed53",
+            "f1b2e63461c4dbbc69a22d9954893814dc9c029d0c3c84192283d53c4710262a",
+            "7f32d0c2cb73ed3cbe164ee3085d7526ef1998613af3afa588c3d483eb0a2627",
+            "df8b62d28c8a565dbfee39973bb1744b030d2a4cfedd9ce9d676eb8d04f9ad10",
+            "f86f40ffe801dc6d4a697cd86a603f2f597891a81212e928bd47d1370e05f5ba"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138331v170100p",
+          "gold_section": "391",
+          "question": "Which NR RRC message confirms successful RRC connection establishment?",
+          "rank": 0,
+          "rr": 0.0,
+          "hit_top1": false,
+          "hit_topk": false,
+          "relevant_hits_at_k": 0,
+          "id": "Q13",
+          "latency_s": 0.04343858400170575,
+          "retrieved_ids": [
+            "ee4b5d32b1f43b00f35736ff33114a880d65ff2603b05eeff0409bef1a7f9a4f",
+            "990bbbed7e0581b03a49370b26118b3a5003be2301edefff065166ffec84d10b",
+            "f31a3f68e571938d9053c810878d97b1fc4d4edf30093c907e7a925eee054ccd",
+            "3f48f299f30dfee23f9763022065bb5f02f0306904084e3dc12cfe2b2428cf16",
+            "bc84a512e5a7424089ce7c4982786a9ddc120fcc54ef3b34af2240b66cade29f"
+          ],
+          "anchor_topk": false
+        },
+        {
+          "gold_doc": "ts_138331v170100p",
+          "gold_section": "377",
+          "question": "Can an NR RRCRelease command the suspension of an RRC connection?",
+          "rank": 0,
+          "rr": 0.0,
+          "hit_top1": false,
+          "hit_topk": false,
+          "relevant_hits_at_k": 0,
+          "id": "Q14",
+          "latency_s": 0.041394915999262594,
+          "retrieved_ids": [
+            "7e049051b7ef7f40f3d3e54ee854e38d4d81dda16188e7fa074fbb1e4270622b",
+            "f31a3f68e571938d9053c810878d97b1fc4d4edf30093c907e7a925eee054ccd",
+            "49e6f42425efe4151269a0562e1be3875bcbb6ec026b2e78e30776c30bb8d27f",
+            "b6da3518079ce2e5c0fcda74c8bf33e5d1c725dbfa8dee3ecbff0616f63b9c4d",
+            "6b5bfe70964a237a03cc4ede545ba295151986defabd7b1c2b15be3fcec3b893"
+          ],
+          "anchor_topk": false
+        },
+        {
+          "gold_doc": "ts_138401_rel17",
+          "gold_section": "10",
+          "question": "Which interface links the gNB-CU-CP with the gNB-CU-UP?",
+          "rank": 3,
+          "rr": 0.3333333333333333,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q15",
+          "latency_s": 0.04044062499815482,
+          "retrieved_ids": [
+            "f6f4006b0d627a148b8658bf57fb31df6cddfa0558c7906a551832043bfeae06",
+            "dfde1b7394c12c14262a683fb6736cb356e19dd69e23f1274c133160f932d970",
+            "98db69e352741fecc06e0a9e7a2fc4a3d7b3ab81393ec1567e50645bf121062d",
+            "f2a55dd714a6ff19f009dca22e51687574a3d152eae9f1c4963ea75ab84c5fc3",
+            "98884728bbfe8ece3fcd9a3e24153995dc77260f830b5614ff5a72cbec2e100f"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138401_rel17",
+          "gold_section": "10",
+          "question": "In a split gNB which unit hosts the RLC MAC and PHY layers?",
+          "rank": 3,
+          "rr": 0.3333333333333333,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q16",
+          "latency_s": 0.04271812500155647,
+          "retrieved_ids": [
+            "97280803c06b3c0465fcb6c22f371784147f59886f82f3ef1a1e30b814b02cfc",
+            "93f7a4451fc74c7246ad3a626189bf5ea94defcf7955e0133b4e801606fd71de",
+            "a070c3a49e8906c8387645ee02f0a9879f1915924ca8130709efe928e9d36f07",
+            "ccd46d1eb772250d02c02ec388f40822c065db3d03cdd36508f6d1d44c574a84",
+            "3274d514e21a8a71fcc3be572a2b60b0c2a0bf040e96020614833b6029f81f60"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138401_rel17",
+          "gold_section": "21",
+          "question": "Which identifier uniquely identifies a UE over NG within the AMF?",
+          "rank": 2,
+          "rr": 0.5,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 3,
+          "id": "Q17",
+          "latency_s": 0.04091129100197577,
+          "retrieved_ids": [
+            "022803fd7d3c7be6b1cd7f21e840d42e0ec0b7c599553c05d73f52f9c76aae26",
+            "a946a3e913a388ca3b3364b4c951909984743c8934f92e188d20cd73467bbb48",
+            "f63e1811a9f5ec821026297aee02679040f3f94becba3124ec6d3abb0dd3d5e8",
+            "2ffbcd9844d73b94b4a4a20aa9bc9f9b280ba3827186899f6536a7d6743523a7",
+            "888c5f30132c669a7e86368e0b006eb7b9776588eae9188505e22ea4beedaddc"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "63",
+          "question": "In NR which RNTI identifies the random access response in the downlink?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q18",
+          "latency_s": 0.04255383299823734,
+          "retrieved_ids": [
+            "bd04fdbc0599c46b346376784846c346d0aaa991c00cbb40d5e71773528011b1",
+            "bfcdc818f1017159e417681863e88c8c0f66b6dbfc8110dd21366823f733b26a",
+            "14aa8ce7273aca1f59f45ee765a938a7be9e88d8709b0b5ca2dacda6a3b50380",
+            "f9a4547a7edb4e52a61eaf5911064b3a242b1d7ecbea8fb959508b8c07f59119",
+            "5f9660ea6ccbc00532a2ef473a4ba442acfe2c48ce7206b07d83dddc6bf3b567"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138211_rel17",
+          "gold_section": "7.4.3.1",
+          "question": "What is the width of an SS/PBCH block in subcarriers?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 3,
+          "id": "Q19",
+          "latency_s": 0.04501608300051885,
+          "retrieved_ids": [
+            "2afff970070df2911d0dd7028e5793b533524031b0de98bef999b854f6fab5b3",
+            "4b60c2b69891cbcefa73ded13c9de68771c2e4dfca997ff58cc6b579ea71c5c7",
+            "0edfb5886fb28b9f620cdb82bb9d32c7523cde528ade182482c7c73dd18458d6",
+            "e281f0fd62329238484ad2fa5b17a10842877ce3206400c96eed20d6680d0806",
+            "fce69589fc4ca49db198058f0da8ae8669a226e39b5776a8249a0645fa294318"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138212_rel17",
+          "gold_section": "8.4.1.3",
+          "question": "In SCI format 2-C how many bits are allocated to the Destination ID?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q20",
+          "latency_s": 0.04222870900048292,
+          "retrieved_ids": [
+            "89f289baf27a083fa55fc91ebe71abaf13c70932f372742c0b4d7b36d1e32596",
+            "8f83036a77ad7e3a1cf55386c64607635cc37bd62f54289f0e9d1f90d1f6e298",
+            "ec40248eba2500aeaf087c48bead745a01687462feeff2e562375342153e10c1",
+            "b211b1bca9d142135eb0b70074a1903a8dea9b4b1a7f0c30ed6a55e8dbf30daf",
+            "0f6558f7331deca69378e68564606395515cd2fab335aac493fb7e98e6a9458c"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138212_rel17",
+          "gold_section": "8.4.1.3",
+          "question": "Can SCI format 2-C be used for broadcast or only for unicast?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 3,
+          "id": "Q21",
+          "latency_s": 0.04067154200311052,
+          "retrieved_ids": [
+            "3e919279cd5f26bbd2c503e0f5974a27dcc8710591d8d38287a2e04f56d70f76",
+            "8f83036a77ad7e3a1cf55386c64607635cc37bd62f54289f0e9d1f90d1f6e298",
+            "89f289baf27a083fa55fc91ebe71abaf13c70932f372742c0b4d7b36d1e32596",
+            "dba42fe055a7d794867214fb8832a9edb7b4a17c24442f6b5b6fd9905dcd9350",
+            "f7268da64b0a461705fad79b9e1d99114c8c28d963e493ce4dc2ae0cd90a7f83"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "7.10",
+          "question": "Does TS 38.300 support segmentation of RRC messages in both uplink and downlink?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 3,
+          "id": "Q22",
+          "latency_s": 0.04629199999908451,
+          "retrieved_ids": [
+            "36e44b741358741bc562b42783456d7fb92b4aa6ed33171f1bf3b3fd32a6f4b1",
+            "6d28daa67e97c4d41672c596b7632a028cc9bfe4fec6ae88b64863769991ef84",
+            "a34e1221523db950c50c3a2329bb626bcc204fffae467c7e8e6ba4396153d709",
+            "664a0a3e07a9e7107fbfa6e6982d8ee93c0df60072766174490296ec6dd5ef39",
+            "f86af034ecaae181b7ae38ae2519bfc7af75530d937df5254131bf2eb4c49c23"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138322_rel17",
+          "gold_section": "7.3",
+          "question": "Which timer stops an AM RLC receiver from sending a STATUS PDU too frequently?",
+          "rank": 2,
+          "rr": 0.5,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 1,
+          "id": "Q23",
+          "latency_s": 0.041285167000751244,
+          "retrieved_ids": [
+            "ab68035002c5d20ec03eb708822439c7bbaa540f5068ddee627056e5f07b93ba",
+            "bd5b3fe42650b0055a488c66e0a167b64e681ef6b8fd4ac9305ce92059dabcde",
+            "46e65cb82b8b52d5e9cab8648cb2de954b4fdcdd8eb0e9958ead5a85392c7a81",
+            "e8f0292ee7fe7b40eca38a492b64e33f538c6da5db0b515e7eef067056bbddaa",
+            "704cbbe2d549cc6e274fd363f9990411b43a1387a77130d292116ebe230d99e4"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "58",
+          "question": "In RRC_CONNECTED who controls UE mobility?",
+          "rank": 0,
+          "rr": 0.0,
+          "hit_top1": false,
+          "hit_topk": false,
+          "relevant_hits_at_k": 0,
+          "id": "Q24",
+          "latency_s": 0.044404875003237976,
+          "retrieved_ids": [
+            "405acfafad5a0654dd390f7c78a89a8ad2fb81241330b20a0926b53620724f3c",
+            "8efdf70ddd81abd08345e32cc69b5b6e7605eeef920f7cdceb9f349733e9a97f",
+            "c023df1f3a77c67fe7f806132677c18c03d3a508afb2f3239383d14daf50b753",
+            "9d58b3a4b9d8b4d08d4be7a0617250289e3a03867f672d0400dd2b68be315e7d",
+            "a96cf95818611c74ae5736907564b09d051515f23c753570fa772f7e4d139724"
+          ],
+          "anchor_topk": false
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "16.9.8",
+          "question": "In NR sidelink Mode 2 what does UE-B use the resource information from UE-A for during inter-UE coordination?",
+          "rank": 2,
+          "rr": 0.5,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q25",
+          "latency_s": 0.0534553750003397,
+          "retrieved_ids": [
+            "264db50c2c18feb25d27945aab9dd5e394571f421064294e8682adadf2e9b1e7",
+            "14a47cbcb2f914859fe3765cee92a27a53267a8ba29d798df2c915788426d18c",
+            "0d6fb91ac614eb65398fde9365c1c7cdb462086b9031a611374b515b386e4e28",
+            "8c80f2058fd277293f449fced3e9daffa3e668e0f473951d26e47a0cefc78847",
+            "8d6f33d699f4d94432c1c3fe6dc24f353534b587b8163009e2f09f04108afcfc"
+          ],
+          "anchor_topk": true
+        }
+      ]
+    },
+    "hybrid_router": {
+      "settings": {
+        "mode": "hybrid",
+        "routing": "shortlist",
+        "rerank": false
+      },
+      "summary": {
+        "n": 25,
+        "k": 5,
+        "MRR": 0.6947,
+        "top1_accuracy": 0.6,
+        "topk_accuracy": 0.84,
+        "avg_relevant_hits_at_k": 1.72,
+        "p50_latency_s": 0.04308,
+        "p95_latency_s": 0.051754,
+        "anchor_cases": 25,
+        "anchor_topk_rate": 0.8
+      },
+      "results": [
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "58",
+          "question": "In NR RRC_CONNECTED where is the UE AS context stored?",
+          "rank": 0,
+          "rr": 0.0,
+          "hit_top1": false,
+          "hit_topk": false,
+          "relevant_hits_at_k": 0,
+          "id": "Q01",
+          "latency_s": 0.04307958400022471,
+          "retrieved_ids": [
+            "79fea044c85987af87a7060a16b7fea248db5df1493e3739be102fd1c35c1534",
+            "751cdb3b8bdd6cea403cce0b79199362e38a9496e8ce8a3b6d4b5f7c0098a6c4",
+            "768488ec1de3451b372476fb6c3ed5c31ae146e3330b83726bbceb63d758dcd3",
+            "bf7741e61e860b083267324798a50e6e13fd1ccc06b9f401d0bb39237573b0e9",
+            "761d32159b640a4c4b682ebac191037c5baed71e6f8e0a74703172500082e203"
+          ],
+          "anchor_topk": false
+        },
+        {
+          "gold_doc": "ts_138331v170100p",
+          "gold_section": "88",
+          "question": "For NR reconfiguration with sync on the MCG without sl-PathSwitchConfig which timer is started for the SpCell?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q02",
+          "latency_s": 0.05441274999975576,
+          "retrieved_ids": [
+            "726997ac5030169912db01b87ae6dfa46f5f76111c122262bda52a192113fb23",
+            "d84f0bfeca51d93c3ca222632acc444a66b8f9ba111de5d4780a80a32806205e",
+            "4c3f5d6a2987219db64aa8b000fb9370b995a04e5a9e85048694a3e7c443deec",
+            "cd0bb930d93298382059b6727cd205b8cfe6a858a3b350e33dbc9ab78a57a7e7",
+            "25f6433160f152e333b34f58bd46ee34921a29773dc8388f9bb43cec413441cd"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138401_rel17",
+          "gold_section": "10",
+          "question": "Which two gNB components does F1-C connect?",
+          "rank": 5,
+          "rr": 0.2,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 1,
+          "id": "Q03",
+          "latency_s": 0.04214095799761708,
+          "retrieved_ids": [
+            "11185cb0719559704278dc82715b851ed709b2cfe825a4d6c163af56cd170b4b",
+            "c0beef17e5aa6a277d44c5c23fb6db5d7a2798e867308ba1a2761c0f6c3b1e6c",
+            "f6f4006b0d627a148b8658bf57fb31df6cddfa0558c7906a551832043bfeae06",
+            "f52b2843e059763f467c19a8b99270009c27aee4f9736cd2ba5c74b47ff871ce",
+            "98db69e352741fecc06e0a9e7a2fc4a3d7b3ab81393ec1567e50645bf121062d"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138211_rel17",
+          "gold_section": "7.4.3.1",
+          "question": "How many OFDM symbols does an NR SS/PBCH block occupy?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 3,
+          "id": "Q04",
+          "latency_s": 0.04129862500121817,
+          "retrieved_ids": [
+            "2afff970070df2911d0dd7028e5793b533524031b0de98bef999b854f6fab5b3",
+            "4b60c2b69891cbcefa73ded13c9de68771c2e4dfca997ff58cc6b579ea71c5c7",
+            "20640209f90e3a69bf9aa189b01163048b3336510e7ca05748e76d64cd0a6a74",
+            "2bfff91adef505ad47246b4865c4d697b08de7b453eed0e666c7e830e1fc733b",
+            "d261b5453638576bc2945790eb8d986d78ae4351b429d3e9dcfd1d297c8e0752"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138331v170100p",
+          "gold_section": "376",
+          "question": "Which two procedures can the network reject using RRCReject?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 1,
+          "id": "Q05",
+          "latency_s": 0.045590583999000955,
+          "retrieved_ids": [
+            "a7043d8ff2e968f2f196dd8a6a572b1a3458fe80d3e71de68f3a61fa31aa8f9b",
+            "ba70846269622183de922639b8137ab1c8526f42b8f5aeaaf85dcadd5e94074d",
+            "d2f6c1fee51c4d536dbb1341bf0e7210471c7eb6b3d636c4135cafe308135bd0",
+            "b1fa1c884660817ea67ba9b4ae5dbec3c431ed053bd636d45c306a49cc6cca39",
+            "4b94328b5fa23115bb22093a7c8e9406b3a845e7244baffbbeb1a07bbb77d356"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138322_rel17",
+          "gold_section": "8",
+          "question": "What are the three data transfer modes of NR RLC?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q06",
+          "latency_s": 0.04617470900120679,
+          "retrieved_ids": [
+            "b4734222c21434ba10ce16c8ce67176ff64851e9f0fa07945e3dcfba8cef5a13",
+            "91abd974271598db20ded3a72cc695a8a8ad70dc52cb43f00e22cf5ffba6d490",
+            "77dd4331bae91d9893db53dd84cadf64142d593c1aa7bf42ee6b06e9e941fdad",
+            "197fa61bfc21889ad2e5bacc3fb7af679ff051e5f5fa09cf1c686e5da75a1525",
+            "3fdda41da41ff5004e94a9e6833a679f3ea10748c2560d22a304aa0dfdb1ccc9"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138322_rel17",
+          "gold_section": "7.3",
+          "question": "What does t-Reassembly detect in NR RLC?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 1,
+          "id": "Q07",
+          "latency_s": 0.03735245799907716,
+          "retrieved_ids": [
+            "ffc09242cbcb93a62e8b9c20c69e15f5ba51ade4727a970d36215d312d66a080",
+            "a457d5d86ef9d9fa7ce19d833169bccf9b28898aa6df8a30f39a03dbed445b64",
+            "cd4311746228a12f252a3697862dd0d7ae4e912af55d296d504c519d9718430f",
+            "211ea881f3ea5f11c00a918358fc43390165e7f9b6ab8cadd79ed77004667267",
+            "b0b2f1c0d9c7ffc7d7bf254decee79e5fec7c60b3eec2201ea8ad823f1319e18"
+          ],
+          "anchor_topk": false
+        },
+        {
+          "gold_doc": "ts_138413_rel17",
+          "gold_section": "8.7.1.1",
+          "question": "Which NGAP procedure runs first once the TNL association is operational?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q08",
+          "latency_s": 0.04186562499671709,
+          "retrieved_ids": [
+            "f65eff2ede209ea55f9df7d28a5af5a0b7f352779cf2c0fa961dd7cc1d05a44d",
+            "4d5a903eb1fdf6e1961890813bf6fe3ea229c8c187378b461d7fcae2ad0501e3",
+            "9ea7511cebbcf549f7d09628500c4f5c1da8458d4d3017856728c6b712456190",
+            "770ef8ca0416f0587a18f0f58521cba3118273973a642d838f3030f39c97a60a",
+            "10eba4d47b41efc532cdf2450e90599c787a406d339b5bcf8ff81319269bc945"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138413_rel17",
+          "gold_section": "8.7.1.1",
+          "question": "Which two types of nodes exchange data in the NG Setup procedure?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q09",
+          "latency_s": 0.04707704099928378,
+          "retrieved_ids": [
+            "4d5a903eb1fdf6e1961890813bf6fe3ea229c8c187378b461d7fcae2ad0501e3",
+            "f65eff2ede209ea55f9df7d28a5af5a0b7f352779cf2c0fa961dd7cc1d05a44d",
+            "6669bfbbcabdfed6872b222b480ec920082e3a388f5ca3e8535e61b5364147e8",
+            "7e4c13feae225d35d6cc781b91f06d42a0e8c439b25bef38e606d7cb307bdec2",
+            "9ea7511cebbcf549f7d09628500c4f5c1da8458d4d3017856728c6b712456190"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138423_rel17",
+          "gold_section": "8.4.1.1",
+          "question": "What is exchanged during Xn Setup between two NG-RAN nodes?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q10",
+          "latency_s": 0.03585408399885637,
+          "retrieved_ids": [
+            "8b5270d2f6edba1bf510d97d934c79c9005a2eac5d803b6025a8555fa510d4cb",
+            "9ea7511cebbcf549f7d09628500c4f5c1da8458d4d3017856728c6b712456190",
+            "4c74aadc3c0617dbaa4b41df46fb493bdaa9bd70385211f5766897c20eef8d29",
+            "dbbe51a2e552f600b248336186f8d087b4013996a83ec2962c10d57912d43178",
+            "589a6b74227b7329ad874f140966cc7cb8948cf344000e83e5695c146aae7d36"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "6.1",
+          "question": "In NR which sublayer offers logical channels to RLC?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q11",
+          "latency_s": 0.045180000000982545,
+          "retrieved_ids": [
+            "7beab19aac7967cc870f76572a72e7cba2436d9056cfd8189d664fb994d6ed53",
+            "fecc413551dfd71da6c70e2f3a22608fd362d8a470643ca0cd23621dde415af4",
+            "9ba2b03a9a8b3b1c6c30f1f348acfad6c81820ea340d53ff2a6ffb26bb8735a8",
+            "d741afaaca1bd1b87423749c1718646fa0f11cc7f5616a23700d88a386bfa3b9",
+            "df8b62d28c8a565dbfee39973bb1744b030d2a4cfedd9ce9d676eb8d04f9ad10"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "6.1",
+          "question": "Which NR sublayer offers radio bearers to SDAP?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q12",
+          "latency_s": 0.046088708000752376,
+          "retrieved_ids": [
+            "7beab19aac7967cc870f76572a72e7cba2436d9056cfd8189d664fb994d6ed53",
+            "f1b2e63461c4dbbc69a22d9954893814dc9c029d0c3c84192283d53c4710262a",
+            "7f32d0c2cb73ed3cbe164ee3085d7526ef1998613af3afa588c3d483eb0a2627",
+            "df8b62d28c8a565dbfee39973bb1744b030d2a4cfedd9ce9d676eb8d04f9ad10",
+            "f86f40ffe801dc6d4a697cd86a603f2f597891a81212e928bd47d1370e05f5ba"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138331v170100p",
+          "gold_section": "391",
+          "question": "Which NR RRC message confirms successful RRC connection establishment?",
+          "rank": 0,
+          "rr": 0.0,
+          "hit_top1": false,
+          "hit_topk": false,
+          "relevant_hits_at_k": 0,
+          "id": "Q13",
+          "latency_s": 0.043041500000981614,
+          "retrieved_ids": [
+            "ee4b5d32b1f43b00f35736ff33114a880d65ff2603b05eeff0409bef1a7f9a4f",
+            "990bbbed7e0581b03a49370b26118b3a5003be2301edefff065166ffec84d10b",
+            "f31a3f68e571938d9053c810878d97b1fc4d4edf30093c907e7a925eee054ccd",
+            "3f48f299f30dfee23f9763022065bb5f02f0306904084e3dc12cfe2b2428cf16",
+            "bc84a512e5a7424089ce7c4982786a9ddc120fcc54ef3b34af2240b66cade29f"
+          ],
+          "anchor_topk": false
+        },
+        {
+          "gold_doc": "ts_138331v170100p",
+          "gold_section": "377",
+          "question": "Can an NR RRCRelease command the suspension of an RRC connection?",
+          "rank": 0,
+          "rr": 0.0,
+          "hit_top1": false,
+          "hit_topk": false,
+          "relevant_hits_at_k": 0,
+          "id": "Q14",
+          "latency_s": 0.04004545800125925,
+          "retrieved_ids": [
+            "7e049051b7ef7f40f3d3e54ee854e38d4d81dda16188e7fa074fbb1e4270622b",
+            "f31a3f68e571938d9053c810878d97b1fc4d4edf30093c907e7a925eee054ccd",
+            "49e6f42425efe4151269a0562e1be3875bcbb6ec026b2e78e30776c30bb8d27f",
+            "b6da3518079ce2e5c0fcda74c8bf33e5d1c725dbfa8dee3ecbff0616f63b9c4d",
+            "6b5bfe70964a237a03cc4ede545ba295151986defabd7b1c2b15be3fcec3b893"
+          ],
+          "anchor_topk": false
+        },
+        {
+          "gold_doc": "ts_138401_rel17",
+          "gold_section": "10",
+          "question": "Which interface links the gNB-CU-CP with the gNB-CU-UP?",
+          "rank": 3,
+          "rr": 0.3333333333333333,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q15",
+          "latency_s": 0.03980249999949592,
+          "retrieved_ids": [
+            "f6f4006b0d627a148b8658bf57fb31df6cddfa0558c7906a551832043bfeae06",
+            "dfde1b7394c12c14262a683fb6736cb356e19dd69e23f1274c133160f932d970",
+            "98db69e352741fecc06e0a9e7a2fc4a3d7b3ab81393ec1567e50645bf121062d",
+            "f2a55dd714a6ff19f009dca22e51687574a3d152eae9f1c4963ea75ab84c5fc3",
+            "98884728bbfe8ece3fcd9a3e24153995dc77260f830b5614ff5a72cbec2e100f"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138401_rel17",
+          "gold_section": "10",
+          "question": "In a split gNB which unit hosts the RLC MAC and PHY layers?",
+          "rank": 3,
+          "rr": 0.3333333333333333,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q16",
+          "latency_s": 0.04498870799943688,
+          "retrieved_ids": [
+            "97280803c06b3c0465fcb6c22f371784147f59886f82f3ef1a1e30b814b02cfc",
+            "93f7a4451fc74c7246ad3a626189bf5ea94defcf7955e0133b4e801606fd71de",
+            "a070c3a49e8906c8387645ee02f0a9879f1915924ca8130709efe928e9d36f07",
+            "ccd46d1eb772250d02c02ec388f40822c065db3d03cdd36508f6d1d44c574a84",
+            "3274d514e21a8a71fcc3be572a2b60b0c2a0bf040e96020614833b6029f81f60"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138401_rel17",
+          "gold_section": "21",
+          "question": "Which identifier uniquely identifies a UE over NG within the AMF?",
+          "rank": 2,
+          "rr": 0.5,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 3,
+          "id": "Q17",
+          "latency_s": 0.041418290998990415,
+          "retrieved_ids": [
+            "022803fd7d3c7be6b1cd7f21e840d42e0ec0b7c599553c05d73f52f9c76aae26",
+            "a946a3e913a388ca3b3364b4c951909984743c8934f92e188d20cd73467bbb48",
+            "f63e1811a9f5ec821026297aee02679040f3f94becba3124ec6d3abb0dd3d5e8",
+            "2ffbcd9844d73b94b4a4a20aa9bc9f9b280ba3827186899f6536a7d6743523a7",
+            "888c5f30132c669a7e86368e0b006eb7b9776588eae9188505e22ea4beedaddc"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "63",
+          "question": "In NR which RNTI identifies the random access response in the downlink?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q18",
+          "latency_s": 0.04081133299769135,
+          "retrieved_ids": [
+            "bd04fdbc0599c46b346376784846c346d0aaa991c00cbb40d5e71773528011b1",
+            "bfcdc818f1017159e417681863e88c8c0f66b6dbfc8110dd21366823f733b26a",
+            "14aa8ce7273aca1f59f45ee765a938a7be9e88d8709b0b5ca2dacda6a3b50380",
+            "f9a4547a7edb4e52a61eaf5911064b3a242b1d7ecbea8fb959508b8c07f59119",
+            "5f9660ea6ccbc00532a2ef473a4ba442acfe2c48ce7206b07d83dddc6bf3b567"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138211_rel17",
+          "gold_section": "7.4.3.1",
+          "question": "What is the width of an SS/PBCH block in subcarriers?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 3,
+          "id": "Q19",
+          "latency_s": 0.04402345899870852,
+          "retrieved_ids": [
+            "2afff970070df2911d0dd7028e5793b533524031b0de98bef999b854f6fab5b3",
+            "4b60c2b69891cbcefa73ded13c9de68771c2e4dfca997ff58cc6b579ea71c5c7",
+            "0edfb5886fb28b9f620cdb82bb9d32c7523cde528ade182482c7c73dd18458d6",
+            "e281f0fd62329238484ad2fa5b17a10842877ce3206400c96eed20d6680d0806",
+            "fce69589fc4ca49db198058f0da8ae8669a226e39b5776a8249a0645fa294318"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138212_rel17",
+          "gold_section": "8.4.1.3",
+          "question": "In SCI format 2-C how many bits are allocated to the Destination ID?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q20",
+          "latency_s": 0.04325895800138824,
+          "retrieved_ids": [
+            "89f289baf27a083fa55fc91ebe71abaf13c70932f372742c0b4d7b36d1e32596",
+            "8f83036a77ad7e3a1cf55386c64607635cc37bd62f54289f0e9d1f90d1f6e298",
+            "ec40248eba2500aeaf087c48bead745a01687462feeff2e562375342153e10c1",
+            "b211b1bca9d142135eb0b70074a1903a8dea9b4b1a7f0c30ed6a55e8dbf30daf",
+            "0f6558f7331deca69378e68564606395515cd2fab335aac493fb7e98e6a9458c"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138212_rel17",
+          "gold_section": "8.4.1.3",
+          "question": "Can SCI format 2-C be used for broadcast or only for unicast?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 3,
+          "id": "Q21",
+          "latency_s": 0.040886875001888257,
+          "retrieved_ids": [
+            "3e919279cd5f26bbd2c503e0f5974a27dcc8710591d8d38287a2e04f56d70f76",
+            "8f83036a77ad7e3a1cf55386c64607635cc37bd62f54289f0e9d1f90d1f6e298",
+            "89f289baf27a083fa55fc91ebe71abaf13c70932f372742c0b4d7b36d1e32596",
+            "dba42fe055a7d794867214fb8832a9edb7b4a17c24442f6b5b6fd9905dcd9350",
+            "f7268da64b0a461705fad79b9e1d99114c8c28d963e493ce4dc2ae0cd90a7f83"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "7.10",
+          "question": "Does TS 38.300 support segmentation of RRC messages in both uplink and downlink?",
+          "rank": 1,
+          "rr": 1.0,
+          "hit_top1": true,
+          "hit_topk": true,
+          "relevant_hits_at_k": 3,
+          "id": "Q22",
+          "latency_s": 0.04481191699960618,
+          "retrieved_ids": [
+            "36e44b741358741bc562b42783456d7fb92b4aa6ed33171f1bf3b3fd32a6f4b1",
+            "6d28daa67e97c4d41672c596b7632a028cc9bfe4fec6ae88b64863769991ef84",
+            "a34e1221523db950c50c3a2329bb626bcc204fffae467c7e8e6ba4396153d709",
+            "664a0a3e07a9e7107fbfa6e6982d8ee93c0df60072766174490296ec6dd5ef39",
+            "f86af034ecaae181b7ae38ae2519bfc7af75530d937df5254131bf2eb4c49c23"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138322_rel17",
+          "gold_section": "7.3",
+          "question": "Which timer stops an AM RLC receiver from sending a STATUS PDU too frequently?",
+          "rank": 2,
+          "rr": 0.5,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 1,
+          "id": "Q23",
+          "latency_s": 0.04005150000011781,
+          "retrieved_ids": [
+            "ab68035002c5d20ec03eb708822439c7bbaa540f5068ddee627056e5f07b93ba",
+            "bd5b3fe42650b0055a488c66e0a167b64e681ef6b8fd4ac9305ce92059dabcde",
+            "46e65cb82b8b52d5e9cab8648cb2de954b4fdcdd8eb0e9958ead5a85392c7a81",
+            "e8f0292ee7fe7b40eca38a492b64e33f538c6da5db0b515e7eef067056bbddaa",
+            "704cbbe2d549cc6e274fd363f9990411b43a1387a77130d292116ebe230d99e4"
+          ],
+          "anchor_topk": true
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "58",
+          "question": "In RRC_CONNECTED who controls UE mobility?",
+          "rank": 0,
+          "rr": 0.0,
+          "hit_top1": false,
+          "hit_topk": false,
+          "relevant_hits_at_k": 0,
+          "id": "Q24",
+          "latency_s": 0.044321208999463124,
+          "retrieved_ids": [
+            "405acfafad5a0654dd390f7c78a89a8ad2fb81241330b20a0926b53620724f3c",
+            "8efdf70ddd81abd08345e32cc69b5b6e7605eeef920f7cdceb9f349733e9a97f",
+            "c023df1f3a77c67fe7f806132677c18c03d3a508afb2f3239383d14daf50b753",
+            "9d58b3a4b9d8b4d08d4be7a0617250289e3a03867f672d0400dd2b68be315e7d",
+            "a96cf95818611c74ae5736907564b09d051515f23c753570fa772f7e4d139724"
+          ],
+          "anchor_topk": false
+        },
+        {
+          "gold_doc": "ts_138300v170000p",
+          "gold_section": "16.9.8",
+          "question": "In NR sidelink Mode 2 what does UE-B use the resource information from UE-A for during inter-UE coordination?",
+          "rank": 2,
+          "rr": 0.5,
+          "hit_top1": false,
+          "hit_topk": true,
+          "relevant_hits_at_k": 2,
+          "id": "Q25",
+          "latency_s": 0.05292287499833037,
+          "retrieved_ids": [
+            "264db50c2c18feb25d27945aab9dd5e394571f421064294e8682adadf2e9b1e7",
+            "14a47cbcb2f914859fe3765cee92a27a53267a8ba29d798df2c915788426d18c",
+            "0d6fb91ac614eb65398fde9365c1c7cdb462086b9031a611374b515b386e4e28",
+            "8c80f2058fd277293f449fced3e9daffa3e668e0f473951d26e47a0cefc78847",
+            "8d6f33d699f4d94432c1c3fe6dc24f353534b587b8163009e2f09f04108afcfc"
+          ],
+          "anchor_topk": true
+        }
+      ]
+    }
+  }
+}

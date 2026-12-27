@@ -1,0 +1,850 @@
+{
+  "schema_version": 1,
+  "dataset_sha256": "cba159b1638efbeec158bf86a4c2f7bc50eae6bc431ef063189cff0e2a9c565f",
+  "retrieval_variant": "hybrid_hard",
+  "config_sha256": "e621c4c827beb08524636a5216acc29ffc4add0d63f988a057aa29a73d789743",
+  "index_sha256": "95f8adc8132bee0d04647da45accae56d2c34e7a19f2cba6bcca126d3a133287",
+  "metadata_sha256": "3663b7c51b828624b6106596f6bbe8a6734e355ea4ae5163847b335eb7cb708b",
+  "router_sha256": "3b9f158306a8948da110294802f29b55190b0e9f4058b1ceb64ee2b933e823ca",
+  "candidate_k_per_channel": 20,
+  "top_k": 5,
+  "embedding_model": "BAAI/bge-large-en-v1.5",
+  "embedding_device": "cpu",
+  "reranker_device": "cpu",
+  "contexts": [
+    {
+      "id": "3771",
+      "context": "[Source 1] (ts_138413_rel17 9.3.1.97)\n9.3.1.97 \n \n>E-UTRAN Cell \n \n \n \n \n>>Last Visited E-UTRAN \nCell Information \nM \n \nOCTET STRING \nDefined in TS 36.413 [16]. \n>UTRAN Cell \n \n \n \n \n>>Last Visited UTRAN \nCell Information \nM \n \nOCTET STRING \nDefined in TS 25.413 [28]. \n>GERAN Cell \n \n \n \n \n>>Last Visited GERAN \nCell Information \nM \n \nOCTET STRING \nDefined in TS 36.413 [16]. \n \n\n \nETSI \nETSI TS 138 413 V17.9.0 (2024-08)\n\n[Source 2] (ts_138423_rel17 9.2.3.65)\nCell \n \n \n \n \n>>Last Visited UTRAN \nCell Information \nM \n \nOCTET STRING \nDefined in TS 25.413 [32]. \n>GERAN Cell \n \n \n \n \n>>Last Visited GERAN \nCell Information \nM \n \nOCTET STRING \nDefined in TS 36.413 [31].\n\n[Source 3] (ts_138423_rel17 9.2.3.65)\n>E-UTRAN Cell \n \n \n \n \n>>Last Visited E-UTRAN \nCell Information \nM \n \nOCTET STRING \nDefined in TS 36.413 [31]. >UTRAN Cell \n \n \n \n \n>>Last Visited UTRAN \nCell Information \nM \n \nOCTET STRING \nDefined in TS 25.413 [32]. >GERAN Cell \n \n \n \n \n>>Last Visited GERAN \nCell Information \nM \n \nOCTET STRING \nDefined in TS 36.413 [31].\n\n[Source 4] (ts_138413_rel17 9.3.3.58)\n9.3.3.58 \nInter-system Cell Activation Reply \nThis IE contains reply information for inter-system Cell Activation. \nIE/Group Name \nPresence \nRange \nIE type and \nreference \nSemantics description \nActivated Cells List \n \n1..<maxnoofCe\nllsinNGRANNo\nde> \n \n \n>NG-RAN CGI \nM",
+      "context_sha256": "ea5cd470ea5000026703d86bf2dbf8f470450f4bc22b7e0d789fc6cf467b7e05",
+      "retrieved_ids": [
+        "0f239a34521a7eaa3010b42d44c112efb0c78d2229a4cf5010a661309271a6e1",
+        "821f1d62d7a02b9e43c06f0e11ffdd4d96cdd0ca4903f162fbfd3ac3b46a57a6",
+        "8f2d2451e5bc4a5921710b72d96f31412f9e151c3aa5692556b4f55170c95569",
+        "7cd47caf04fda80668089e4816b5b1af39e4bada996237998e5f8070f9c30687",
+        "0afeb1c28ae797018e3fc456ac1f0ac8b455c30246df587e711f444cc78c56bc"
+      ],
+      "retrieval_s": 13.495171,
+      "broadened": true,
+      "anchor_topk": false,
+      "anchor_prompt": false
+    },
+    {
+      "id": "6672",
+      "context": "[Source 1] (ts_138300v170000p 16.13.2)\n16.13.2 Capabilities \nCA, MR-DC, DAPS, CPC and IAB related capabilities are not supported by RedCap UEs, as defined together with \nother limitations in TS 38.306 [11]. It is up to the network to prevent RedCap UEs from using radio capabilities not \nintended for RedCap UEs.\n\n[Source 2] (ts_138331v170100p 730)\nmaxNrofPhysicalResourceBlocks-1) \n \nUCI-OnPUSCH-ListDCI-0-2-r16 ::= SEQUENCE (SIZE (1..2)) OF UCI-OnPUSCH-DCI-0-2-r16 \n \nUCI-OnPUSCH-ListDCI-0-1-r16 ::= SEQUENCE (SIZE (1..2)) OF UCI-OnPUSCH \n \nUL-AccessConfigListDCI-0-1-r16 ::= SEQUENCE (SIZE (1..64)) OF INTEGER (0..63) \n \nUL-AccessConfigListDCI-0-1-r17 ::= SEQUENCE (SIZE (1..3)) OF INTEGER (0..2) \n \nUL-AccessConfigListDCI-0-2-r17 ::= SEQUENCE (SIZE (1..64)) OF INTEGER (0..63) \n \nBetaOffsetsCrossPriSel-r17 ::= CHOICE { \n dynamic-r17 SEQUENCE (S\n\n[Source 3] (ts_138331v170100p 825)\nIndicates the absolute maximum energy detection threshold value.\n\n[Source 4] (ts_138331v170100p 825)\nmaximum energy detection threshold value. Unit in dBm. Value -85 corresponds to -85 dBm, value -84 corresponds to -84 dBm, and so on (i.e. in steps \nof 1dBm) as specified in TS 37.213 [48], clause 4.2.3. \nul-toDL-COT-SharingED-Threshold \nMaximum energy detection threshold that the UE should use to share channel occupancy with gNB for DL transmission as specified in TS 37.213 [48], clause 4.1.3 for \ndownlink channel access and clause 4.2.3 for uplink channel access. This field is not applicable",
+      "context_sha256": "9e317b618707a830cd7ae70215fb7f75ad82e7a652e2884344e73ccc9abedef1",
+      "retrieved_ids": [
+        "7c9871754229bd1e50475b53c2e4ffbe5d694aefba1cf08dfc6424c3eddb9ddf",
+        "ea250d2fc6c15323f7cb045cb46bc2fa71e8d316c4100387c83181a47f3fdf36",
+        "cac53e53790aac4353dec66d8c35f5ee9244adbcc8f744fe8c54e7b6ed0544f2",
+        "b59945b27f1d75b711c408b5293ddc10053dd7d963c1045911bca323f13a6c22",
+        "b0ccce02885d2ce7111548653d7e65785e4c1c2576ba2486a67835c5c6082b9c"
+      ],
+      "retrieval_s": 12.968236,
+      "broadened": true
+    },
+    {
+      "id": "7261",
+      "context": "[Source 1] (ts_138331v170100p 297)\n297\n3GPP TS 38.331 version 17.1.0 Release 17\nThe purpose of this procedure is to modify a PC5-RRC connection, e.g. to establish/modify/release sidelink DRBs or \nPC5 Relay RLC channels, to (re-)configure NR sidelink measurement and reporting, to (re-)configure sidelink CSI \nreference signal resources, to (re)configure CSI reporting latency bound, to (re)configure sidelink DRX, and to (re-\n)configure the latency bound of SL Inter-UE coordination report.\n\n[Source 2] (ts_138331v170100p 5.8.6.1)\n5.8.6.1 \nGeneral \nThe purpose of this procedure is to select a synchronisation reference and used when transmitting NR sidelink \ncommunication. This procedure also applies to NR sidelink discovery.\n\n[Source 3] (ts_138331v170100p 1119)\n1119\n3GPP TS 38.331 version 17.1.0 Release 17\n --32-5a-2 \n rx-IUC-Scheme1-PreferredMode2Sidelink-r17 ENUMERATED {supported} OPTIONAL, \n --32-5a-3 \n rx-IUC-Scheme1-NonPreferredMode2Sidelink-r17 ENUMERATED {supported} OPTIONAL, \n --32-5b-2 \n rx-IUC-Scheme2-Mode2Sidelink-r17 ENUMERATED {n5, n15, n25, n32, n35, n45, n50, n64} OPTIONAL, \n --32-6-1 \n rx-IUC-Scheme1-SCI-r17 ENUMERATED {supported} OPTIONAL, \n --32-6-2 \n rx-IUC-Scheme1-SCI-ExplicitReq-r17 ENUMERATED {supported} OPTIONAL, \n --32-7\n\n[Source 4] (ts_138331v170100p 1119)\n1119\n3GPP TS 38.331 version 17.1.0 Release 17\n --32-5a-2 \n rx-IUC-Scheme1-PreferredMode2Sidelink-r17 ENUMERATED {supported} OPTIONAL, \n --32-5a-3 \n rx-IUC-Scheme1-NonPreferredMode2Sidelink-r17 ENUMERATED {supported} OPTIONAL, \n --32-5b-2 \n rx-IUC-Scheme2-Mode2Sidelink-r17 ENUMERATED {n5, n15, n25, n32, n35, n45, n50, n64} OPTIONAL, \n --32-6-1 \n rx-IUC-Scheme1-SCI-r17 ENUMERATED {supported} OPTIONAL, \n --32-6-2 \n rx-IUC-Scheme1-SCI-ExplicitReq-r17 ENUMERATED {supported} OPTIONAL, \n --32-7",
+      "context_sha256": "f840b9de6e493436bc659bf52ec9e7af1912c292a393c7e51264cd005f09c82f",
+      "retrieved_ids": [
+        "0c7f485ec4f7f68010ca45591ef4d340aeb015f4af762fe7da0cb9597ffdc185",
+        "5122168de9fb513eb9ddec2ff032e66223ac0d6431227e5c71155052363df792",
+        "56f016e57305dba5e1bedb23b76379761695f89abb0611621df4587070e3a738",
+        "c91e4b1d108e24264ab9c1b3ed47b9038d36a6909c93a16bd7cce4f66ddcb8d6",
+        "5f641f65ba0c60328b44099c0ee89e6e5815683f9648917a2004e3f39e4e2b78"
+      ],
+      "retrieval_s": 6.184544,
+      "broadened": false,
+      "anchor_topk": false,
+      "anchor_prompt": false
+    },
+    {
+      "id": "760",
+      "context": "[Source 1] (ts_138423_rel17 8.3.12.1)\nis only to be used for the purpose of E-UTRA - \nNR spectrum sharing.\n\n[Source 2] (ts_138423_rel17 8.3.12.1)\npossible, converge to a shared resource. The procedure is only to be used for the purpose of E-UTRA - \nNR spectrum sharing. \nThe procedure uses non-UE-associated signalling.\n\n[Source 3] (ts_138214_rel17 17.0.0)\n17.0.0 \n2021-12 \nRAN#94-e \nRP-212968 0229 \n- \nB \nIntroduction of enhanced Industrial Internet of Things (IoT) and \nultra-reliable and low latency communication (URLLC) support for \nNR\n\n[Source 4] (ts_138214_rel17 17.2.0)\n17.2.0 \n2022-06 \nRAN#96 \nRP-221602 0282 \n- \nF \nCorrections on enhanced Industrial Internet of Things (IoT) and \nultra-reliable and low latency communication (URLLC) support for \nNR",
+      "context_sha256": "2fff5e1c90f458a8bccab2a465792c69b6ba564f7684336787a313dd83ac0c20",
+      "retrieved_ids": [
+        "327d2e5ec36da30aeac3a20faff07d635c7ddd132288f82114717cdbd62dfb40",
+        "906616da58c06cb38ba8d7f4b80b6574d2535f48baad27398be2976cafbabbfc",
+        "a46d1a57a446560c690016952d699271a1cfc9ab4cefcc228da2818482afe2d6",
+        "1e3d1cdf9a0823a0aab309b028ae2258f43641488022df99ea1f2a58c1e02921",
+        "82714751824e421416e87cbef1839bad71906d3b139af444b23a0e531591c185"
+      ],
+      "retrieval_s": 12.958628,
+      "broadened": true
+    },
+    {
+      "id": "3779",
+      "context": "[Source 1] (ts_138300v170000p 16.3.3.2)\nand the use of unused resources in the prioritized pool is as specified \nin TS 28.541 [49]. \nSlice RRM policies/restrictions associated with Resource Repartitioning are configured from O&M. \nMeasurements of RRM policy utilization according to resource types defined in TS 28.541 [49] are reported from RAN \nnodes to O&M and may lead O&M to update the configuration of the Slice RRM policies/restrictions. \n16.3.3a Slice aware cell reselection \nSlice specific cell reselection information can be\n\n[Source 2] (ts_138214_rel17 1)\nThe \u0003 Resource Pairs for channel measurement are associated to the last \u0003 CSI-IM resources by \nthe ordering of the CSI-RS Resource Pairs and CSI-IM resources in the CSI-IM Resource Set. The UE may \nassume that the two CSI-RS resources for channel measurement in a Resource Pair and the associated CSI-IM \nresource for interference measurement are resource-wise QCLed with respect to 'typeD'.\n\n[Source 3] (ts_138300v170000p 17.1)\na victim at the same time. \nTo mitigate remote interference, the network enables RIM frameworks for coordination between victim and aggressor \ngNBs. The coordination communication in RIM frameworks can be wireless- or backhaul-based. The backhaul-based \nRIM framework uses a combination of wireless and backhaul communication, while in the wireless framework, the \ncommunication is purely wireless. \nIn both frameworks\n\n[Source 4] (ts_138300v170000p 5.5)\nbeamforming; \n- \nsupport for both dynamic and semi-static resource allocation; \n\n \nETSI \nETSI TS 138 300 V17.0.0 (2022-05)",
+      "context_sha256": "c643de59bdd9138baee9eabc5010785425d83dd3db3ce723d576a3cd959af56f",
+      "retrieved_ids": [
+        "bafecf9d1d1b1c53ab34b4b40de7b26682e6ad2bf1723b03eb95c6eb4d29f6f9",
+        "feda066a424d131e893662e1bac609459549d16e0f46ec410caf559578ac6f48",
+        "eed0c34aa826ca31840cb4be0961b315c7eae366710466f71e0988feb2fb7f47",
+        "db8dd9cb8b71a0542c06b08b82e9273f0860d216e1fa4d720959f8b84c81d9f8",
+        "80e5ab18b0d9dddb5404f2fa91d5eb14ef21720c486bcc019e013fa245954269"
+      ],
+      "retrieval_s": 12.215121,
+      "broadened": true
+    },
+    {
+      "id": "1772",
+      "context": "[Source 1] (ts_138213_rel17 4)\n4 provided by nrofSymbols in PUCCH-format3 or nrofSymbols in PUCCH-format4, respectively, after excluding \na number of symbols used for DM-RS transmission for PUCCH format 3 or for PUCCH format 4, respectively \n[4, TS 38.211] \n- \n if pi/2-BPSK is the modulation scheme and \n if QPSK is the modulation scheme as indicated by \npi2BPSK for PUCCH format 3 or PUCCH format 4.\n\n[Source 2] (ts_138214_rel17 3)\nSize determination described in Clause 5.1.3.2, and \n- \nthe modulation scheme is indicated by the CQI index, and \n- \nthe combination of transport block size and modulation scheme when applied to the reference resource results in \nthe effective channel code rate which is the closest possible to the code rate indicated by the CQI index.\n\n[Source 3] (ts_138214_rel17 3)\na 4-bit \nsub-band CQI is reported. The 4-bit sub-band CQI for each sub-band s is a CQI index in Table 5.2.2.1-2, Table 5.2.2.1-\n3, or Table 5.2.2.1-4 as configured by the higher layer parameter cqi-Table in CSI-ReportConfig. \nA combination of modulation scheme and transport block size corresponds to a CQI index if: \n- \nthe combination could be signaled for transmission on the PDSCH in the CSI reference resource according to the \nTransport Block Size determination described in Clause 5.1.3.2, and\n\n[Source 4] (ts_138214_rel17 17.7.0)\n17.7.0 \n2023-09 \nRAN#101 \nRP-232456 0433 \n- \nF \nCorrection on the calculation of the number of coded modulation \nsymbols for UCI multiplexing on TBoMS",
+      "context_sha256": "7deee396d4137f817554a0eb4462d344bc7ffb757fb864b1883f377013c4ce0e",
+      "retrieved_ids": [
+        "417d754d72d20f9eb1f67db9b30b52b2faaa583533bb2be71dafa4232a52da31",
+        "94a3cf092719be0462f4dcfa45e51f8c4cafb5669b645e788e1e8e302e044677",
+        "3953b5b1385b3ecc01a6fa028ebc28250c9d9e051c6a39891b3e7217796d691b",
+        "ec8251e91fbea1d2b61008d8995c5875c5484579eddb0e05f8d72c29d3e06545",
+        "b54a63c1d7e51df632431ce5bd56280752e71c7d978ee44eac86683703f4a99c"
+      ],
+      "retrieval_s": 12.113432,
+      "broadened": true
+    },
+    {
+      "id": "7509",
+      "context": "[Source 1] (ts_138300v170000p 21)\n21\n3GPP TS 38.300 version 17.0.0 Release 17\n- \nRadio access network sharing; \n- \nDual Connectivity; \n- \nTight interworking between NR and E-UTRA; \n- \nMaintain security and radio configuration for User Plane CIoT 5GS Optimisation, as defined in TS 23.501 [3] \n(ng-eNB only). \nNOTE 1: BL UE or UE in enhanced coverage is only supported by ng-eNB, see TS 36.300 [2]. \nNOTE 2: NB-IoT UE is only supported by ng-eNB, see TS 36.300 [2]. \nThe AMF hosts the following main functions (see TS 23.501 [3]): \n-\n\n[Source 2] (ts_138300v170000p 21)\npacket filtering, gating, UL/DL rate enforcement; \n- \nUplink Traffic verification (SDF to QoS flow mapping); \n- \nDownlink packet buffering and downlink data notification triggering. The Session Management function (SMF) hosts the following main functions (see TS 23.501 [3]): \n- \nSession Management; \n- \nUE IP address allocation and management; \n\n \nETSI \nETSI TS 138 300 V17.0.0 (2022-05)\n\n[Source 3] (ts_138423_rel17 8.2.13.1)\n8.2.13.1 \nGeneral \nThe purpose of the Partial UE Context Transfer procedure is to partially transfer the UE context from the old NG-RAN \nnode to the new NG-RAN node. \nThe procedure uses UE-associated signalling.\n\n[Source 4] (ts_138300v170000p 16.10.5.3.3)\nAfter \nhandover, the SMF triggers switching MBS data packets delivery form individual to shared traffic delivery by providing \nMBS Session IDs joined by the UE to the NG-RAN node by means of the PDU Session Resource Modification \nprocedure. Minimization of data loss and duplication avoidance may be applied by means of identical MBS QFI SNs \nreceived over both, the shared NG-U and the unicast NG-U tunnels. ETSI \nETSI TS 138 300 V17.0.0 (2022-05)",
+      "context_sha256": "000b7f7e372d32c255a1541642125ea8c8231c88da703b4829217056e3ed7ea8",
+      "retrieved_ids": [
+        "c01cec206996a940fd963179df9dc5d8f4156a84541a106ae4dfe438093fec00",
+        "d7fa57dae568068dfae485d92847475c0aed437860791f058e99425f21099c77",
+        "4b8cf057488acdff097754d82e590860f18e9b409f8a96c3555b6a5fd01960c2",
+        "5b10a6d2639144d690a42e7fbb0b50a410f2d3a11cdfb3349dd59e0fcfb39e0f",
+        "ba09c228bd25f536fbabc59bf0d852083fd12b0e0bb1ca08aded67b3af892cb1"
+      ],
+      "retrieval_s": 5.924097,
+      "broadened": false
+    },
+    {
+      "id": "2679",
+      "context": "[Source 1] (ts_138211_rel17 6.3.2.6.2)\n6.3.2.6.2 \nModulation \nThe block of scrambled bits \u001c\u001d\b0 , ... , \u001c\u001d(\u0012bit -1) shall be modulated as described in clause 5.1 using QPSK unless π/2-\nBPSK is configured, resulting in a block of complex-valued modulation symbols \u0018\b0 , ... , \u0018(\u0012symb -1) where \n\u0012symb = \u0012bit 2\n⁄ for QPSK and \u0012symb = \u0012bit for π/2-BPSK.\n\n[Source 2] (ts_138211_rel17 7.3.2.4)\n7.3.2.4 \nPDCCH modulation \nThe UE shall assume the block of bits \u0003\u0007\u00040\u0005, ... , \u0003\u0007\u0004\u0006bit -1\u0005 to be QPSK modulated as described in clause 5.1.3, \nresulting in a block of complex-valued modulation symbols \u0011\u00040\u0005, ... , \u0011(\u0006symb -1).\n\n[Source 3] (ts_138211_rel17 5.1.3)\n5.1.3 \nQPSK \nIn case of QPSK modulation, pairs of bits, (2 ), (2\n1)\nb\ni b\ni +\n, are mapped to complex-valued modulation symbols \n)\n(i\nd\n \naccording to \n \n(\n)\n(\n)\n\n[Source 4] (ts_138211_rel17 7.3.3.2)\n7.3.3.2 \nModulation \nThe UE shall assume the block of bits \u0003\u0007\u00040\u0005, ... , \u0003\u0007(\u0006bit -1) are QPSK modulated as described in clause 5.1.3, resulting \nin a block of complex-valued modulation symbols \u0011PBCH\u00040\u0005, ... , \u0011PBCH(\u0006symb -1).",
+      "context_sha256": "1999ec886a4e3da998cf46acc29df4454b901b5aa5b13b0b6487383b751e049d",
+      "retrieved_ids": [
+        "25a619a1cf3e07085ab85fa4edf97bdbb3290f46a954c724f0ac814c191d92b8",
+        "2b81dc42a894530d2a4a3d7ca0019f327a34328f06b3bd10081daf119a6de396",
+        "5783f1aeb6e5ca3de82ef81e018f2d23ffe9513f54a12857c9c231ad4efefa8a",
+        "e7573c82972bc40e2b66d4c042b1e4f5b54324a11369eb4a463065a3fc8d44e5",
+        "f9521cdd74457db9f5eb2a5198c6ba399bd45733de2efa09383062f597d6b266"
+      ],
+      "retrieval_s": 3.804251,
+      "broadened": false
+    },
+    {
+      "id": "2305",
+      "context": "[Source 1] (ts_138214_rel17 48)\nA UE that has indicated a capability beamCorrespondenceWithoutUL-BeamSweeping set to 'supported', as described in \n[13, TS 38.306], can determine a spatial domain filter to be used while performing the applicable channel access \nprocedures described in [16, TS 37.213] prior to a UL transmission on the channel as follows: \n- \nif UE is indicated with an SRI corresponding to the UL transmission, the UE may use a spatial domain filter that \nis same as the spatial domain transmission filter associate\n\n[Source 2] (ts_138300v170000p 89)\n89\n3GPP TS 38.300 version 17.0.0 Release 17\n \nFigure 9.2.4-1: Measurement Model \nNOTE 1: K beams correspond to the measurements on SSB or CSI-RS resources configured for L3 mobility by \ngNB and detected by UE at L1. - \nA: measurements (beam specific samples) internal to the physical layer. - \nLayer 1 filtering: internal layer 1 filtering of the inputs measured at point A. Exact filtering is implementation \ndependent.\n\n[Source 3] (ts_138300v170000p 10.6)\n10.6 \nActivation/Deactivation Mechanism \nTo enable reasonable UE battery consumption when CA is configured, an activation/deactivation mechanism of Cells is \nsupported. When an SCell is deactivated, the UE does not need to receive the corresponding PDCCH or PDSCH, cannot \ntransmit in the corresponding uplink, nor is it required to perform CQI measurements.\n\n[Source 4] (ts_138300v170000p 16.14.3.1)\nit may not be exactly synchronised with real-time illumination of \nbeams on ground. ETSI \nETSI TS 138 300 V17.0.0 (2022-05)",
+      "context_sha256": "e892afa0df8f3a45958223595d7ceb2ee12d8bfec251dc54a1481b92d22efd9a",
+      "retrieved_ids": [
+        "ca8db2f68fbe92ce8efe9bc4c5091bcf5ce073e90d9f663626cb2e572cc73741",
+        "4ad4b30877b94c31f7b986a82ced1ecc0f6c72644b86b17ff09f3085bf2feaeb",
+        "9f3e9f3653011eb37a9f7fcac87f07760aa2b339e3b7bcaeed37c08a5b2c2135",
+        "c7791e50b3d038d3e6f6e1386f71b694de85139174e36e22c45c975a854aa9b4",
+        "1ec77032070f373a0894b57e8250f52054837712bde4635778d1c978e8a12422"
+      ],
+      "retrieval_s": 11.905326,
+      "broadened": true
+    },
+    {
+      "id": "9215",
+      "context": "[Source 1] (ts_138300v170000p 16.8)\nthat supports \ndeterministic communication and/or isochronous communication with high reliability and availability. Examples of \nsuch services are the ones in the area of Industrial Internet of Things, e.g. related to cyber-physical control applications \nas described in TS 22.104 [39]. \nTo support strict synchronization accuracy requirements of TSC applications, the gNB may signal 5G system time \nreference information to the UE using unicast or broadcast RRC signalling with a granularity of 10\n\n[Source 2] (ts_138300v170000p 16.8)\n16.8 \nSupport for Time Sensitive Communications \nTime Sensitive Communications (TSC), as defined in TS 23.501 [3], is a communication service that supports \ndeterministic communication and/or isochronous communication with high reliability and availability. Examples of \nsuch services are the ones in the area of Industrial Internet of Things, e.g. related to cyber-physical control applications \nas described in TS 22.104 [39].\n\n[Source 3] (ts_138300v170000p 16.8)\nrelated to cyber-physical control applications \nas described in TS 22.104 [39]. To support strict synchronization accuracy requirements of TSC applications, the gNB may signal 5G system time \nreference information to the UE using unicast or broadcast RRC signalling with a granularity of 10 ns. Uncertainty \nparameter may be included in reference time information to indicate its accuracy.\n\n[Source 4] (ts_138300v170000p 5.5)\n5.5 \nTransport Channels \nThe physical layer offers information transfer services to MAC and higher layers. The physical layer transport services \nare described by how and with what characteristics data are transferred over the radio interface. An adequate term for \nthis is \"Transport Channel\". This should be clearly separated from the classification of what is transported, which \nrelates to the concept of logical channels at MAC sublayer. \nDownlink transport channel types are: \n1. Broadcast Chan",
+      "context_sha256": "32743ce93f129ea23c4e4ad6c4e47abf6d6cc8d2ab1a5d47554542b21596c66a",
+      "retrieved_ids": [
+        "fbbba5b7496ceafacd390c3d852ec1043c9b93b8694b49cce3cfa717ad428ba2",
+        "ee4298ea61851eb4e946a1fa6fac24f36450a7fc07cc78ba9dcaa5995d667171",
+        "3527c4d71b3538d81862587e70153e150f5a00b02fd713a6bfe26360cf92c467",
+        "db8dd9cb8b71a0542c06b08b82e9273f0860d216e1fa4d720959f8b84c81d9f8",
+        "d741afaaca1bd1b87423749c1718646fa0f11cc7f5616a23700d88a386bfa3b9"
+      ],
+      "retrieval_s": 7.045319,
+      "broadened": true
+    },
+    {
+      "id": "3625",
+      "context": "[Source 1] (ts_138331v170100p 1182)\nThis field is only used in (NG)EN-DC. p-maxEUTRA \nIndicates the maximum total transmit power to be used by the UE in the E-UTRA cell group (see TS 36.104 [33]). This field is used in (NG)EN-DC and NE-DC. p-maxNR-FR1 \nFor (NG)EN-DC and NE-DC, the field indicates the maximum total transmit power to be used by the UE in the NR cell group across all serving cells in frequency range 1 (FR1) \n(see TS 38.104 [12]).\n\n[Source 2] (ts_138213_rel17 7.5)\n7.5 using \u0000SCG or \u0000MCG, respectively, as the maximum transmission power \n- \notherwise, the UE determines a power for the transmission on SCG or the MCG overlapping with slot \u0003\u000e, as \ndescribed in [8-3, TS 38.101-3] and in clauses 7.1 through 7.5 without considering \u0000SCG or \u0000MCG respectively \nThe UE expects to be provided semi-static-mode2 for nrdc-PCmode-FR1 or for nrdc-PCmode-FR2 only for \nsynchronous NR-DC operation [10, TS 38.133].\n\n[Source 3] (ts_138331v170100p 589)\nThe additionalSpectrumEmission is applicable for all uplink carriers of the same band with UL configured. frequencyBandList \nList containing only one frequency band to which this carrier(s) belongs. Multiple values are not supported. frequencyShift7p5khz \nEnable the NR UL transmission with a 7.5 kHz shift to the LTE raster. If the field is absent, the frequency shift is disabled. p-Max \nMaximum transmit power allowed in this serving cell.\n\n[Source 4] (ts_138213_rel17 46)\ndetermines transmission power for the MCG in FR1 as described in clauses 7.1 through 7.5 using \n as the \nmaximum transmission power for \n. The UE determines transmission power for the MCG in FR2 as \ndescribed in clauses 7.1 through 7.5.",
+      "context_sha256": "58f57c4b5d76f775e405a0ea1a821ffc5d80f2a6ae12997e54e1ae3027adbc7a",
+      "retrieved_ids": [
+        "7c56f1a63117a285f9210ff3bc2e9e01b4620b32e860602ac73c97991a4f5044",
+        "6ffa8acee15de426684d7f5bd7414270498dc7898b844e8d90e5d9e9daa3061e",
+        "5fcebbef77cb6d992769a1d5721ef4ab4aaa4664173560fcbb72b11b9657d308",
+        "894b594f944b6ed171dbce0077dd9d0c2d36489d970381f8da207241e5059ed1",
+        "74dce84daf011e444a98a66a60a4bdb47082228b6f9fd92899438661358afee3"
+      ],
+      "retrieval_s": 11.69581,
+      "broadened": true
+    },
+    {
+      "id": "4236",
+      "context": "[Source 1] (ts_138300v170000p 21.2.1)\nEach application layer measurement configuration is encapsulated in a transparent \ncontainer. The NG-RAN node forwards the corresponding QoE measurement configuration(s) to the UE in a downlink \nRRC message containing AppLayerMeasConfig, as specified in TS38.331 [12]. For management-based QoE measurement activation, the OAM sends one or more the QoE measurement \nconfigurations to the NG-RAN node.\n\n[Source 2] (ts_138401_rel17 15)\nRadio Link Outage/Resume for DL and/or UL is indicated via X2-U (for EN-DC), Xn-U (for \nNG-RAN) and F1-U. The NG-RAN is layered into a Radio Network Layer (RNL) and a Transport Network Layer (TNL). The NG-RAN architecture, i.e. the NG-RAN logical nodes and interfaces between them, is defined as part of the RNL. For each NG-RAN interface (NG, Xn, F1) the related TNL protocol and the functionality are specified. The TNL \nprovides services for user plane transport, signalling transport.\n\n[Source 3] (ts_138300v170000p 18)\nNG-RAN node: either a gNB or an ng-eNB. Non-CAG Cell: a PLMN cell which does not broadcast any Closed Access Group identity. Non-Geosynchronous orbit: Earth-centered orbit with an orbital period that does not match Earth's rotation on its axis. This includes Low and Medium Earth Orbit (LEO and MEO). Non-terrestrial network: An NG-RAN consisting of gNBs, which provide non-terrestrial NR access to UEs by means \nof an NTN payload embarked on an airborne or space-borne NTN vehicle and an NTN Gateway\n\n[Source 4] (ts_138300v170000p 15.4.2.1)\nThe switch-off decision may also be taken by O&M. The NG-RAN node may initiate handover actions in order to off-load the cell being switched off and may indicate the \nreason for handover with an appropriate cause value to support the target node in taking subsequent actions, e.g. when \nselecting the target cell for subsequent handovers.",
+      "context_sha256": "61c565021491c27f54c9d78f1ec31004b3b4c9db5507bddbe251eba451c9d36c",
+      "retrieved_ids": [
+        "fd5bf1beb617e8c0c6b37902bfca1bfac2e0d7e73c980e49e1a8e75fa3256a3c",
+        "831413aca90a4d3c829aa0c542e31b299772dc7f7a0c65c8255db44484e48197",
+        "5c6f4523f1abebccce238a4121b628753f9196637b58c8caeef4ab1260785815",
+        "f04bd3dbbcbe24e05203afbedd07820a3559204f69995e4d421a56fbe1814a1b",
+        "c0d3aa143d4758342cf02812f052e81b7c9465417c36eca3652861aeb628f549"
+      ],
+      "retrieval_s": 4.750356,
+      "broadened": true
+    },
+    {
+      "id": "9005",
+      "context": "[Source 1] (ts_138300v170000p 193)\n- \nScenario B: Dual connectivity between LTE in licensed spectrum and NR in shared spectrum (PSCell); \n- \nScenario C: NR in shared spectrum (PCell); \n- \nScenario D: NR cell in shared spectrum and uplink in licensed spectrum; \n- \nScenario E: Dual connectivity between NR in licensed spectrum (PCell) and NR in shared spectrum (PSCell). Carrier aggregation of cells in shared spectrum is applicable to all deployment scenarios.\n\n[Source 2] (ts_138413_rel17 20)\nof Cell Broadcast Service (CBS)\". \n[23] \n3GPP TS 23.003: \"Numbering, addressing and identification\". \n[24] \n3GPP TS 38.423: \"NG-RAN; Xn Application Protocol (XnAP)\". \n[25] \nIETF RFC 5905 (2010-06): \"Network Time Protocol Version 4: Protocol and Algorithms \nSpecification\". \n[26] \n3GPP TS 24.501: \"Non-Access-Stratum (NAS) protocol for 5G System (5GS); Stage 3\". \n[27] \n3GPP TS 33.401: \"3GPP System Architecture Evolution (SAE); Security architecture\". \n[28] \n3GPP TS 25.413: \"UTRAN Iu interface RANAP\n\n[Source 3] (ts_138300v170000p 13)\nProtocol\". \n[24] \n3GPP TS 26.114: \"Technical Specification Group Services and System Aspects; IP Multimedia \nSubsystem (IMS); Multimedia Telephony; Media handling and interaction\". \n[25] \nVoid. \n[26] \n3GPP TS 38.413: \"NG-RAN; NG Application Protocol (NGAP)\". \n[27] \nIETF RFC 3168 (09/2001): \"The Addition of Explicit Congestion Notification (ECN) to IP\". \n[28] \n3GPP TS 24.501: \"NR; Non-Access-Stratum (NAS) protocol for 5G System (5GS)\". \n[29] \n3GPP TS 36.331: \"Evolved Universal Terrestrial Radio\n\n[Source 4] (ts_138300v170000p 16.12.1)\n16.12.1 General \nSidelink relay is introduced to support 5G ProSe UE-to-Network Relay (U2N Relay) function (specified in TS 23.304 \n[48]) to provide connectivity to the network for U2N Remote UE(s). Both L2 and L3 U2N Relay architectures are \nsupported. The L3 U2N Relay architecture is transparent to the serving RAN of the U2N Relay UE, except for \ncontrolling sidelink resources. The detailed architecture and procedures for L3 U2N Relay can be found in TS 23.304 \n[48].",
+      "context_sha256": "f7c2e1b9969d882fc079014f730dba2daf4329171e2980ff0785be47fa6d63a9",
+      "retrieved_ids": [
+        "e1cae67e45a0509eff51b872fffff682e49108c43383c2982b8ab58642ff91d2",
+        "ade6f8cced8c84e2a6debe93e6bd2c41585c43eade8d82745643236a512ec007",
+        "fc3b875e70ea39aa41ef0085d2a1d7bc3e4bb24ebefaadeacfb41480dfe99b37",
+        "064b8b388d9d98c135dfbd58700205ee165af00e8bc9ca8413b97bc57fa0278b",
+        "04f785dd87b79cbba891bcf6081c2ffb7164b3dd78ac5d339d25b097df3a8c9e"
+      ],
+      "retrieval_s": 11.707705,
+      "broadened": true
+    },
+    {
+      "id": "5924",
+      "context": "[Source 1] (ts_138321_rel17 172)\n172\n3GPP TS 38.321 version 17.9.0 Release 17\n[11] while the corresponding measured values in dBm for the E-UTRA Serving Cell are specified in TS 36.133 \n[12]); \n- \nMPE: If mpe-Reporting-FR2 is configured, and the Serving Cell operates on FR2, and if the P field is set to 1, \nthis field indicates the applied power backoff to meet MPE requirements, as specified in TS 38.101-2 [15]. This \nfield indicates an index to Table 6.1.3.8-3 and the corresponding measured values of P-MPR levels in dB are \nsp\n\n[Source 2] (ts_138300v170000p 38.401)\n38.401 [4]. An IAB-node operating in NR-DC may also use one of its links for BH connectivity with an IAB-donor and the other \nlink for access-only connectivity with a separate gNB that does not assume IAB-donor role. The IAB-donor can have \nthe MN or the SN role. The IAB-node may exchange F1-C traffic with the IAB-donor via the backhaul link and/or via \nthe access link with the gNB. In the latter case, the F1-C messages are carried over NR RRC between IAB-node and \ngNB, and via XnAP between gNB\n\n[Source 3] (ts_138300v170000p 4.7.4.3)\nThe \nparent nodes' gNB-DU functionality together with the respective IAB-donor-CU obtains the role of the IAB-MT's \nmaster node and/or secondary node. The NR DC framework (e.g., MCG/SCG-related procedures) is used to configure \nthe dual radio links with the parent nodes (TS 37.340 [21]). The procedures for establishment of topological redundancy for IAB-nodes operating in SA-mode is captured in TS\n\n[Source 4] (ts_138321_rel17 208)\n208\n3GPP TS 38.321 version 17.9.0 Release 17\nentity shall set the P field to 1 if the corresponding PCMAX,f,c field would have had a different value if no power \nbackoff due to power management had been applied; \n- \nPCMAX,f,c: If present, this field indicates the PCMAX,f,c (as specified in TS 38.213 [6]) for the NR Serving Cell and \nthe PCMAX,c or P̃CMAX,c (as specified in TS 36.213 [17]) for the E-UTRA Serving Cell used for calculation of the \npreceding PH field. The reported PCMAX,f,c and the",
+      "context_sha256": "fa5bfa475667e481091059b8d691b637b6c6efb8087a85bb57277dd1cbb39ebd",
+      "retrieved_ids": [
+        "3cc8cad72e430d0456a62bd795846be47dbe1b8e7a68d8e4dc265cd163659b69",
+        "c0beef17e5aa6a277d44c5c23fb6db5d7a2798e867308ba1a2761c0f6c3b1e6c",
+        "1af7acc35265db50259f99870e9ccadcdf00804f49dd08ffe8a5fa6754f15155",
+        "91b5313fa94b74f49cabafe672fc72243a5663d85a2f6f72e4663c6e6191d59f",
+        "dc0f0ab0c36a60060d2e31eaf9c6d9c7ac0cece8027be2927e1fa705a27dfb0e"
+      ],
+      "retrieval_s": 11.669246,
+      "broadened": true
+    },
+    {
+      "id": "3093",
+      "context": "[Source 1] (ts_138331v170100p 33.501)\nFor a UE provided with an sk-counter, keyToUse indicates whether the UE uses the master key (KgNB) or the secondary \nkey (S-KeNB or S-KgNB) for a particular DRB. The secondary key is derived from the master key and sk-Counter, as \ndefined in TS 33.501[11]. Whenever there is a need to refresh the secondary key, e.g. upon change of MN with KgNB \nchange or to avoid COUNT reuse, the security key update is used (see 5.3.5.7).\n\n[Source 2] (ts_138413_rel17 8.3.1.1)\n8.3.1.1 \nGeneral \nThe purpose of the Initial Context Setup procedure is to establish the necessary overall initial UE context at the NG-\nRAN node, when required, including PDU session context, the Security Key, Mobility Restriction List, UE Radio \nCapability and UE Security Capabilities, etc.\n\n[Source 3] (ts_138331v170100p 33.501)\nThe AS applies four different security keys: one for the integrity protection of RRC signalling (KRRCint), one for the \nciphering of RRC signalling (KRRCenc), one for integrity protection of user data (KUPint) and one for the ciphering of user \ndata (KUPenc). All four AS keys are derived from the KgNB key. The KgNB key is based on the KAMF key (as specified in \nTS 33.501 [11]), which is handled by upper layers.\n\n[Source 4] (ts_138331v170100p 827)\n827\n3GPP TS 38.331 version 17.1.0 Release 17\ndownlinkChannelBW-PerSCS-List \nA set of UE specific channel bandwidth and location configurations for different subcarrier spacings (numerologies). Defined in relation to Point A. The UE uses the \nconfiguration provided in this field only for the purpose of channel bandwidth and location determination. If absent, UE uses the configuration indicated in scs-\nSpecificCarrierList in DownlinkConfigCommon / DownlinkConfigCommonSIB.",
+      "context_sha256": "11c98928316a90f569df44d4ab4fb9e6c4569362e407f8308635fa7db0fdbb75",
+      "retrieved_ids": [
+        "2df025f4cb00bfba2a3503003f67389fe572888712dcfe3dee628f5770fa9bee",
+        "3d54e77adba7f150015727023f972072fa28b5c84c1b921f51c1143c51b62909",
+        "cf876da4002ead0e4d4c17ea78c4288a064583f8291837957ad5286348c1069e",
+        "b5ad86f55d4f82253a04afab01ff2e7c6aef30ae4e4395092789c124df5d270e",
+        "6b26a527b9a1513082d3dc276d1274c0d8b752b156b72274ba224c821f9ea4d4"
+      ],
+      "retrieval_s": 9.174262,
+      "broadened": true
+    },
+    {
+      "id": "7590",
+      "context": "[Source 1] (ts_138212_rel17 96)\n3GPP TS 38.212 version 17.9.0 Release 17\nFor CSI part 1 transmission on an actual repetition of a PUSCH with repetition Type B with UL-SCH, the number of \ncoded modulation symbols per layer for CSI part 1 transmission, denoted as \bCSI-part1\n\u001a\n, is determined as follows: \n\bCSI-1\n\u001a\n= min \u001a\n\u000b\u0006CSI-1 + \nCSI-1\r ∙\u000eoffset\nPUSCH ∙∑\n\u0010sc,nominal\nUCI\n\u000b\u0011\r\n\"symb,nominal\nPUSCH\n\u0000\u0002\n#$\u0005\n∑\n\u0013&\n\u0011UL-SCH\u0000\u0002\n&$\u0005\n\u001b, \n\u0016 ∙\n\u0017\n\u0010sc,nominal\nUCI\n\u000b\u0011\r\n\"symb,nominal\nPUSCH\n\u0000\u0002\n#$\u0005\n\u0014\n-\b\b\u0011./\u0011\u0012\u0000\u0013\u0011\u0014\n\u001a\n ,\n\u0017\n\u0010sc,actual\nUCI\n\u000b\u0011\n\n[Source 2] (ts_138212_rel17 0)\n0\nM\nl =\n; \n- \nfor any OFDM symbol that does not carry DMRS of the PUSCH, \n( )\n( )\nUCI\nPUSCH\nPT-RS\nsc\nsc\nsc\nM\nl\nM\nM\nl\n=\n-\n; \n- α is configured by higher layer parameter scaling. \n \nFor CSI part 1 transmission on PUSCH not using repetition type B with UL-SCH, and if numberOfSlotsTBoMS is \npresent in the resource allocation table and the value of numberOfSlotsTBoMS in the row indicated by the Time domain \nresource assignment field in DCI is larger than 1, the number of coded modulation symbols per\n\n[Source 3] (ts_138212_rel17 93)\nPT-RS \u000b\u0011\r where \u0010sc,actual\nPT-RS \u000b\u0011\r is the number of subcarriers in OFDM symbol \u0011 that \ncarries PTRS, in the actual repetition of the PUSCH transmission; \n- \nand all the other notations in the formula are defined the same as for PUSCH not using repetition type B and if \nnumberOfSlotsTBoMS is not present in the resource allocation table. \n \nFor HARQ-ACK transmission on PUSCH without UL-SCH, the number of coded modulation symbols per layer for \nHARQ-ACK transmission, denoted as \nACK\nQ′\n, is\n\n[Source 4] (ts_138212_rel17 11)\nthe number of CRC bits for CSI part 1 determined according to \nClause 6.3.1.2.1; \n- \npart1\n-\nCSI\noffset\nPUSCH\noffset\nβ\nβ\n=\n; \n- \nPUSCH\nsc\nM\n is the scheduled bandwidth of the PUSCH transmission, expressed as a number of subcarriers; \n- \n( )\nPT-RS\nsc\nM\nl is the number of subcarriers in OFDM symbol l that carries PTRS, in the PUSCH transmission; \n- \nACK\n'\nQ\n is the number of coded modulation symbols per layer for HARQ-ACK transmitted on the PUSCH if \nnumber of HARQ-ACK information bits is more",
+      "context_sha256": "669382ebbd05e0005589e32fa8843b0a90fc91c7348074264c263c70522efa0a",
+      "retrieved_ids": [
+        "6c2a464791867854f2fe189532eb2a342ee69556d4d439bccf05957cc76a5a25",
+        "cf97e1a2baabfda75e5a3fe6b40b301159a707300e84b83865eb60beaa4ef3e9",
+        "7f4ef81c8c5ee645e888f5886a2ecbaa28a5b8cd7d1671eb18755e9e8f5bc5a1",
+        "32fddbcefc589c711606188f78c42df1e6c7aec79bdb2d423ee827d72b18a74d",
+        "285f06361aeec30eb5cd5873bf08ba9c884147eeecb33356d6b7da9c068b951c"
+      ],
+      "retrieval_s": 11.744097,
+      "broadened": true
+    },
+    {
+      "id": "4736",
+      "context": "[Source 1] (ts_138331v170100p 5.3.9.1)\n5.3.9.1 \nGeneral \nThe purpose of this procedure is to release the RRC connection. Access to the current PCell may be barred as a result of \nthis procedure.\n\n[Source 2] (ts_138423_rel17 281)\nIn the current version of this specification applicable for Dual \nConnectivity only. RRM purpose \nThe procedure is initiated due to node internal RRM purposes. In the current version of this specification applicable for Dual \nConnectivity only. Improve User Bit Rate \nThe reason for requesting this action is to improve the user bit \nrate. In the current version of this specification applicable for Dual \nConnectivity only. User Inactivity \nThe action is requested due to user inactivity on all PDU\n\n[Source 3] (ts_138413_rel17 9.3.2.2)\n9.3.2.2 \nNG-RAN node \nendpoint of the \nNG-U transport \nbearer, for delivery \nof DL PDUs. \n- \n \nDL NG-U TNL \nInformation Reused \nO \n \nENUMERATED \n(true, ...) \nIndicates that DL \nNG-U TNL \nInformation has \nbeen reused. \n- \n \nUser Plane Security \nInformation \nO\n\n[Source 4] (ts_138413_rel17 9.3.1.237)\nThe reporting node sends a \nreport when the cell Composite \nAvailable Capacity becomes \nsmaller than or equal to the \nthreshold. >>Number of \nMeasurement Reporting \nLevels \nM \n \nENUMERATED (2, \n3, 4, 5, 10, ..., 0) \nThe reporting node divides the \ncell load scale into the indicated \nnumber of reporting levels, \nevenly distributed on a linear \nscale between the Inter-system \nResource Threshold Low and the \nInter-system Resource Threshold \nHigh.",
+      "context_sha256": "453d74d87989c6807615a4c14668992096368875b58d42f96145123e445c422f",
+      "retrieved_ids": [
+        "24d557b74a2595f0e8d0ca5daf8e16fd5054086ec24bbed6baa7f2137f582f1d",
+        "89d46e6a1bb33290e03beed715d6ed1bd896e5c37ba0c5c18ddc7c11f9019340",
+        "9761dcae38993430ad0b0f651324edf0ebe17f9b57ec6489a3166ae7a7456413",
+        "92261034cecb146e4e7629646014c21c3c4b277b672e2c7caf03d1488fad77e9",
+        "00c902857371cd4e2277fb9d424dae9d7941186827f5b9fa70463bc785e1f7a3"
+      ],
+      "retrieval_s": 10.275669,
+      "broadened": true
+    },
+    {
+      "id": "4366",
+      "context": "[Source 1] (ts_138401_rel17 8.13.1)\ngNB-CU-CP sends TRACE \nSTART message to the gNB-CU-UP, including MDT configuration parameters. 3. If the gNB-DU should be involved in the MDT measurement, the gNB-CU-CP sends TRACE START message \nto the gNB-DU, including MDT configuration parameters.\n\n[Source 2] (ts_138401_rel17 9.1)\nFurthermore common SFN initialization time shall be provided for all gNBs in synchronized TDD-unicast area. In case of non isolated networks, the start of the radio frame on the output shall be synchronous with the input time \nreference, i.e., when an UTC traceable reference is required, the start of the radio frame shall be aligned with the start \ntime of the UTC second.\n\n[Source 3] (ts_138300v170000p 17.1)\nA signal trapped in the atmospheric duct \ncan reach distances far greater than normal. In TDD networks with the same UL/DL slot configuration, and in the \nabsence of atmospheric ducting, a guard period is used to avoid the interference between UL and DL transmissions in \ndifferent cells. However, when the atmospheric ducting phenomenon happens, radio signals can travel a relatively long \ndistance, and the propagation delay exceeds the guard period.\n\n[Source 4] (ts_138214_rel17 3)\n3\n=\nρ\n given by Table 7.4.1.5.3-1 from [4, TS 38.211] and higher \nlayer parameter density configured by CSI-RS-ResourceMapping. \n- \nif carrier \u0003grid\nsize,\u0015 = 52, NBWP,i\nsize\n= 52, \u0005 = 0 and the carrier is configured in paired spectrum, the bandwidth of the \nCSI-RS resource, as given by the higher layer parameter freqBand configured by CSI-RS-ResourceMapping, is X \nresource blocks, where \u000f ≥ 28 resource blocks if the UE indicates trs-AddBW-Set1 for the trs-\nAdditionalBandwidth capability for CSI-",
+      "context_sha256": "56f9f19685074c08aad1558f8cda56654589d02711b0ac3d193eec2323413234",
+      "retrieved_ids": [
+        "bac7e97431c88e85f2862293ae87dbf4b666e611acd7b6c9223390b08e98ac56",
+        "151f572fbcb429a2fbe0bba8c675d42c304d42a832e5a6f87c99c288580a13df",
+        "548315fab69d09a7582524cd0d157d35af46dd5e08cf15b6de3452cf3d80ac2f",
+        "89d259d7f5bd0a0717efbf46e61d91fa838d3c10256efba2742fcf9c7904ae07",
+        "9379004f9ede70840da7893f21831e1bd1b4bd51163a4fb76e4477e18ce9b47c"
+      ],
+      "retrieval_s": 11.963353,
+      "broadened": true
+    },
+    {
+      "id": "4056",
+      "context": "[Source 1] (ts_138331v170100p 697)\nThe first/leftmost bit corresponds to HARQ process ID 0, the next bit to HARQ process ID 1 \nand so on. Bits corresponding to HARQ process IDs that are not configured shall be ignored. The bit(s) set to one identify HARQ processes with disabled DL HARQ feedback \nand the bit(s) set to zero identify HARQ processes with enabled DL HARQ feedback. maxMIMO-Layers \nIndicates the maximum number of MIMO layers to be used for PDSCH in all BWPs of this serving cell. (see TS 38.212 [17], clause 5.4.2.1).\n\n[Source 2] (ts_138213_rel17 49)\nFor NR-DC when both the MCG and the SCG operate either in FR1 or in FR2 and for a \npower headroom report transmitted on the MCG or the SCG, the UE computes PH assuming that the UE does not \ntransmit PUSCH/PUCCH on any serving cell of the SCG or the MCG, respectively. If the UE is configured with a SCG, \n- \nFor computing power headroom for cells belonging to MCG, the term 'serving cell' in this clause refers to \nserving cell belonging to the MCG.\n\n[Source 3] (ts_138213_rel17 49)\nFR2 and for a \npower headroom report transmitted on the MCG or the SCG, the UE computes PH assuming that the UE does not \ntransmit PUSCH/PUCCH on any serving cell of the SCG or the MCG, respectively. \nIf the UE is configured with a SCG, \n- \nFor computing power headroom for cells belonging to MCG, the term 'serving cell' in this clause refers to \nserving cell belonging to the MCG. \n- \nFor computing power headroom for cells belonging to SCG, the term 'serving cell' in this clause refers to serving\n\n[Source 4] (ts_138401_rel17 17.3.0)\n17.3.0 \n2022-12 \nRP-98-e \nRP-222882 0266 1 \nF \nIntroduction of further multicast session flow on MRB type \nreconfiguration",
+      "context_sha256": "eecb4c864334d289f6920627f64e70be044bca1a0c98c9eb496c488167616b8c",
+      "retrieved_ids": [
+        "4d883e7c7a37bcdfad399e7a0b1b386b57b079ac18d96f95994c246c35fe5fe8",
+        "a3883177375819d46d938ba957a8f77d686068e42dc3f667bf1eed98f39a80b2",
+        "57f9fc93614d0b0886465ce2c515ccbc41019a0eefee9858a2bb38079aa50d34",
+        "6f5c6392dc5dce5288e44eb38ffa5946e024e9cf92a671b960ded6e6d38aa043",
+        "db8dd9cb8b71a0542c06b08b82e9273f0860d216e1fa4d720959f8b84c81d9f8"
+      ],
+      "retrieval_s": 11.76662,
+      "broadened": true
+    },
+    {
+      "id": "4178",
+      "context": "[Source 1] (ts_138300v170000p 111)\nAt NAS level, a QoS flow is characterised by a QoS profile provided by 5GC to NG-RAN and QoS rule(s) provided by \n5GC to the UE. The QoS profile is used by NG-RAN to determine the treatment on the radio interface while the QoS \nrules dictates the mapping between uplink User Plane traffic and QoS flows to the UE. A QoS flow may either be GBR \nor Non-GBR depending on its profile. The QoS profile of a QoS flow contains QoS parameters, for instance (see TS\n\n[Source 2] (ts_138300v170000p 12.1)\nFlows). At \nNAS level (see TS 23.501 [3]), the QoS flow is thus the finest granularity of QoS differentiation in a PDU session. A \nQoS flow is identified within a PDU session by a QoS Flow ID (QFI) carried in an encapsulation header over NG-U. \nThe QoS architecture in NG-RAN, both for NR connected to 5GC and for E-UTRA connected to 5GC, is depicted in \nthe Figure 12-1 and described in the following: \n- \nFor each UE, 5GC establishes one or more PDU Sessions; \n- \nExcept for NB-IoT and IAB-MT in SA\n\n[Source 3] (ts_138300v170000p 134)\nof the RAN part of the network slice, by NSSAI provided by the UE or the 5GC \nwhich unambiguously identifies one or more of the pre-configured network slices in the PLMN. \nResource management between slices \n- \nNG-RAN supports policy enforcement between slices as per service level agreements. It should be possible for a \nsingle NG-RAN node to support multiple slices. The NG-RAN should be free to apply the best RRM policy for \nthe SLA in place to each supported slice. \nSupport of QoS \n- \nNG-RAN\n\n[Source 4] (ts_138300v170000p 9.3.2.5)\nThe QFI is \nremoved in the end marker packets sent to the SGW. In case of direct data forwarding, user plane handling for inter-System data forwarding from 5GS to EPS follows the \nfollowing key principles: \n- \nFor the QoS flows accepted for data forwarding, the source NG-RAN node maps data received from the NG-U \nPDU session tunnel to the respective E-RAB data forwarding tunnel and forwards each user packet as PDCP \nSDU without PDCP SN and QFI information.",
+      "context_sha256": "b71e9827193b01a154e30d8998cbb6295d7caf3b0c6f15511d5924d278f4c12d",
+      "retrieved_ids": [
+        "737923e0010d7d8039518ee5b5d41a360ae29cd920a8f46c497c1dd7177e0b9a",
+        "f69b715247b76a2d2e767dbf984f8568a13309e615fd52cc3fcf7021851e8b60",
+        "dc0f0ab0c36a60060d2e31eaf9c6d9c7ac0cece8027be2927e1fa705a27dfb0e",
+        "d2994cf17cc8887c68451c7782a01169e964d37dc4e3f520de2b5da2a9a928f7",
+        "d2377aed3a7a0a4962e8276a7fbc173d49c688705d887d5f1d35994e67eb9569"
+      ],
+      "retrieval_s": 11.909406,
+      "broadened": true
+    },
+    {
+      "id": "1287",
+      "context": "[Source 1] (ts_138401_rel17 28)\nThe UE sends an RRCSetupRequest message to the gNB-DU. 2. The gNB-DU includes the RRC message and, if the UE is admitted, the corresponding low layer configuration \nfor the UE in the INITIAL UL RRC MESSAGE TRANSFER message and transfers to the gNB-CU. The \nINITIAL UL RRC MESSAGE TRANSFER message includes the C-RNTI allocated by the gNB-DU.\n\n[Source 2] (ts_138401_rel17 57)\nRRCReestablishment \n \nFigure 8.7-1: RRC connection reestablishment procedure \n1. The UE sends a preamble to the gNB-DU. 2. The gNB-DU allocates new C-RNTI and responds with RAR. 3. The UE sends an RRCReestablishmentRequest message to the gNB-DU, which contains old C-RNTI and old \nPCI. 4. The gNB-DU includes the RRC message and, if the UE is admitted, the corresponding low layer configuration \nfor the UE in the INITIAL UL RRC MESSAGE TRANSFER message and transfers to the gNB-CU.\n\n[Source 3] (ts_138401_rel17 57)\nallocates new C-RNTI and responds with RAR. \n3. The UE sends an RRCReestablishmentRequest message to the gNB-DU, which contains old C-RNTI and old \nPCI. \n4. The gNB-DU includes the RRC message and, if the UE is admitted, the corresponding low layer configuration \nfor the UE in the INITIAL UL RRC MESSAGE TRANSFER message and transfers to the gNB-CU. The \nINITIAL UL RRC MESSAGE TRANSFER message includes the new C-RNTI. If the gNB-DU identifies the \nUE as a Reduced Capability UE during the random\n\n[Source 4] (ts_138401_rel17 112)\n112\n3GPP TS 38.401 version 17.9.0 Release 17\n22. The gNB-DU sends the UE CONTEXT SETUP RESPONSE message of the U2N Remote UE to the gNB-CU, \nwhich contains the configuration of PC5 Relay RLC channels for the transmission of U2N Remote UE's SRB2 \nand DRBs. 23. The U2N Remote UE responds with the SecurityModeComplete message. 24. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE TRANSFER message and sends it to \nthe gNB-CU. 25.",
+      "context_sha256": "f4ea29daf08d1cf9e75e9544a470ab7499f972e3193c5df51b1390890a8499d4",
+      "retrieved_ids": [
+        "98bd455be8a52bfc5f11bac7525fda2284d795954fdabeb8ce826957882c1344",
+        "70310d3586c9f90dfb02a0364419e6f9e8664bd2883e7f0a4790abeed6be4ee6",
+        "05b2fc5530c66055bcfdf43b7dab53837097f8874ebc72a356821db98bafbf5a",
+        "412ff53dab9f24089b1bbb2faf62a18bb6fd697b0b1e2ed5b9e51db3f3982e8f",
+        "0e4d032f8d267c11f9bbce28812e361d73e43db04064cccace9d72363c186800"
+      ],
+      "retrieval_s": 5.948596,
+      "broadened": false
+    },
+    {
+      "id": "8343",
+      "context": "[Source 1] (ts_138300v170000p 9.2.3.1)\n9.2.3.1 \nOverview \nNetwork controlled mobility applies to UEs in RRC_CONNECTED and is categorized into two types of mobility: cell \nlevel mobility and beam level mobility. Beam level mobility includes intra-cell beam level mobility and inter-cell beam \nlevel mobility. Cell Level Mobility requires explicit RRC signalling to be triggered, i.e. handover.\n\n[Source 2] (ts_138300v170000p 6.2.2)\n6.2.2 \nLogical Channels \nDifferent kinds of data transfer services as offered by MAC. Each logical channel type is defined by what type of \ninformation is transferred. Logical channels are classified into two groups: Control Channels and Traffic Channels. \nControl channels are used for the transfer of control plane information only: \n- \nBroadcast Control Channel (BCCH): a downlink channel for broadcasting system control information. \n- \nPaging Control Channel (PCCH): a downlink channel that\n\n[Source 3] (ts_138300v170000p 6.2.2)\n6.2.2 \nLogical Channels \nDifferent kinds of data transfer services as offered by MAC. Each logical channel type is defined by what type of \ninformation is transferred. Logical channels are classified into two groups: Control Channels and Traffic Channels. Control channels are used for the transfer of control plane information only: \n- \nBroadcast Control Channel (BCCH): a downlink channel for broadcasting system control information.\n\n[Source 4] (ts_138300v170000p 36.300)\ntraffic.",
+      "context_sha256": "c997908f365ad2ba6f581d488fd01ad1e5447424cf1b3914b3f5de5196d3a211",
+      "retrieved_ids": [
+        "9d58b3a4b9d8b4d08d4be7a0617250289e3a03867f672d0400dd2b68be315e7d",
+        "45452735d6062db9975d74430344bdc994310b96526ce8d373a334ed6c635c90",
+        "127c9eb539a59b80891cf19cc351003e125373b02e3db7b4498b51ada1eb9463",
+        "6d0c232d60b951c66b9c5f5eb4c2ee18bce4d6a882b6c82c54a5eb2c1b6a1a82",
+        "4556ce50ae8039af9b1f56c0a33db9c294bf7d53a32bceb69862627a7dd6ae80"
+      ],
+      "retrieval_s": 11.724177,
+      "broadened": true
+    },
+    {
+      "id": "4623",
+      "context": "[Source 1] (ts_138331v170100p 930)\n930\n3GPP TS 38.331 version 17.1.0 Release 17\n [[ \n featureSetsDownlink-v15a0 SEQUENCE (SIZE (1..maxDownlinkFeatureSets)) OF FeatureSetDownlink-v15a0 OPTIONAL \n ]], \n [[ \n featureSetsDownlink-v1610 SEQUENCE (SIZE (1..maxDownlinkFeatureSets)) OF FeatureSetDownlink-v1610 OPTIONAL, \n featureSetsUplink-v1610 SEQUENCE (SIZE (1..maxUplinkFeatureSets)) OF FeatureSetUplink-v1610 OPTIONAL, \n featureSetDownlinkPerCC-v1620 SEQUENCE (SIZE (1..maxPerCC-FeatureSets)) OF FeatureSetDownlinkPerCC-v1620 OPTIONAL\n\n[Source 2] (ts_138331v170100p 930)\n930\n3GPP TS 38.331 version 17.1.0 Release 17\n [[ \n featureSetsDownlink-v15a0 SEQUENCE (SIZE (1..maxDownlinkFeatureSets)) OF FeatureSetDownlink-v15a0 OPTIONAL \n ]], \n [[ \n featureSetsDownlink-v1610 SEQUENCE (SIZE (1..maxDownlinkFeatureSets)) OF FeatureSetDownlink-v1610 OPTIONAL, \n featureSetsUplink-v1610 SEQUENCE (SIZE (1..maxUplinkFeatureSets)) OF FeatureSetUplink-v1610 OPTIONAL, \n featureSetDownlinkPerCC-v1620 SEQUENCE (SIZE (1..maxPerCC-FeatureSets)) OF FeatureSetDownlinkPerCC-v1620 OPTIONAL\n\n[Source 3] (ts_138213_rel17 171)\na MCS-\nC-RNTI scheduling 16 ∙\u0000#)**\u0019,-\u0006\u001b\n#+,%-\u0006\u0007 PUSCH transmissions for which the UE has not transmitted any \ncorresponding PUSCH symbol over all serving cells that are not provided monitoringCapabilityConfig = \nr16monitoringcapability \n- \nat most 16 ∙\u0000#)**\u0019,-\u0006\u0007\n#+,%-\u0006\u0007 PDCCHs for DCI formats with CRC scrambled by a C-RNTI, or a CS-RNTI, or a MCS-\nC-RNTI, or a G-RNTI for multicast, or a G-CS-RNTI scheduling 16 ∙\u0000#)**\u0019,-\u0006\u0007\n#+,%-\u0006\u0007 PDSCH receptions for which \nthe UE has not received any\n\n[Source 4] (ts_138213_rel17 171)\na MCS-\nC-RNTI scheduling 16 ∙\u0000#)**\u0019,-\u0006\u001b\n#+,%-\u0006\u0007 PUSCH transmissions for which the UE has not transmitted any \ncorresponding PUSCH symbol over all serving cells that are not provided monitoringCapabilityConfig = \nr16monitoringcapability \n- \nat most 16 ∙\u0000#)**\u0019,-\u0006\u0007\n#+,%-\u0006\u0007 PDCCHs for DCI formats with CRC scrambled by a C-RNTI, or a CS-RNTI, or a MCS-\nC-RNTI, or a G-RNTI for multicast, or a G-CS-RNTI scheduling 16 ∙\u0000#)**\u0019,-\u0006\u0007\n#+,%-\u0006\u0007 PDSCH receptions for which \nthe UE has not received any",
+      "context_sha256": "b488af48fa8f4c79aaa7c44f7fa429f4963a503e5d709b6354385e2d322eac2d",
+      "retrieved_ids": [
+        "3ee46b5ec986e9c06a298f5f8ce33c431480dba5b4fc40d475e04b44a83be1a6",
+        "ab5fe402d463fd5b989132bad9482e7a95b17cb93d502b61cd2a95d0019b7b08",
+        "dad20da501f8e850d1e9189711d717870526f6fcc10056a86e28a4f2e5158286",
+        "45a51daa8d5873982904ef9dc06ecee4b20789be29b8f48447996d9eeacde581",
+        "c9a76f8dae48ec687ead742fde8d8995531b6e7d4e25971543d3791e6becf538"
+      ],
+      "retrieval_s": 11.358163,
+      "broadened": true
+    },
+    {
+      "id": "2066",
+      "context": "[Source 1] (ts_138300v170000p 5.5)\n5.5 \nTransport Channels \nThe physical layer offers information transfer services to MAC and higher layers. The physical layer transport services \nare described by how and with what characteristics data are transferred over the radio interface. An adequate term for \nthis is \"Transport Channel\". This should be clearly separated from the classification of what is transported, which \nrelates to the concept of logical channels at MAC sublayer. \nDownlink transport channel types are: \n1. Broadcast Chan\n\n[Source 2] (ts_138423_rel17 479)\n} \nMDT-Configuration-EUTRA-ExtIEs XNAP-PROTOCOL-EXTENSION ::= { \n \n... } \n \n \nMDT-Location-Info ::= BIT STRING (SIZE (8)) \n \n \nMDTPLMNList ::= SEQUENCE (SIZE(1..maxnoofMDTPLMNs)) OF PLMN-Identity \n \nMDTPLMNModificationList ::= SEQUENCE (SIZE(0..maxnoofMDTPLMNs)) OF PLMN-Identity \n \nMDTMode-NR ::= CHOICE { \n \nimmediateMDT \n \n \n \nImmediateMDT-NR, \n \nloggedMDT \n \n \n \n \nLoggedMDT-NR, \n \n..., \n \nmDTMode-NR-Extension \n \n \nMDTMode-NR-Extension \n} \n \nMDTMode-NR-Extension ::= ProtocolIE-Single-Container\n\n[Source 3] (ts_138413_rel17 476)\n} \n \nMDTPLMNList ::= SEQUENCE (SIZE(1..maxnoofMDTPLMNs)) OF PLMNIdentity \n \nMDTPLMNModificationList ::= SEQUENCE (SIZE(0..maxnoofMDTPLMNs)) OF PLMNIdentity \n \nMDT-Configuration ::= SEQUENCE { \n \nmdt-Config-NR \n \nMDT-Configuration-NR \n \nOPTIONAL, \n \nmdt-Config-EUTRA \nMDT-Configuration-EUTRA \nOPTIONAL, \n \niE-Extensions \n \nProtocolExtensionContainer { { MDT-Configuration-ExtIEs} } OPTIONAL, \n \n... } \n \nMDT-Configuration-ExtIEs NGAP-PROTOCOL-EXTENSION ::= { \n \n...\n\n[Source 4] (ts_138300v170000p 62)\nEditor's note: It is FFS how signalling (what is reported by the UE (criterion met or information whether the UE is \nrelaxing) and whether NW consent for relaxation is required) is defined for possible new RRM \nrelaxations defined in RAN4 specifications. NOTE: \nOnly the Frequency Division Multiplexing (FDM) solution as defined for E-UTRA in clause 23.4 of TS",
+      "context_sha256": "1fd2dc91d6186533fc547879fb7dee0384a55843099284cfb9256aa8a16cbbb5",
+      "retrieved_ids": [
+        "db8dd9cb8b71a0542c06b08b82e9273f0860d216e1fa4d720959f8b84c81d9f8",
+        "3016c1732452b23014d9a4c8415687747e09f8c447bff4d1fc15f0c0b13ae397",
+        "8d9c6e2d95ccefa4fc39c6b9d938554d784d4683a3b4b77f47022a2215523dcb",
+        "604fa2095391014dfa0f1f9e9f772d67f8b10304979335f3a1efe46e202e2295",
+        "4d351abf3e98fc80e4b0fea36b04d3a55dbc9408f3e7027501c38ede46c27e75"
+      ],
+      "retrieval_s": 11.989268,
+      "broadened": true
+    },
+    {
+      "id": "9099",
+      "context": "[Source 1] (ts_138300v170000p 63)\n3GPP TS 38.300 version 17.0.0 Release 17\n- \nP-RNTI: identification of Paging and System Information change notification in the downlink; \n- \nSI-RNTI: identification of Broadcast and System Information in the downlink; \n- \nSP-CSI-RNTI: unique UE identification used for semi-persistent CSI reporting on PUSCH. \nFor power and slot format control, the following identities are used: \n- \nSFI-RNTI: identification of slot format; \n- \nTPC-PUCCH-RNTI: unique UE identification to control the power of PUCCH;\n\n[Source 2] (ts_138300v170000p 63)\nFor power and slot format control, the following identities are used: \n- \nSFI-RNTI: identification of slot format; \n- \nTPC-PUCCH-RNTI: unique UE identification to control the power of PUCCH; \n- \nTPC-PUSCH-RNTI: unique UE identification to control the power of PUSCH; \n- \nTPC-SRS-RNTI: unique UE identification to control the power of SRS.\n\n[Source 3] (ts_138300v170000p 63)\n63\n3GPP TS 38.300 version 17.0.0 Release 17\n- \nP-RNTI: identification of Paging and System Information change notification in the downlink; \n- \nSI-RNTI: identification of Broadcast and System Information in the downlink; \n- \nSP-CSI-RNTI: unique UE identification used for semi-persistent CSI reporting on PUSCH.\n\n[Source 4] (ts_138331v170100p 1056)\n1056\n3GPP TS 38.331 version 17.1.0 Release 17\n-- ASN1STOP \n \nSL-MeasObjectList field descriptions\nsl-MeasObjectId \nIt is used to identify a sidelink measurement object configuration. \nsl-MeasObject \nIt specifies information applicable for sidelink DMRS measurement. \n \n- \nSL-PagingIdentityRemoteUE \nThe IE SL-PagingIdentityRemoteUE includes the Remote UE's paging UE ID. \nSL-PagingIdentityRemoteUE information element \n-- ASN1START \n-- TAG-SL-PAGINGIDENTITYREMOTEUE-START",
+      "context_sha256": "b1e8c084db33e5a0c8d001e4afff55f3b67c3207ea98606ba0a5c1b5a837025e",
+      "retrieved_ids": [
+        "bfcdc818f1017159e417681863e88c8c0f66b6dbfc8110dd21366823f733b26a",
+        "47ce3ede21f56bbb39047c0da035b29662437647b8b46d17ed7f4dcb7a5bc6a2",
+        "241db6da87b2a6ef862a02be07ae6a0eb4484a95fb0f0e52e4dcdbdd57e96e60",
+        "9920a4de45ccf85dfb697e9c4807e5e8295e44459d82d66ae84bca0ab0715c76",
+        "f75ce96422fe319dd23e673ad2ec046d70180790c715b539b3ce492ffc6e054d"
+      ],
+      "retrieval_s": 5.838141,
+      "broadened": false,
+      "anchor_topk": true,
+      "anchor_prompt": true
+    },
+    {
+      "id": "5950",
+      "context": "[Source 1] (ts_138214_rel17 1)\nThe UE may expect that each PDSCH transmission occasion is limited to two \ntransmission layers. For all PDSCH transmission occasions, the redundancy version to be applied is derived \naccording to Table 5.1.2.1-2, where \u0007 is counted considering PDSCH transmission occasions. - \nOtherwise, the UE is expected to receive a single PDSCH transmission occasion, and the resource allocation in \nthe time domain follows Clause 5.1.2.1.\n\n[Source 2] (ts_138300v170000p 16.9.7)\nA UE decides which resource allocation \nscheme(s) can be used in the AS based on its capability (for a UE in RRC_IDLE/RRC_INACTIVE/OOC) and the \nallowed resource schemes in the resource pool configuration. Random resource selection is applicable to both periodic and aperiodic traffic. ETSI \nETSI TS 138 300 V17.0.0 (2022-05)\n\n[Source 3] (ts_138214_rel17 161)\nrepetition type A, the selection of the time domain resource allocation table follows the rules for \nDCI format 0_0 on UE specific search space, as defined in Clause 6.1.2.1.1. \n- \nFor PUSCH repetition type B, the selection of the time domain resource allocation table is as follows: \n- \nIf pusch-RepTypeIndicatorDCI-0-1 in pusch-Config is configured and set to 'pusch-RepTypeB', pusch-\nTimeDomainAllocationListDCI-0-1 in pusch-Config is used; \n- \nOtherwise, pusch-TimeDomainAllocationListDCI-0-2 in\n\n[Source 4] (ts_138321_rel17 133)\nreservation period \nthat have been signalled neither in the immediate last nor in the current period. \n5.22.1.2b \nRe-selection for using a received resource conflict indication \nIf the MAC entity has been configured with Sidelink resource allocation mode 2 to transmit using pool(s) of resources \nin a carrier as indicated in TS 38.331 [5] based on full sensing, or partial sensing or random selection or any \ncombination(s), the MAC entity shall for each Sidelink process: \n1> if",
+      "context_sha256": "dfa6db2b680ae83f3768c1b799a9c52ba39dee0ce9419da23c1ead1001114be7",
+      "retrieved_ids": [
+        "d2321c59a22cfb56e6c8f0479e88a4bdad9b890f40b19a8de0ccfdf8932d590a",
+        "47f3c4c0b47d48bd7c16b9721bf1ed21c2d3506ae925a1a74a625f4e71533c0c",
+        "8fbf55c4b8933aa031d7dfbe2e98807bf6c47257106fc96e24234d69613b26e2",
+        "9ce0492ce40b2c85b8573dcf238a28edadf2e40cca8d9b42c387d73335f89e5c",
+        "ed69134bfab13be853f7d86722a99658fc124a121b5ab240d2d10a3c62f659e6"
+      ],
+      "retrieval_s": 11.759291,
+      "broadened": true
+    },
+    {
+      "id": "1547",
+      "context": "[Source 1] (ts_138323_rel17 5.8)\nThe ciphering function is activated/suspended/resumed by upper layers TS 38.331 [3]. When security is activated and \nnot suspended, the ciphering function shall be applied to all PDCP Data PDUs indicated by upper layers TS 38.331 [3] \nfor the downlink and the uplink, respectively.\n\n[Source 2] (ts_138323_rel17 38.331)\nFor NR sidelink communication, the ciphering function is activated for sidelink SRBs (except for SL-SRB0) and/or \nsidelink DRBs for a PC5 unicast link by upper layers, as specified in TS 38.331 [3]. When security is activated for \nsidelink SRBs, the ciphering function shall be applied to all PDCP Data PDUs (except for carrying Direct Security \nMode Command message as specified in TS 33.536 [14]) for the sidelink SRBs which belong to the PC5 unicast link. ETSI \nETSI TS 138 323 V17.5.0 (2023-07)\n\n[Source 3] (ts_138300v170000p 4.7.2)\nfigures, F1-U and F1-C are carried over two backhaul hops. \nF1-U and F1-C use an IP transport layer between IAB-DU and IAB-donor-CU as defined in TS 38.470 [32]. F1-U and \nF1-C need to be security-protected as described in TS 33.501 [5] (the security layer is not shown in the Figures 4.7.2-\n1/2). \nOn the wireless backhaul, the IP layer is carried over the Backhaul Adaptation Protocol (BAP) sublayer, which enables \nrouting over multiple hops. The IP layer can also be used for non-F1 traffic, such\n\n[Source 4] (ts_138300v170000p 5.5)\n5.5 \nTransport Channels \nThe physical layer offers information transfer services to MAC and higher layers. The physical layer transport services \nare described by how and with what characteristics data are transferred over the radio interface. An adequate term for \nthis is \"Transport Channel\". This should be clearly separated from the classification of what is transported, which \nrelates to the concept of logical channels at MAC sublayer. \nDownlink transport channel types are: \n1. Broadcast",
+      "context_sha256": "a70ee0b50239cd6cf47d67e5a6725485e711b42d9226d55dca05201e7c53c7a7",
+      "retrieved_ids": [
+        "95f21642d619f1e78ddd2548e48786a410f39995af11b3a10c69aef828c576cd",
+        "4ca7c02047b31985e678d9a662aaad7db053aadb095306edbd9af316a3df9d5f",
+        "f2e8da116d7a3c85dfabfbf0635f97881a80972a193383f80a18b5eb22d2307e",
+        "db8dd9cb8b71a0542c06b08b82e9273f0860d216e1fa4d720959f8b84c81d9f8",
+        "71cbf601cfe8ee66f1dce011c2f013dd65f8ee6de7b56b1d16b0a0424be71956"
+      ],
+      "retrieval_s": 8.411926,
+      "broadened": true
+    },
+    {
+      "id": "7599",
+      "context": "[Source 1] (ts_138321_rel17 137)\nNOTE 2: If the MAC entity is not able to perform this sidelink transmission simultaneously with all uplink \ntransmissions as specified in clause 5.4.2.2 of TS 36.321 [22] at the time of the transmission, and \nprioritization-related information is not available prior to the time of this sidelink transmission due to \nprocessing time restriction, it is up to UE implementation whether this sidelink transmission is performed.\n\n[Source 2] (ts_138331v170100p 240)\nNOTE 2: For the frequencies on which a serving cell or serving cells is configured that is activated, IDC problems \nconsist of interference issues that the UE cannot solve by itself, during either active data exchange or \nupcoming data activity which is expected in up to a few hundred milliseconds.\n\n[Source 3] (ts_138321_rel17 66)\nNOTE 5: If the MAC entity is configured with lch-basedPrioritization, the MAC entity does not take UCI \nmultiplexing according to the procedure specified in TS 38.213 [6] into account when determining \nwhether the valid PUCCH resource for the SR transmission can be signalled by the physical layer and the \nSR transmission occasion overlaps with the PUSCH duration of an uplink grant of a MSGA payload.\n\n[Source 4] (ts_138413_rel17 371)\n371\n3GPP TS 38.413 version 17.9.0 Release 17\n \n{ ID id-UserLocationInformation \nCRITICALITY ignore TYPE UserLocationInformation \n \nPRESENCE mandatory }, \n \n... \n} \n \n-- ************************************************************** \n-- \n-- Retrieve UE Information \n-- \n-- ************************************************************** \n \nRetrieveUEInformation ::= SEQUENCE { \n \nprotocolIEs \n \nProtocolIE-Container { { RetrieveUEInformationIEs} }, \n \n... \n} \n \nRetrieveUEInformationIEs NGAP-PROTOCOL-I",
+      "context_sha256": "75199ef850c6354a5a521e33a55460b9f7ec61bf462b6e822e327a64a4acfd72",
+      "retrieved_ids": [
+        "ea851f9d5f8a362e8262c6158ad8c499f6a65e1d1f37ae3ba106967bfd4f0b06",
+        "f8cf8a5e436d74efe712524b626cb156d926e3b5a9b2c1fd57e834939e143ddd",
+        "09fe7daa01f4a713ac89cc66488807db994d2c4fc3c96d88ecd01243ab54c744",
+        "301bfd304c6da7ab4c3d85ad072a52adfc07993c7359e730d34c821a59693ce3",
+        "f1aaa79d5ec53a0ba88ac8d44f9e27c8cbbf3fd15a6a5a602efdcdcff28ccb6b"
+      ],
+      "retrieval_s": 12.022439,
+      "broadened": true
+    },
+    {
+      "id": "313",
+      "context": "[Source 1] (ts_138300v170000p 62)\n62\n3GPP TS 38.300 version 17.0.0 Release 17\n- \nIf it prefers certain DRX parameter values, and/or a reduced maximum number of secondary component carriers, \nand/or a reduced maximum aggregated bandwidth and/or a reduced maximum number of MIMO layers and/or \nminimum scheduling offsets K0 and K2 for power saving purpose; \n- \nIf it expects not to send or receive any more data in the near future, and in this case, it can provide its preference \nto transition out of RRC_CONNECTED where this\n\n[Source 2] (ts_138300v170000p 9.2.1.1)\nNR are based on the 3GPP PLMN selection principles. Cell selection is required \non transition from RM-DEREGISTERED to RM-REGISTERED, from CM-IDLE to CM-CONNECTED and from CM-\nCONNECTED to CM-IDLE and is based on the following principles: \n- \nThe UE NAS layer identifies a selected PLMN and equivalent PLMNs; \n- \nCell selection is always based on CD-SSBs located on the synchronization raster (see clause 5.2.4): \n- \nThe UE searches the NR frequency bands and for each carrier frequency identifies the\n\n[Source 3] (ts_138300v170000p 9.2.1.1)\nNR are based on the 3GPP PLMN selection principles. Cell selection is required \non transition from RM-DEREGISTERED to RM-REGISTERED, from CM-IDLE to CM-CONNECTED and from CM-\nCONNECTED to CM-IDLE and is based on the following principles: \n- \nThe UE NAS layer identifies a selected PLMN and equivalent PLMNs; \n- \nCell selection is always based on CD-SSBs located on the synchronization raster (see clause 5.2.4): \n- \nThe UE searches the NR frequency bands and for each carrier frequency identifies the\n\n[Source 4] (ts_138300v170000p 15.5.2.2.1)\nThe UE only indicates RLF report availability and only provides the RLF report to the network if the current RPLMN is \na PLMN that was present in the UE's EPLMN List or was the RPLMN at the time the connection failure was detected. In case RLF happens in an E-UTRA cell, the UE makes the LTE RLF Report available to NG-RAN nodes and eNB(s), \nand in case RLF happens in an NR cell the UE makes the NR RLF Report available to gNB(s).",
+      "context_sha256": "7c704efedc8bc0e1d691c22d7445ee36f014aa33a92219bfac76d9a09129526f",
+      "retrieved_ids": [
+        "4b472051f736dc80c3fb2b9f1ec6a8c3506ffd870fd79e17fb7fa98fc8411ab4",
+        "7e6946d12fc349e7187a70b1397bc78899ef229b3ae1de963a3e37211f64409c",
+        "deddc435d201b6a1713e3314802371b166ca959e7b4ebf21fb8abcf7bc721c9c",
+        "5bf6a77a348dd224c07d32e48d43c5688d231aab4e23a86e2846d7a56c204591",
+        "380a7ce8c20eb403d73bff9c870c13d49e80a46089de64de5b1e5ce241a02487"
+      ],
+      "retrieval_s": 10.060455,
+      "broadened": true
+    },
+    {
+      "id": "8321",
+      "context": "[Source 1] (ts_138322_rel17 6.2.3.15)\nfor which the SOend is related to) that has been detected as lost at the receiving side of the \nAM RLC entity. Specifically, the SOend field indicates the position of the last byte of the portion of the RLC SDU in \nbytes within the original RLC SDU. The first byte of the original RLC SDU is referred by the SOend field value \n\"0000000000000000\", i.e., numbering starts at zero. The special SOend value \"1111111111111111\" is used to indicate \nthat the missing portion of the RLC SDU includes all\n\n[Source 2] (ts_138322_rel17 4.2.1.2.3)\n4.2.1.2.3 \nReceiving UM RLC entity \nWhen a receiving UM RLC entity receives UMD PDUs, it shall: \n- \ndetect the loss of RLC SDU segments at lower layers; \n- \nreassemble RLC SDUs from the received UMD PDUs and deliver the RLC SDUs to upper layer as soon as they \nare available; \n- \ndiscard received UMD PDUs that cannot be re-assembled into an RLC SDU due to loss at lower layers of an \nUMD PDU which belonged to the particular RLC SDU.\n\n[Source 3] (ts_138321_rel17 5.22.1.2)\nin SL DRX Active time as specified in clause 5.28.3 of the destination that has data to be sent; or \n1> if SL_RESOURCE_RESELECTION_COUNTER = 0 and when SL_RESOURCE_RESELECTION_COUNTER \nwas equal to 1 the MAC entity randomly selected, with equal probability, a value in the interval [0, 1] which is \nabove the probability configured by RRC in sl-ProbResourceKeep; or \n1> if the pool of resources is configured or reconfigured by RRC; or \n1> if there is no selected sidelink grant on the selected pool\n\n[Source 4] (ts_138413_rel17 9.3.1.110)\nHFN of the first \nmissing UL PDCP \nSDU in case of 18 \nbit long PDCP-SN. \n- \n \n>>>>Receive Status \nof UL PDCP SDUs \nO \n \nBIT STRING \n(SIZE(1..131072\n)) \nThe IE is used in \ncase of 18 bit long \nPDCP-SN. \nThe first bit \nindicates the status \nof the SDU after \nthe First Missing \nUL PDCP SDU. \nThe Nth bit \nindicates the status \nof the UL PDCP \nSDU in position (N \n+ First Missing \nSDU Number) \nmodulo (1 + the \nmaximum value of \nthe PDCP-SN). \n \n0: PDCP SDU has \nnot been received. \n1: PDCP SDU has",
+      "context_sha256": "e85443d9a29a604213c12b558be516409123e82bf4c0eccffc5e863299dad125",
+      "retrieved_ids": [
+        "cb60294537a19a61868ab4ccdd229c4fa4c865d741c8215c92898a2a4ed475ba",
+        "62343e7a685d4e2a64e0d6fd6b21b97c364b85e2daaae54d895555392f626acd",
+        "0b385d4895ca28895fb0afdca72a827d11d57e381db64dd882cdfe132b7fc48a",
+        "cccb5543efee1fd88d6d01d1b6ecb529fd2f82579b78dc0f5f1cd685f2c1baf5",
+        "b58a9ad711978c43b28326a7cb09b9d26338ae6b4dd1a17d15da635100884b39"
+      ],
+      "retrieval_s": 11.054099,
+      "broadened": true
+    },
+    {
+      "id": "3916",
+      "context": "[Source 1] (ts_138300v170000p 59)\nSIBpos contains positioning assistance data as defined in TS 37.355 [43] and TS 38.331 [12]; \n- \nSIB18 contains information related to the Group IDs for Network selection (GINs) associated with SNPNs \nlisted in SIB1. \nFor sidelink, Other SI also includes: \n- \nSIB12 contains information related to NR sidelink communication; \n- \nSIB13 contains information related to SystemInformationBlockType21 for V2X sidelink communication as \nspecified in TS 36.331 clause 5.2.2.28 [29]; \n- \nSIB14 contains\n\n[Source 2] (ts_138300v170000p 16.8)\nCommunications (TSC), as defined in TS 23.501 [3], is a communication service that supports \ndeterministic communication and/or isochronous communication with high reliability and availability. Examples of \nsuch services are the ones in the area of Industrial Internet of Things, e.g. related to cyber-physical control applications \nas described in TS 22.104 [39]. \nTo support strict synchronization accuracy requirements of TSC applications, the gNB may signal 5G system time \nreference information\n\n[Source 3] (ts_138331v170100p 40)\nEach SIB and posSIB, including a \nposSIB carrying GNSS Generic Assistance Data for one GNSS/SBAS, is contained at most once in that SI \nmessage; \n- \nFor a UE in RRC_CONNECTED, the network can provide system information through dedicated signalling \nusing the RRCReconfiguration message, e.g. if the UE has an active BWP with no common search space \nconfigured to monitor system information, paging, or upon request from the UE.\n\n[Source 4] (ts_138423_rel17 360)\n360\n3GPP TS 38.423 version 17.9.0 Release 17\n \nTrafficIndex, \n \nTrafficProfile, \n \nTrafficToBeReleaseInformation, \n \nF1-TerminatingTopologyBHInformation, \n \nNon-F1-TerminatingTopologyBHInformation, \n \nBHInfoList, \n \nIABTNLAddress, \n \nIABCellInformation, \n \nIABTNLAddressException, \n \nTimeSynchronizationAssistanceInformation, \n \nSCGActivationRequest, \n \nSCGActivationStatus, \n \nCPAInformationRequest, \n \nCPAInformationAck, \n \nCPCInformationRequired, \n \nCPCInformationConfirm, \n \nCPAInformationModReq,",
+      "context_sha256": "41bd629b8647e221fc4f0f9552fc6204252e557ba13680a6c5c669ea804bee15",
+      "retrieved_ids": [
+        "4299015c112d0da298e87e33a3d96752546de06ba7fcb98400d93f499fbf8edf",
+        "fbbba5b7496ceafacd390c3d852ec1043c9b93b8694b49cce3cfa717ad428ba2",
+        "8fc3a47e61f53f842883e99fba4401af63ffa9c326ede6a8146d8608f317a678",
+        "87eb2d4f4f600d10a9c4f2e12bda271958dfff0081d2c82379bc8473c0a0f6fe",
+        "db8dd9cb8b71a0542c06b08b82e9273f0860d216e1fa4d720959f8b84c81d9f8"
+      ],
+      "retrieval_s": 11.950188,
+      "broadened": true
+    },
+    {
+      "id": "5943",
+      "context": "[Source 1] (ts_138331v170100p 27)\nfor V2X services\". \n[57] \n3GPP TS 24.587: \" Technical Specification Group Core Network and Terminals; Vehicle-to-\nEverything (V2X) services in 5G System (5GS)\". \n[58] \nMilitary Standard WGS84 Metric MIL-STD-2401 (11 January 1994): \"Military Standard \nDepartment of Defence World Geodetic System (WGS)\". \n[59] \n3GPP TS 38.101-4 \"NR; User Equipment (UE) radio transmission and reception; Part 4: \nPerformance Requirements\". \n[60] \n3GPP TS 33.536: \"Technical Specification Group Services and System\n\n[Source 2] (ts_138331v170100p 1017)\n1017\n3GPP TS 38.331 version 17.1.0 Release 17\n- \nLogMeasResultListWLAN \nThe IE LogMeasResultListWLAN covers measured results for WLAN. \nLogMeasResultListWLAN information element \n-- ASN1START \n-- TAG-LOGMEASRESULTLISTWLAN-START \n \nLogMeasResultListWLAN-r16 ::= SEQUENCE (SIZE (1..maxWLAN-Id-Report-r16)) OF LogMeasResultWLAN-r16 \n \nLogMeasResultWLAN-r16 ::= SEQUENCE { \n wlan-Identifiers-r16 WLAN-Identifiers-r16, \n rssiWLAN-r16 WLAN-RSSI-Range-r16 OPTIONAL, \n rtt-WLAN-r16 WLAN-RTT-r16 OPTIONAL,\n\n[Source 3] (ts_138321_rel17 6.1.3.53)\nNOTE: \nIt is up to UE implementation to determine whether and how to select a subset of RCs to be included in \nthe Inter-UE Coordination Information MAC CE. ETSI \nETSI TS 138 321 V17.9.0 (2024-08)\n\n[Source 4] (ts_138331v170100p 6.3.1)\n}, \n intraFreqCellReselectionInfo SEQUENCE { \n q-RxLevMin Q-RxLevMin, \n q-RxLevMinSUL Q-RxLevMin OPTIONAL, -- Need R \n q-QualMin Q-QualMin OPTIONAL, -- Need S \n s-IntraSearchP ReselectionThreshold, \n s-IntraSearchQ ReselectionThresholdQ OPTIONAL, -- Need S \n t-ReselectionNR T-Reselection, \n frequencyBandList MultiFrequencyBandListNR-SIB OPTIONAL, -- Need S \n frequencyBandListSUL MultiFrequencyBandListNR-SIB OPTIONAL, -- Need R \n p-Max P-Max OPTIONAL, -- Need S \n smtc SSB-MTC OPTIONAL, -- Need S",
+      "context_sha256": "6d900c8534062baeb0e44b6acff2e5e1b9166acccaeb1bd2de2cf9e962f3ba77",
+      "retrieved_ids": [
+        "63aca4ea3140c5465ca13f0d3b95a321abe5858fadda1191907af73a1f4cdcb6",
+        "eef957d0f1dea8bf18e4508ed96281955033cfaadc62266aea5b46c9e7623afd",
+        "f616c0d567149e8fb105cfd2fc07ce4bb1f453ddef3bec089ba16c574665be27",
+        "6c59f33c8643f9de004b4fec549608b8d3751632a2ab1cbb2ba4b1d6429e7c09",
+        "2be4e459e794f7489be951f64655de6ba3a7be3717450eb384bb8df2890684c8"
+      ],
+      "retrieval_s": 11.564167,
+      "broadened": true
+    },
+    {
+      "id": "3162",
+      "context": "[Source 1] (ts_138214_rel17 161)\n- \nWhen frequency hopping is enabled, the frequency offset between two frequency hops can be configured by \nhigher layer parameter frequencyHoppingOffset. - \nFor Type 2 PUSCH transmissions with a configured grant: the resource allocation follows the higher layer \nconfiguration according to [10, TS 38.321], and UL grant received on the DCI.\n\n[Source 2] (ts_138211_rel17 2)\nIf frequency hopping is enabled by the higher-layer parameter \nintraSlotFrequencyHopping, \n for the first hop and \n for the second hop.\n\n[Source 3] (ts_138211_rel17 2)\nIntra-slot frequency hopping shall be assumed when the higher-layer \nparameter intraSlotFrequencyHopping is provided, regardless of whether the frequency-hop distance is zero or not, and \ninterlaced mapping is not enabled, otherwise no intra-slot frequency hopping shall be assumed. The orthogonal sequence \n)\n(m\nwi\n is given by Table 6.3.2.4.1-2 where i is the index of the orthogonal sequence to use \naccording to clause 9.2.1 of [5, TS 38.213].\n\n[Source 4] (ts_138214_rel17 202)\n202\n3GPP TS 38.214 version 17.9.0 Release 17\nlayer parameter frequencyHoppingOffset is provided, otherwise no PUSCH frequency hopping is performed. When \nfrequency hopping is enabled for PUSCH, the RE mapping is defined in clause 6.3.1.6 of [4, TS 38.211]. For a PUSCH scheduled by RAR UL grant, fallbackRAR UL grant, or by DCI format 0_0 with CRC scrambled by TC-\nRNTI, frequency offsets are obtained as described in clause 8.3 of [6, TS 38.213].",
+      "context_sha256": "4a41184b51ee5062880a3b8818378b54b08c52843a860f94840386d6bd35098a",
+      "retrieved_ids": [
+        "aef27e632413bc80fd1f53cd2b81fbc3d2c7d28bbaef3931d52b7be69eb319c8",
+        "7e0708122a8217dbd23cb72317812904ed13f44c4d1a53a07aab0d77e27d90d7",
+        "64c787d050ae3d1586e627e4d3872675b2f0016a4d108d77f6abe79d1dfb44f0",
+        "f7260aa3f9daa14dc01ef470c64ddaf2d01f40cac7b70f6bd916f704df466f7d",
+        "4becaaa8f29025171df61efd5e0b05ca8d176dc300ae8c45c5c77bde3bba57f5"
+      ],
+      "retrieval_s": 11.812505,
+      "broadened": true
+    },
+    {
+      "id": "2010",
+      "context": "[Source 1] (ts_138423_rel17 527)\n} \n \nRRCConnections-ExtIEs XNAP-PROTOCOL-EXTENSION ::= { \n \n... } \n \n \nRRCConnReestab-Indicator ::= ENUMERATED { reconfigurationFailure, handoverFailure, otherFailure, ...} \n \nRRCReestab-initiated ::= SEQUENCE { \n \nrRRCReestab-initiated-reporting RRCReestab-Initiated-Reporting, \n \niE-Extensions \n \n \nProtocolExtensionContainer { { RRCReestab-initiated-ExtIEs} } OPTIONAL, \n \n... } \n \nRRCReestab-initiated-ExtIEs XNAP-PROTOCOL-EXTENSION ::= { \n \n...\n\n[Source 2] (ts_138401_rel17 6.3)\n6.3 \nTransport addresses \nThe transport layer address parameter is transported in the radio network application signalling procedures that result in \nestablishment of transport bearer connections. \nThe transport layer address parameter shall not be interpreted in the radio network application protocols and reveal the \naddressing format used in the transport layer. \nThe formats of the transport layer addresses are further described in TS 38.414 [5], TS 38.424 [6] and TS 38.474 [7].\n\n[Source 3] (ts_138423_rel17 474)\n474\n3GPP TS 38.423 version 17.9.0 Release 17\n \nM6Configuration ::= SEQUENCE { \n \nm6report-Interval \nM6report-Interval, \n \nm6-links-to-log \nLinks-to-log, \n \niE-Extensions \n \nProtocolExtensionContainer { { M6Configuration-ExtIEs} } OPTIONAL, \n \n... \n} \n \nM6Configuration-ExtIEs XNAP-PROTOCOL-EXTENSION ::= { \n \n{ ID id-M6ReportAmount \n \n \n \n \n \nCRITICALITY ignore EXTENSION M6ReportAmountMDT \n \n \n \n \n \n \n \nPRESENCE optional}| \n \n{ ID id-ExcessPacketDelayThresholdConfiguration CRITICALITY ignore EXTEN\n\n[Source 4] (ts_138331v170100p 38)\ngeneric protocol error handling, transfer of dedicated NAS information, transfer of \nUE radio access capability information. - \nSupport of self-configuration and self-optimisation. - \nSupport of measurement logging and reporting for network performance optimisation, as specified in TS 37.320 \n[61]; \n- \nSupport of transfer of application layer measurement configuration and reporting.",
+      "context_sha256": "609e9842154e5b43545aa5e0864f7fde54bbe0cd9c009c9f5a736eb0e8b354dd",
+      "retrieved_ids": [
+        "b9e53acd9ea9b335b78c16c46c3cf321142ecc844daed65ca2c163cc9ddae0f3",
+        "1b8de31d3eb2b194cf03bc304c7d0a0e434e4b6762a836071fc5456fee2f9866",
+        "daed2250ecbcfd0a8b48d51ea07ea76247ea890b6d036d01c47ea5c2756f113e",
+        "ebe4b68c240280ae7617a63e4597f0df8f1e05a159e0ce0510bf51b32504d580",
+        "3c65db490b7adc3f8dcc35cd21556c59f9c69a73bd4fb25d831aa5c545ad49fd"
+      ],
+      "retrieval_s": 11.415409,
+      "broadened": true
+    },
+    {
+      "id": "7296",
+      "context": "[Source 1] (ts_138331v170100p 5.3.1.1)\nand re-establishes SRB(s) and DRB(s) and/or \nmulticast MRB(s), if configured. Upon initiating the resume procedure for SDT, AS security (both ciphering and integrity protection) is re-activated for \nSRB2 (if configured for SDT) and for SRB1.\n\n[Source 2] (ts_138331v170100p 5.3.1.1)\nIn addition, AS security is also re-activated (if security is configured) for \nall the DRBs configured for SDT. Further, the PDCP entities of SRB1 and PDCP entities of the radio bearers \nconfigured for SDT are re-established and resumed whilst the UE remains in RRC_INACTIVE state. Transmission and \nreception of data and/or signalling messages over radio bearers configured for SDT can happen whilst the UE is in \nRRC_INACTIVE state and T319a is running.\n\n[Source 3] (ts_138331v170100p 1227)\n1227\n3GPP TS 38.331 version 17.1.0 Release 17\nMessage\nP\nA-I\nA-C\nComment\nSecurityModeComplete \n- \n- \n+ \nThe message is sent after AS security activation. Integrity protection applied, but no ciphering. Ciphering is applied after completing the procedure. SecurityModeFailure \n+ \nNA \nNA \nNeither integrity protection nor ciphering applied.\n\n[Source 4] (ts_138331v170100p 74)\n74\n3GPP TS 38.331 version 17.1.0 Release 17\n2> configure lower layers to apply SRB ciphering using the indicated algorithm, the KRRCenc keyafter completing \nthe procedure, i.e. ciphering shall be applied to all subsequent messages received and sent by the UE, except \nfor the SecurityModeComplete message which is sent unciphered; \n2> consider AS security to be activated; \n2> submit the SecurityModeComplete message to lower layers for transmission, upon which the procedure ends; \n1> else: \n2>",
+      "context_sha256": "1533878ebd89b263367edaaf6e7dca772384e6c93dce83a1d77240c94e515eef",
+      "retrieved_ids": [
+        "a758277510f149f68e1ad4f30a9213a3212e1c4bc5057524bfabdd6a4fe61d90",
+        "020d71ea466c8b6af3d8aee392a4d0aabf4dfdeaaa3c375133d8d3bcfe3a6cca",
+        "1227e6b97e890be1c8192a224864c5e24ce43c4000867335fc62c03cf178dd83",
+        "972147bdb2a7be1ecf8eee213b75a1d82ff12ffa6d357200d323f690b7833032",
+        "a0aa57ee7d3756f15f475768342f35ad0d9c42ee1318eb308751ac1e798b8602"
+      ],
+      "retrieval_s": 5.778303,
+      "broadened": false
+    },
+    {
+      "id": "4163",
+      "context": "[Source 1] (ts_138300v170000p 9.4)\nrestrictions (i.e. list of CAGs allowed for the UE and whether the UE can also access non-CAG cells). \nUpon receiving the roaming and access restriction information for a UE, if applicable, the gNB should use it to \ndetermine whether to apply restriction handling for subsequent mobility action, e.g., handover, redirection. \nIf the roaming and access restriction information is not available for a UE at the gNB, the gNB shall consider that there \nis no restriction for subsequent mobility actions.\n\n[Source 2] (ts_138321_rel17 142)\n17.9.0 Release 17\n- \nthe UE should maximise the transmission of data; \n- \nif the MAC entity is given a sidelink grant size that is equal to or larger than 12 bytes while having data available \nand allowed (according to clause 5.22.1.4.1) for transmission, the MAC entity shall not transmit only padding; \n- \nA logical channel configured with sl-HARQ-FeedbackEnabled set to enabled and a logical channel configured \nwith sl-HARQ-FeedbackEnabled set to disabled cannot be multiplexed into the same MAC\n\n[Source 3] (ts_138331v170100p 27)\nManagement (FDD)\". \n[47] \n3GPP TS 38.340: \"Backhaul Adaptation Protocol (BAP) specification\" \n[48] \n3GPP TS 37.213: \"Physical layer procedures for shared spectrum channel access\". \n[49] \n3GPP TS 37.355: \"LTE Positioning Protocol (LPP)\". \n[50] \nIEEE 802.11-2012, Part 11: Wireless LAN Medium Access Control (MAC) and Physical Layer \n(PHY) specifications, IEEE Std. \n[51] \nBluetooth Special Interest Group: \"Bluetooth Core Specification v5.0\", December 2016. \n[52] \n3GPP TS 32.422: \"Telecommunication\n\n[Source 4] (ts_138321_rel17 137)\nNOTE 2: If the MAC entity is not able to perform this sidelink transmission simultaneously with all uplink \ntransmissions as specified in clause 5.4.2.2 of TS 36.321 [22] at the time of the transmission, and \nprioritization-related information is not available prior to the time of this sidelink transmission due to \nprocessing time restriction, it is up to UE implementation whether this sidelink transmission is performed.",
+      "context_sha256": "66d84af104c64a0c66ef42d6b594c7fc808f2858656223abcfbbe2b989214a00",
+      "retrieved_ids": [
+        "7f2b66c5194876dc21c4a48aed89c0fe56220ab6cce64de3034e95c5c634e1cb",
+        "1212d45e4616e810c56779eca659db80f7fae2f7dc53f65b20c588e3e8207e18",
+        "63aca4ea3140c5465ca13f0d3b95a321abe5858fadda1191907af73a1f4cdcb6",
+        "ea851f9d5f8a362e8262c6158ad8c499f6a65e1d1f37ae3ba106967bfd4f0b06",
+        "41a2d87543af5fda3376213be449ec60866174c8ea9b45ee6f436912bec11bc1"
+      ],
+      "retrieval_s": 11.521505,
+      "broadened": true
+    },
+    {
+      "id": "8426",
+      "context": "[Source 1] (ts_138423_rel17 422)\n422\n3GPP TS 38.423 version 17.9.0 Release 17\n \nmBS-ServiceArea \n \n \n \n \n \n \n \n \nMBS-ServiceArea \n \n \n \n \n \n \n \n \n \nOPTIONAL, \n \nmBS-MappingandDataForwardingRequestInfofromSource \nMBS-MappingandDataForwardingRequestInfofromSource \nOPTIONAL, \n \niE-Extensions \n \n \n \n \nProtocolExtensionContainer { { Active-MBS-SessionInformation-ExtIEs} } \nOPTIONAL, \n \n... \n} \n \nActive-MBS-SessionInformation-ExtIEs XNAP-PROTOCOL-EXTENSION ::= { \n \n... \n} \n \n \nAllocationandRetentionPriority ::= SEQUENCE {\n\n[Source 2] (ts_138413_rel17 547)\n3GPP TS 38.413 version 17.9.0 Release 17\n \nid-BroadcastCancelledAreaList \n \n \n \n \n \n \nProtocolIE-ID ::= 12 \n \nid-BroadcastCompletedAreaList \n \n \n \n \n \n \nProtocolIE-ID ::= 13 \n \nid-CancelAllWarningMessages \n \n \n \n \n \n \nProtocolIE-ID ::= 14 \n \nid-Cause \n \n \n \n \n \n \n \n \n \n \n \nProtocolIE-ID ::= 15 \n \nid-CellIDListForRestart \n \n \n \n \n \n \n \nProtocolIE-ID ::= 16 \n \nid-ConcurrentWarningMessageInd \n \n \n \n \n \nProtocolIE-ID ::= 17 \n \nid-CoreNetworkAssistanceInformationForInactive \n \nProtocolIE-ID ::= 18\n\n[Source 3] (ts_138413_rel17 547)\n3GPP TS 38.413 version 17.9.0 Release 17\n \nid-BroadcastCancelledAreaList \n \n \n \n \n \n \nProtocolIE-ID ::= 12 \n \nid-BroadcastCompletedAreaList \n \n \n \n \n \n \nProtocolIE-ID ::= 13 \n \nid-CancelAllWarningMessages \n \n \n \n \n \n \nProtocolIE-ID ::= 14 \n \nid-Cause \n \n \n \n \n \n \n \n \n \n \n \nProtocolIE-ID ::= 15 \n \nid-CellIDListForRestart \n \n \n \n \n \n \n \nProtocolIE-ID ::= 16 \n \nid-ConcurrentWarningMessageInd \n \n \n \n \n \nProtocolIE-ID ::= 17 \n \nid-CoreNetworkAssistanceInformationForInactive \n \nProtocolIE-ID ::= 18\n\n[Source 4] (ts_138413_rel17 371)\n371\n3GPP TS 38.413 version 17.9.0 Release 17\n \n{ ID id-UserLocationInformation \nCRITICALITY ignore TYPE UserLocationInformation \n \nPRESENCE mandatory }, \n \n... \n} \n \n-- ************************************************************** \n-- \n-- Retrieve UE Information \n-- \n-- ************************************************************** \n \nRetrieveUEInformation ::= SEQUENCE { \n \nprotocolIEs \n \nProtocolIE-Container { { RetrieveUEInformationIEs} }, \n \n... \n} \n \nRetrieveUEInformationIEs",
+      "context_sha256": "fe9b605d031328ae92013f54969d1cd7d57596bca7a0c38c9862145ec2e118b9",
+      "retrieved_ids": [
+        "727e116c5d5d2a74bd78eccc6c864a7b8b649ded2688fe6d733a19893587525e",
+        "5445aaf151f24e2e08a11ab9c50682a6142659601191febb8e1649d087bce87a",
+        "329bcaac9bdbbd9c8ca594e752d295a6f1ac158c7668dee011de75f0ec9d75e8",
+        "301bfd304c6da7ab4c3d85ad072a52adfc07993c7359e730d34c821a59693ce3",
+        "9edd44fdc263fe7feba93a04a8241647ce12319fbc8b761a550c8f7383ef14dd"
+      ],
+      "retrieval_s": 11.749739,
+      "broadened": true
+    },
+    {
+      "id": "4080",
+      "context": "[Source 1] (ts_138331v170100p 4.3.2)\n4.3.2 \nServices expected from lower layers \nIn brief, the following are the main services that RRC expects from lower layers: \n- \nIntegrity protection, ciphering and loss-less in-sequence delivery of information without duplication;\n\n[Source 2] (ts_138423_rel17 360)\n360\n3GPP TS 38.423 version 17.9.0 Release 17\n \nTrafficIndex, \n \nTrafficProfile, \n \nTrafficToBeReleaseInformation, \n \nF1-TerminatingTopologyBHInformation, \n \nNon-F1-TerminatingTopologyBHInformation, \n \nBHInfoList, \n \nIABTNLAddress, \n \nIABCellInformation, \n \nIABTNLAddressException, \n \nTimeSynchronizationAssistanceInformation, \n \nSCGActivationRequest, \n \nSCGActivationStatus, \n \nCPAInformationRequest, \n \nCPAInformationAck, \n \nCPCInformationRequired, \n \nCPCInformationConfirm, \n \nCPAInformationModReq,\n\n[Source 3] (ts_138321_rel17 36.321)\nNOTE 4: If there is configured grant(s) for transmission of V2X sidelink communication on SL-SCH as determined \nin clause 5.14.1.2.2 of TS 36.321 [22] at the time of the transmission, and the MAC entity is not able to \nperform this UL transmission simultaneously with the transmission(s) of V2X sidelink communication, \nand prioritization-related information is not available prior to the time of the transmission due to \nprocessing time restriction, it is up to UE implementation whether this UL tra\n\n[Source 4] (ts_138413_rel17 371)\n371\n3GPP TS 38.413 version 17.9.0 Release 17\n \n{ ID id-UserLocationInformation \nCRITICALITY ignore TYPE UserLocationInformation \n \nPRESENCE mandatory }, \n \n... \n} \n \n-- ************************************************************** \n-- \n-- Retrieve UE Information \n-- \n-- ************************************************************** \n \nRetrieveUEInformation ::= SEQUENCE { \n \nprotocolIEs \n \nProtocolIE-Container { { RetrieveUEInformationIEs} }, \n \n... \n} \n \nRetrieveUEInformationIEs NGAP-PROTOCOL-I",
+      "context_sha256": "3839e29d4b8d6c14a87c9ad241035e72f961b11e43f6047485959961955751d3",
+      "retrieved_ids": [
+        "d0b587cc0cd927255501ff5f71193f82cca8051d28ae647fb40ff2296e6ae17b",
+        "87eb2d4f4f600d10a9c4f2e12bda271958dfff0081d2c82379bc8473c0a0f6fe",
+        "302a2df60eb1061c06875b7cadd0ed7dffe5fd958e150ef295d7a249f61d7de2",
+        "301bfd304c6da7ab4c3d85ad072a52adfc07993c7359e730d34c821a59693ce3",
+        "2b4e8dc3b94c0cda3d195f7d34a74b2e889f10694a9d975f15164b93ecf32ea1"
+      ],
+      "retrieval_s": 11.869911,
+      "broadened": true
+    },
+    {
+      "id": "4026",
+      "context": "[Source 1] (ts_138423_rel17 478)\n} \n \nMBS-SessionInformationResponse-Item-ExtIEs XNAP-PROTOCOL-EXTENSION ::= { \n \n... } \n \nMRB-ID ::= INTEGER (1..512, ...) \n \nMRB-ProgressInformation ::= CHOICE { \n \npdcp-SN12 \n \n \nINTEGER (0..4095), \n \npdcp-SN18 \n \n \nINTEGER (0..262143), \n \nchoice-extension \n \nProtocolIE-Single-Container { { MRB-ProgressInformation-ExtIEs} } \n} \n \nMRB-ProgressInformation-ExtIEs XNAP-PROTOCOL-IES ::= { \n \n... } \n \nMDT-Activation ::= ENUMERATED { \n \nimmediate-MDT-only, \n \nimmediate-MDT-and-Trace, \n \nlogged-MDT-on\n\n[Source 2] (ts_138423_rel17 479)\n} \nMDT-Configuration-EUTRA-ExtIEs XNAP-PROTOCOL-EXTENSION ::= { \n \n... } \n \n \nMDT-Location-Info ::= BIT STRING (SIZE (8)) \n \n \nMDTPLMNList ::= SEQUENCE (SIZE(1..maxnoofMDTPLMNs)) OF PLMN-Identity \n \nMDTPLMNModificationList ::= SEQUENCE (SIZE(0..maxnoofMDTPLMNs)) OF PLMN-Identity \n \nMDTMode-NR ::= CHOICE { \n \nimmediateMDT \n \n \n \nImmediateMDT-NR, \n \nloggedMDT \n \n \n \n \nLoggedMDT-NR, \n \n..., \n \nmDTMode-NR-Extension \n \n \nMDTMode-NR-Extension \n} \n \nMDTMode-NR-Extension ::= ProtocolIE-Single-Container\n\n[Source 3] (ts_138413_rel17 476)\n} \n \nMDTPLMNList ::= SEQUENCE (SIZE(1..maxnoofMDTPLMNs)) OF PLMNIdentity \n \nMDTPLMNModificationList ::= SEQUENCE (SIZE(0..maxnoofMDTPLMNs)) OF PLMNIdentity \n \nMDT-Configuration ::= SEQUENCE { \n \nmdt-Config-NR \n \nMDT-Configuration-NR \n \nOPTIONAL, \n \nmdt-Config-EUTRA \nMDT-Configuration-EUTRA \nOPTIONAL, \n \niE-Extensions \n \nProtocolExtensionContainer { { MDT-Configuration-ExtIEs} } OPTIONAL, \n \n... } \n \nMDT-Configuration-ExtIEs NGAP-PROTOCOL-EXTENSION ::= { \n \n...\n\n[Source 4] (ts_138423_rel17 472)\n} \n \nLTEUESidelinkAggregateMaximumBitRate-ExtIEs XNAP-PROTOCOL-EXTENSION ::= { \n \n... } \n \n \n-- M \n \nMaxNrofRS-IndexesToReport::= INTEGER (1..64, ...) \n \n \nMDTAlignmentInfo ::= CHOICE { \n \n \ns-BasedMDT \n \n \n \n \nS-BasedMDT, \n \nchoice-extension \n \n \n \nProtocolIE-Single-Container { {MDTAlignmentInfo-ExtIEs} } \n} \n \n \nMDTAlignmentInfo-ExtIEs XNAP-PROTOCOL-IES ::= { \n \n...",
+      "context_sha256": "f64135281143ec22237761695667b73824bf4bb12ad5b580174b3cd54616e1b6",
+      "retrieved_ids": [
+        "52cbb8d009adbf1a5d0a6a7ec6a6d92b8f0c2bfdebb4b2b1cccff5accfa82e23",
+        "3016c1732452b23014d9a4c8415687747e09f8c447bff4d1fc15f0c0b13ae397",
+        "8d9c6e2d95ccefa4fc39c6b9d938554d784d4683a3b4b77f47022a2215523dcb",
+        "434f809a740e7ae4cbcffbfca8048adc2d46ae7bb6484b26dba5d130408b346d",
+        "7b4a07dbd46e7b4f9581c9cc0560b19321bbc7165aa30b1aaa1d62108b32bfd8"
+      ],
+      "retrieval_s": 11.892344,
+      "broadened": true
+    },
+    {
+      "id": "2345",
+      "context": "[Source 1] (ts_138321_rel17 38.473)\nwhen this \nfield is set to 01, the provided power adjustment is applied on non-FDM resources where the simultaneous MT \nand DU signals may overlap in the frequency-domain for a given (MT CC, DU cell); when this field is set to 10, \nthe provided power adjustment is applied on FDM resources where the simultaneous MT and DU signals are \nnon-overlapping in the frequency-domain, and on non-FDM resources where the simultaneous MT and DU \nsignals may overlap in the frequency-domain for a given (MT CC,\n\n[Source 2] (ts_138423_rel17 8.4.12.1)\n8.4.12.1 \nGeneral \nThe purpose of the Access and Mobility Indication procedure is to transfer Access and Mobility related information \nbetween NG-RAN nodes. \n\n \nETSI \nETSI TS 138 423 V17.9.0 (2024-08)\n\n[Source 3] (ts_138321_rel17 230)\nRelease 17\nfield is set to 01, the provided power adjustment is applied on non-FDM resources where the simultaneous MT \nand DU signals may overlap in the frequency-domain for a given (MT CC, DU cell); when this field is set to 10, \nthe provided power adjustment is applied on FDM resources where the simultaneous MT and DU signals are \nnon-overlapping in the frequency-domain, and on non-FDM resources where the simultaneous MT and DU \nsignals may overlap in the frequency-domain for a given (MT CC,\n\n[Source 4] (ts_138413_rel17 8.16.2.1)\n8.16.2.1 \nGeneral \nThe purpose of the Downlink RIM Information Transfer procedure is to transfer RIM information from the AMF to the \nNG-RAN node. This procedure uses non-UE associated signalling.",
+      "context_sha256": "eabed33b68d85c46eb2ef8944f8eb94d4c75fbc406e4234775dfa8f1dee301ac",
+      "retrieved_ids": [
+        "ab145859820552d363a336be359a28c1f2a5ea41926c7d1b41a1144c4f1b2066",
+        "9660333203ffd0b9c08713e1fc8b8bf0845467a4e5f53cd96a875e234a330b28",
+        "e533ded201d712f07a0e6315f3f7ab5b85c0aa408acd11c9f891f164979b560c",
+        "4d0c7b839e2fe6f1a0ceaffc27736e039d8e095fcc63ddcf0d3d8290229fc794",
+        "36caed331f1a03f208296273067acc21ad0abcab620fa0ecca2a00f8c762bb7c"
+      ],
+      "retrieval_s": 9.520902,
+      "broadened": true
+    },
+    {
+      "id": "324",
+      "context": "[Source 1] (ts_138323_rel17 4.2.1)\n4.2.1 \nPDCP structure \nFigure 4.2.1-1 represents one possible structure for the PDCP sublayer, and Figure 4.2.1-2 represents one possible \nstructure for the PDCP sublayer used in L2 U2N relay case; they should not restrict implementation. The figures are \nbased on the radio interface protocol architecture defined in TS 38.300 [2]. \n\n \nETSI \nETSI TS 138 323 V17.5.0 (2023-07)\n\n[Source 2] (ts_138211_rel17 2)\nPart 5: Satellite \naccess Radio Frequency (RF) and performance requirements\"\n\n[Source 3] (ts_138423_rel17 9.2.2.18)\n9.2.2.18 \nSUL Information \nThis IE contains information about the SUL carrier. \nIE/Group Name \nPresence \nRange \nIE Type and \nReference \nSemantics \nDescription \nCriticality \nAssigned \nCriticality \nSUL Frequency Info \nM \n \nINTEGER \n(0..maxNRARF\nCN) \nRF Reference \nFrequency as \ndefined in TS\n\n[Source 4] (ts_138214_rel17 128)\nto \n\u0018(\u0006), as described in clause 5.2.1.4.2; and the indices \u001d = 1,2 are associated to the two Resource Groups \nconfigured in the corresponding CSI-RS Resource Set for channel measurement; that the signals \u0015$, \u001d = 1,2, \nfully overlap in time and frequency, and that, for the calculation of RI, PMI and LI (if configured) of \u0019$ \nlayers, \u001d = 1,2, the interference from the other \u0019\u001d$ '() \u0014 !\" layers is derived from channel measurement and \nprecoding matrix corresponding to the other \u0019\u001d$ '() \u0014 !\"",
+      "context_sha256": "152de9e3340b779212673751fee9247caca48aeb2e1ed328bd2e290d4ffccdaf",
+      "retrieved_ids": [
+        "99e26a16be6397fea9c8236d27d9b902c098b76d04268416085cf6e4b39f5062",
+        "2d8e35871dfac2e06b36fb8b11a0073103a33d990abf48d84c37db4ee62e6835",
+        "d4ef8e196c127ed83015234c7e27e4a72e8bc4c7c04186dcd1d31ef476d9ab12",
+        "3bf2408824a2376ab0f42b380bb27d4156b40e1fc346eb8e1e4a4d7b81da77e0",
+        "eb65b4dd4bf2b7338e7c94988b2b25a23f590d6ab1db0cebda5f2dfc6b55cc24"
+      ],
+      "retrieval_s": 11.304343,
+      "broadened": true
+    },
+    {
+      "id": "2733",
+      "context": "[Source 1] (ts_138331v170100p 11.2.2)\nDirection: Secondary gNB to master gNB or eNB. CG-CandidateList message \n-- ASN1START \n-- TAG-CG-CANDIDATELIST-START \n \nCG-CandidateList ::= SEQUENCE { \n criticalExtensions CHOICE { \n c1 CHOICE{ \n cg-CandidateList-r17 CG-CandidateList-r17-IEs, \n spare3 NULL, spare2 NULL, spare1 NULL \n }, \n criticalExtensionsFuture SEQUENCE {} \n } \n} \n \nCG-CandidateList-r17-IEs ::= SEQUENCE { \n cg-CandidateToAddModList-r17 SEQUENCE (SIZE (1..maxNrofCondCells-r16)) OF CG-CandidateInfo-r17 OPTIONAL, \n cg-CandidateT\n\n[Source 2] (ts_138331v170100p 471)\n471\n3GPP TS 38.331 version 17.1.0 Release 17\n nid-List-r17 SEQUENCE (SIZE (1..maxGIN-r17)) OF NID-r16 \n} \n \nGINs-PerSNPN-r17 ::= SEQUENCE { \n supportedGINs-r17 BIT STRING (SIZE (1..maxGIN-r17)) OPTIONAL -- Need R \n} \n-- TAG-SIB18-STOP \n-- ASN1STOP \n \nSIB18 field descriptions\ngin-ElementList \nThe gin-ElementList contains one or more GIN elements. Each GIN element contains either one GIN, which is identified by a PLMN ID and a NID, or multiple GINs that share \nthe same PLMN ID. The total number of\n\n[Source 3] (ts_138212_rel17 18)\n18\n3GPP TS 38.212 version 17.9.0 Release 17\n(\n)\nmax\nN\niQ\nW\n \nmax\nN\niQ\n \n(\n)\nmax\nN\niQ\nW\n \nmax\nN\niQ\n \n(\n)\nmax\nN\niQ\nW\n \nmax\nN\niQ\n \n(\n)\nmax\nN\niQ\nW\n \nmax\nN\niQ\n \n(\n)\nmax\nN\niQ\nW\n \nmax\nN\niQ\n \n(\n)\nmax\nN\niQ\nW\n \nmax\nN\niQ\n \n(\n)\nmax\nN\niQ\nW\n \nmax\nN\niQ\n \n(\n)\nmax\nN\niQ\nW\n \nmax\nN\niQ\n\n[Source 4] (ts_138331v170100p 1180)\nFor (NG)EN-DC, including CSI-RS measurement results in candidateCellInfoListMN is not supported in this version of the specification. For NR-DC, including SSB and/or CSI-\nRS measurement results in candidateCellInfoListMN is supported. candidateCellInfoListMN-EUTRA, candidateCellInfoListSN-EUTRA \nIncludes the MeasResultList3EUTRA as specified in TS 36.331 [10]. Contains information regarding cells that the master node or the source node suggests the target \nsecondary eNB to consider configuring.",
+      "context_sha256": "c6b9689648a0ccf6a6b18368d1aa9df09579ffe1798b675b7210a06ad9702b3d",
+      "retrieved_ids": [
+        "0afeb1c28ae797018e3fc456ac1f0ac8b455c30246df587e711f444cc78c56bc",
+        "08087c1068fe022964ad913468e6b78ea7d135fd202b4293e3d8588f342e7c86",
+        "3f5320b8c3c296d266713b45598c47dd0925c3ce07119197c7ed09d36e63a80c",
+        "c6996acf687f2e854870e520b8e6372990403c81cb264d04d698aa82eb668f8d",
+        "eca84d520716107135cd86292136853f1651efdd4ce723c34528b8c5b1e032de"
+      ],
+      "retrieval_s": 11.751476,
+      "broadened": true
+    },
+    {
+      "id": "704",
+      "context": "[Source 1] (ts_138321_rel17 10)\n10\n3GPP TS 38.321 version 17.9.0 Release 17\n[21] \n3GPP TS 36.331: \"Evolved Universal Terrestrial Radio Access (E-UTRA); Radio Resource \nControl (RRC); Protocol specification\". [22] \n3GPP TS 36.321: \"Evolved Universal Terrestrial Radio Access (E-UTRA); Medium Access \nControl (MAC); Protocol specification\". [23] \n3GPP TS 37.355: \"Evolved Universal Terrestrial Radio Access (E-UTRA); LTE Positioning \nProtocol (LPP)\". [24] \n3GPP TS 38.215: \"NR; Physical layer measurements\".\n\n[Source 2] (ts_138300v170000p 4.7.2)\n[5] (the security layer is not shown in the Figures 4.7.2-\n1/2). \nOn the wireless backhaul, the IP layer is carried over the Backhaul Adaptation Protocol (BAP) sublayer, which enables \nrouting over multiple hops. The IP layer can also be used for non-F1 traffic, such as OAM traffic as defined in TS\n\n[Source 3] (ts_138323_rel17 9)\nDual Active Protocol Stack \nDRB \nData Radio Bearer carrying user plane data \nEHC \nEthernet Header Compression \nFIFO \nFirst In First Out \ngNB \nNR Node B \nHFN \nHyper Frame Number \nIETF \nInternet Engineering Task Force \nIP \nInternet Protocol \nMAC \nMedium Access Control \nMAC-I \nMessage Authentication Code for Integrity \nMBS \nMulticast/Broadcast Services \nMRB \nMBS Radio Bearer \nMTCH \nMBS Traffic Channel \nPDCP \nPacket Data Convergence Protocol \nPDU \nProtocol Data Unit \nRB \nRadio Bearer \nRFC \nRequest\n\n[Source 4] (ts_138214_rel17 2)\nPhysical layer measurements\" \n[8] \n3GPP TS 38.101: \"NR; User Equipment (UE) radio transmission and reception\" \n[9] \n3GPP TS 38.104: \"NR; Base Station (BS) radio transmission and reception\" \n[10] \n3GPP TS 38.321: \"NR; Medium Access Control (MAC) protocol specification\" \n[11] \n3GPP TS 38.133: \"NR; Requirements for support of radio resource management\" \n[12] \n3GPP TS 38.331: \"NR; Radio Resource Control (RRC); Protocol specification\" \n[13] \n3GPP TS 38.306: \"NR; User Equipment (UE) radio access",
+      "context_sha256": "bab0c881177038eda6a87d519b7d7944d636842ededb9ebb93cbc0e16ef4d27d",
+      "retrieved_ids": [
+        "4d696c0765eebd5a6a10902aafd0f60913f7df658a9270471e7eae7345b1548d",
+        "f2e8da116d7a3c85dfabfbf0635f97881a80972a193383f80a18b5eb22d2307e",
+        "2d846cb2290562974e33d1adb4e6c9c195379920f9b30cd182a69f983003cf85",
+        "62c98ea4dcfd09d1546bb2d8a83b5a44df068edd5928426506ec7c12745db30b",
+        "496c43d86a8b4a5ecf52e2955a50780e89e26db4ad2b0d7f70a95f8eade7d2a9"
+      ],
+      "retrieval_s": 11.604241,
+      "broadened": true
+    },
+    {
+      "id": "5877",
+      "context": "[Source 1] (ts_138214_rel17 17.0.0)\n17.0.0 \n2021-12 \nRAN#94-e \nRP-212968 0229 \n- \nB \nIntroduction of enhanced Industrial Internet of Things (IoT) and \nultra-reliable and low latency communication (URLLC) support for \nNR\n\n[Source 2] (ts_138300v170000p 16.8)\n16.8 \nSupport for Time Sensitive Communications \nTime Sensitive Communications (TSC), as defined in TS 23.501 [3], is a communication service that supports \ndeterministic communication and/or isochronous communication with high reliability and availability. Examples of \nsuch services are the ones in the area of Industrial Internet of Things, e.g. related to cyber-physical control applications \nas described in TS 22.104 [39].\n\n[Source 3] (ts_138214_rel17 17.1.0)\n17.1.0 \n2022-03 \nRAN#95-e \nRP-220252 0255 \n- \nF \nCorrections on enhanced Industrial Internet of Things (IoT) and \nultra-reliable and low latency communication (URLLC) support for \nNR\n\n[Source 4] (ts_138300v170000p 16.8)\n(TSC), as defined in TS 23.501 [3], is a communication service that supports \ndeterministic communication and/or isochronous communication with high reliability and availability. Examples of \nsuch services are the ones in the area of Industrial Internet of Things, e.g. related to cyber-physical control applications \nas described in TS 22.104 [39]. \nTo support strict synchronization accuracy requirements of TSC applications, the gNB may signal 5G system time \nreference information to the UE using",
+      "context_sha256": "be7126417235b601322d987037a574bc327a65ccaa21994c70f0be8c4240bf66",
+      "retrieved_ids": [
+        "a46d1a57a446560c690016952d699271a1cfc9ab4cefcc228da2818482afe2d6",
+        "ee4298ea61851eb4e946a1fa6fac24f36450a7fc07cc78ba9dcaa5995d667171",
+        "4811a289b54206cb4dd82996aece6aa55bfa5e28208d4b063270e2129efbf8b7",
+        "fbbba5b7496ceafacd390c3d852ec1043c9b93b8694b49cce3cfa717ad428ba2",
+        "1e3d1cdf9a0823a0aab309b028ae2258f43641488022df99ea1f2a58c1e02921"
+      ],
+      "retrieval_s": 11.661632,
+      "broadened": true
+    },
+    {
+      "id": "7875",
+      "context": "[Source 1] (ts_138300v170000p 16.1.1)\n16.1.1 \nOverview \nThe support of Ultra-Reliable and Low Latency Communications (URLLC) services is facilitated by the introduction of \nthe mechanisms described in the following clauses. Please note however that those mechanisms need not be limited to \nthe provision of URLLC services. Furthermore, RRC can associate logical channels with different SR configurations, \nfor instance, to provide more frequent SR opportunities to URLLC services.\n\n[Source 2] (ts_138214_rel17 17.0.0)\n17.0.0 \n2021-12 \nRAN#94-e \nRP-212968 0229 \n- \nB \nIntroduction of enhanced Industrial Internet of Things (IoT) and \nultra-reliable and low latency communication (URLLC) support for \nNR\n\n[Source 3] (ts_138214_rel17 17.1.0)\n17.1.0 \n2022-03 \nRAN#95-e \nRP-220252 0255 \n- \nF \nCorrections on enhanced Industrial Internet of Things (IoT) and \nultra-reliable and low latency communication (URLLC) support for \nNR\n\n[Source 4] (ts_138214_rel17 17.2.0)\n17.2.0 \n2022-06 \nRAN#96 \nRP-221602 0282 \n- \nF \nCorrections on enhanced Industrial Internet of Things (IoT) and \nultra-reliable and low latency communication (URLLC) support for \nNR",
+      "context_sha256": "2caa22269919c97db4c798a3fb28bcda1777962f41f044ec18ad286a87a24906",
+      "retrieved_ids": [
+        "9c7fafd09d2e4f5c96c2a004a19c44009d93f814016106f18e70d045e625cd74",
+        "a46d1a57a446560c690016952d699271a1cfc9ab4cefcc228da2818482afe2d6",
+        "4811a289b54206cb4dd82996aece6aa55bfa5e28208d4b063270e2129efbf8b7",
+        "1e3d1cdf9a0823a0aab309b028ae2258f43641488022df99ea1f2a58c1e02921",
+        "a2b650f3b104f0a0866c7b3dda53e8523bd276320394fcdce50bb677a1674cdb"
+      ],
+      "retrieval_s": 5.608707,
+      "broadened": false
+    },
+    {
+      "id": "1651",
+      "context": "[Source 1] (ts_138300v170000p 16.14.5)\nCell Identities and geographical areas is configured in the RAN and Core Network. \nNOTE 2: A specific geographical location may be mapped to multiple Mapped Cell ID(s), and such Mapped Cell \nIDs may be configured to indicate differerent geographical areas (e.g. overlapping and/or with different \ndimensions). \nThe gNB is responsible for constructing the Mapped Cell ID based on the UE location info received from the UE, if \navailable. The mapping may be pre-configured (e.g., up to operator's\n\n[Source 2] (ts_138300v170000p 16.7.2.1)\nwhich determines itself \nwhen/where to search, but cannot contradict the dedicated cell reselection priority information if any is stored. \nA range of PCI values reserved by the network for use by CAG cells may be broadcast. \nA CAG Member Cell for a UE is a cell broadcasting the identity of the selected PLMN, registered PLMN or equivalent \nPLMN, and for that PLMN, a CAG identifier belonging to the Allowed CAG list of the UE for that PLMN. The UE \nchecks the suitability of CAG cells based on the\n\n[Source 3] (ts_138413_rel17 9.3.3.5)\n9.3.3.5 \nIndicates the E-\nUTRAN PLMN ID \nfrom where the UE \nformerly handed \nover to 5GS and \nwhich is preferred \nin case of \nsubsequent \nmobility to EPS. \nYES \nignore \nCore Network Type \nRestriction for Serving \nPLMN \nO \n \nENUMERATED \n(EPCForbidden,\n...) \nIndicates whether \nthe UE is restricted \nto connect to EPC \nfor the Serving \nPLMN as specified \nin TS 23.501 [9]. \nYES \nignore \nCore Network Type \nRestriction for \nEquivalent PLMNs \n \n0..<maxno\nofEPLMNs\n> \n \n \nYES \nignore \n>PLMN Identity \nM\n\n[Source 4] (ts_138331v170100p 155)\n155\n3GPP TS 38.331 version 17.1.0 Release 17\n1> stop relay reselection procedure if any for L2 U2N Remote UE; \n1> consider the current cell to be the PCell; \n1> set the content of the of RRCResumeComplete message as follows: \n2> if the upper layer provides NAS PDU, set the dedicatedNAS-Message to include the information received \nfrom upper layers; \n2> if upper layers provides a PLMN: \n3> if the UE is either allowed or instructed to access the PLMN via a cell for which at least one CAG ID is",
+      "context_sha256": "00f2ba2327397abd69806c0cb6147646e4a3bb90a35021990395de123f99316d",
+      "retrieved_ids": [
+        "3050836d03960bd6db051214ae0988c53fc24c627720ae74b58e1864acf06fe2",
+        "3f7653cd70a1bbff5e15d805bc0d87ecac531a9b453cfcb75f194237f82faa3f",
+        "26c83dc069171725e680d0d2b5ce628c4f7251d96307ce17e995122ccfa9d24e",
+        "1ead45f382944451b6d4c2d6768dd81e818ebe35433e0db024db22aa0a6ec653",
+        "deea19919b2e02f25e2b2d7e041753b22bf1f74d8c825f63f6f31bea97be337c"
+      ],
+      "retrieval_s": 5.668466,
+      "broadened": false
+    },
+    {
+      "id": "585",
+      "context": "[Source 1] (ts_138300v170000p 5.5)\n5.5 \nTransport Channels \nThe physical layer offers information transfer services to MAC and higher layers. The physical layer transport services \nare described by how and with what characteristics data are transferred over the radio interface. An adequate term for \nthis is \"Transport Channel\". This should be clearly separated from the classification of what is transported, which \nrelates to the concept of logical channels at MAC sublayer. \nDownlink transport channel types are: \n1. Broadcast Chan\n\n[Source 2] (ts_138413_rel17 82)\nIf the Extended Connected Time IE is included in the DOWNLINK NAS TRANSPORT message, the NG-RAN node \nshall, if supported, use it as described in TS 23.501 [9]. If the Enhanced Coverage Restriction IE is included in the DOWNLINK NAS TRANSPORT message, the NG-RAN \nnode shall, if supported, store this information in the UE context and use it as defined in TS 23.501 [9].\n\n[Source 3] (ts_138300v170000p 6.2.2)\nbroadcasting system control information. \n- \nPaging Control Channel (PCCH): a downlink channel that carries paging messages. \n- \nCommon Control Channel (CCCH): channel for transmitting control information between UEs and network. \nThis channel is used for UEs having no RRC connection with the network. \n- \nDedicated Control Channel (DCCH): a point-to-point bi-directional channel that transmits dedicated control \ninformation between a UE and the network. Used by UEs having an RRC connection.\n\n[Source 4] (ts_138300v170000p 16.9.2.3)\n16.9.2.3 \nRLC \nThe services and functions of the RLC sublayer as specified in clause 6.3.2 are supported for sidelink. TM is used for \nSBCCH. Both UM and AM are used in unicast transmission while only UM is used in groupcast or broadcast \ntransmission. For UM, only unidirectional transmission is supported for groupcast and broadcast.",
+      "context_sha256": "ec26d7be6fc811cda34f4c7347de89eea628de3bb5319f63ef96d670f767d910",
+      "retrieved_ids": [
+        "db8dd9cb8b71a0542c06b08b82e9273f0860d216e1fa4d720959f8b84c81d9f8",
+        "807810c6c54ff925570fd445bf4c9796fae5836605bb9dc580536698139f9acb",
+        "45452735d6062db9975d74430344bdc994310b96526ce8d373a334ed6c635c90",
+        "57ece028ea68c8b7ccc65cd7b0ea3f082a213738d9b66aabd6982f2f0c49bdfd",
+        "b3d4e096c02eed9bca3f79f1a0670ce38b53be1a5d24bc3159ffcd7b88d2187c"
+      ],
+      "retrieval_s": 4.928053,
+      "broadened": true
+    },
+    {
+      "id": "4625",
+      "context": "[Source 1] (ts_138331v170100p 948)\n948\n3GPP TS 38.331 version 17.1.0 Release 17\n handoverLTE-EPC-r17 ENUMERATED {supported} OPTIONAL, \n handoverLTE-5GC-r17 ENUMERATED {supported} OPTIONAL, \n idleInactiveNR-MeasReport-r17 ENUMERATED {supported} OPTIONAL, \n... \n} \n \n-- TAG-MEASANDMOBPARAMETERS-STOP \n-- ASN1STOP \n \n- \nMeasAndMobParametersMRDC \nThe IE MeasAndMobParametersMRDC is used to convey capability parameters related to RRM measurements and RRC mobility. \nMeasAndMobParametersMRDC information element \n-- ASN1START \n-- TAG-MEASAN\n\n[Source 2] (ts_138300v170000p 15.5.5.1)\n15.5.5.1 \nGeneral \nThe objective of NR Coverage and Capacity Optimization (CCO) function is to detect and mitigate coverage and cell \nedge interference issues.\n\n[Source 3] (ts_138331v170100p 30)\nE-UTRA/5GC \nE-UTRA connected to 5GC \nE-UTRA/EPC \nE-UTRA connected to EPC \nE-UTRAN \nEvolved Universal Terrestrial Radio Access Network \nFDD \nFrequency Division Duplex \nFFS \nFor Further Study \nG-CS-RNTI \nGroup Configured Scheduling RNTI \nGERAN \nGSM/EDGE Radio Access Network \nGIN \nGroup ID for Network selection \nGNSS \nGlobal Navigation Satellite System \nG-RNTI \nGroup RNTI \nGSM \nGlobal System for Mobile Communications \nHARQ \nHybrid Automatic Repeat Request \nHRNN \nHuman Readable Network Name \nHSDN\n\n[Source 4] (ts_138331v170100p 30)\nE-UTRA/5GC \nE-UTRA connected to 5GC \nE-UTRA/EPC \nE-UTRA connected to EPC \nE-UTRAN \nEvolved Universal Terrestrial Radio Access Network \nFDD \nFrequency Division Duplex \nFFS \nFor Further Study \nG-CS-RNTI \nGroup Configured Scheduling RNTI \nGERAN \nGSM/EDGE Radio Access Network \nGIN \nGroup ID for Network selection \nGNSS \nGlobal Navigation Satellite System \nG-RNTI \nGroup RNTI \nGSM \nGlobal System for Mobile Communications \nHARQ \nHybrid Automatic Repeat Request \nHRNN \nHuman Readable Network Name \nHSDN",
+      "context_sha256": "82afff6993ac5d320d6b8f00f6b00d3b2acd06369da7a905e6f7cc8af8fe0757",
+      "retrieved_ids": [
+        "8cecbbef5b1e1c623e01aa0800d3c527c9b1eff6f665c68e4413344098a0f7b7",
+        "ab4147f57cd48f04368e2aa8f8be357ad483ea5c885db39d425473984d577c23",
+        "756af745e1fdd4bea68792ca4fa86150f01239d49368b663de1b88d6c82ffa15",
+        "1738e0867e89e8f7ba23cdef01f2e9391fd484bfe25900f2ba8c5fe79403d91b",
+        "64278aef3b92065222e28c8ab5a2b68ce85160c21ec3a592a85f4f392f57b455"
+      ],
+      "retrieval_s": 11.518076,
+      "broadened": true
+    },
+    {
+      "id": "3939",
+      "context": "[Source 1] (ts_138331v170100p 101)\nThe enabling/disabling of \nciphering or integrity protection can be changed only by releasing and adding the DRB. NOTE 6: In DAPS handover, the UE may perform PDCP entity re-establishment (if reestablishPDCP is set) or the \nPDCP data recovery (if recoverPDCP is set) for a non-DAPS bearer when indication of successful \ncompletion of random access towards target cell is received from lower layers as specified in TS 38.321 \n[3].\n\n[Source 2] (ts_138323_rel17 5.8)\nThe ciphering function is activated/suspended/resumed by upper layers TS 38.331 [3]. When security is activated and \nnot suspended, the ciphering function shall be applied to all PDCP Data PDUs indicated by upper layers TS 38.331 [3] \nfor the downlink and the uplink, respectively.\n\n[Source 3] (ts_138323_rel17 38.331)\n38.331 [3]); \n- \nKEY (the ciphering keys for the control plane and for the user plane are KRRCenc and KUPenc, respectively). For NR sidelink communication, the ciphering algorithm and key to be used by the PDCP entity are configured by \nupper layers as specified in TS 24.587 [16] and the ciphering method shall be applied as specified in TS 33.536 [14].\n\n[Source 4] (ts_138323_rel17 38.331)\napplied as specified in TS 33.536 [14]. \nFor NR sidelink communication, the ciphering function is activated for sidelink SRBs (except for SL-SRB0) and/or \nsidelink DRBs for a PC5 unicast link by upper layers, as specified in TS 38.331 [3]. When security is activated for \nsidelink SRBs, the ciphering function shall be applied to all PDCP Data PDUs (except for carrying Direct Security \nMode Command message as specified in TS 33.536 [14]) for the sidelink SRBs which belong to the PC5 unicast link.",
+      "context_sha256": "2ede77b5e152f2c9c3cf321bb6ec51185bbdd90cefaae3eff113f5a79a6bfb25",
+      "retrieved_ids": [
+        "f0085ad2ec612f12d5c6d4a79f2f4991edf3f1751f10c1050180e470e55cd048",
+        "95f21642d619f1e78ddd2548e48786a410f39995af11b3a10c69aef828c576cd",
+        "7ae679b3bfa4a14e8be3906b8f2359b98df2f2815f4f82b9bd32bd68886b2d1c",
+        "bd7cdd4b7d7da96df177f9a02235ba76f74fe020f43b81a269ff12a59088c941",
+        "f2e8da116d7a3c85dfabfbf0635f97881a80972a193383f80a18b5eb22d2307e"
+      ],
+      "retrieval_s": 11.665088,
+      "broadened": true
+    },
+    {
+      "id": "1603",
+      "context": "[Source 1] (ts_138213_rel17 2)\nradio transmission and reception; Part 2: Range 2 \nStandalone\" \n[8-3] \n3GPP TS 38.101-3: \"NR; User Equipment (UE) radio transmission and reception; Part 3: Range 1 \nand Range 2 Interworking operation with other radios\" \n[8-4] \n3GPP TS 38.101-4: \"NR; User Equipment (UE) radio transmission and reception; Part 4: \nPerformance requirements\" \n[9] \n3GPP TS 38.104: \"NR; Base Station (BS) radio transmission and reception\" \n[10] \n3GPP TS 38.133: \"NR; Requirements for support of radio resource management\"\n\n[Source 2] (ts_138300v170000p 13)\nuser plane protocol\". \n[34] \n3GPP TS 23.216: \"Single Radio Voice Call Continuity (SRVCC); Stage 2\". \n[35] \n3GPP TS 38.101-2: \"User Equipment (UE) radio transmission and reception; Part 2: Range 2 \nStandalone\". \n[36] \n3GPP TS 38.101-3: \"User Equipment (UE) radio transmission and reception; Part 3: Range 1 and \nRange 2 Interworking operation with other radios\". \n[37] \n3GPP TS 37.213: \"Physical layer procedures for shared spectrum channel access\". \n[38] \n3GPP TS 38.213: \"NR; Physical layer\n\n[Source 3] (ts_138331v170100p 26)\nchannels and modulation\". \n[32] \n3GPP TS 23.501: \"System Architecture for the 5G System; Stage 2\". \n[33] \n3GPP TS 36.104:\"E-UTRA; Base Station (BS) radio transmission and reception\". \n[34] \n3GPP TS 38.101-3 \"NR; User Equipment (UE) radio transmission and reception; Part 3: Range 1 \nand Range 2 Interworking operation with other radios\". \n[35] \n3GPP TS 38.423: \"NG-RAN, Xn application protocol (XnAP)\". \n[36] \n3GPP TS 38.473: \"NG-RAN; F1 ap\n\n[Source 4] (ts_138211_rel17 2)\ncontrol \" \n[6] \n3GPP TS 38.214: \"NR; Physical layer procedures for data \" \n[7] \n3GPP TS 38.215: \"NR; Physical layer measurements\" \n[8] \n3GPP TS 38.104: \"NR; Base Station (BS) radio transmission and reception\" \n[9] \nvoid \n[10] \n3GPP TS 38.306: \"NR; User Equipment (UE) radio access capabilities\" \n[11] \n3GPP TS 38.321: \"NR; Medium Access Control (MAC) protocol specification\" \n[12] \n3GPP TS 38.133: \"NR; Requirements for support of radio resource management\" \n[13] \n3GPP TS 38.304: \"NR; User Equipment",
+      "context_sha256": "be8c62f4588677d3cca7912ef326de80f720a5717c51207394bc72e1a4045e33",
+      "retrieved_ids": [
+        "708f13c1f29b6a33d3d20f4556d9e2e7369f5e6d48f036d649d3c719ad4d6bfd",
+        "fc3b875e70ea39aa41ef0085d2a1d7bc3e4bb24ebefaadeacfb41480dfe99b37",
+        "9c154f1e87a53eb94f4acc14b5c28a0ded69db89fdedc4688baaab49b6cdf8c3",
+        "2d8e35871dfac2e06b36fb8b11a0073103a33d990abf48d84c37db4ee62e6835",
+        "83ca4ea3635d5865700641b30a38f3dfc6013f639671df29e2a9f511360fed73"
+      ],
+      "retrieval_s": 11.634363,
+      "broadened": true
+    },
+    {
+      "id": "1241",
+      "context": "[Source 1] (ts_138213_rel17 185)\n185\n3GPP TS 38.213 version 17.9.0 Release 17\nframe within the DRX cycle that includes the PDCCH providing the DCI format 2_7, or the DCI format 1_0 with CRC \nscrambled by P-RNTI, with the TRS availability indication field indicating the TRS resource sets, where \n is provided \nby defaultPagingCycle. A value of '0' for a bit of the bitmap indicates no change to a current assumption for the \navailability or unavailability of associated TRS resource sets. \nA UE can receive first and second PDCCHs\n\n[Source 2] (ts_138213_rel17 185)\n185\n3GPP TS 38.213 version 17.9.0 Release 17\nframe within the DRX cycle that includes the PDCCH providing the DCI format 2_7, or the DCI format 1_0 with CRC \nscrambled by P-RNTI, with the TRS availability indication field indicating the TRS resource sets, where \n is provided \nby defaultPagingCycle. A value of '0' for a bit of the bitmap indicates no change to a current assumption for the \navailability or unavailability of associated TRS resource sets.\n\n[Source 3] (ts_138212_rel17 7.3.1.3.8)\n- \nEach bit in the field indicates one UE subgroup of a paging occasion. - \nTRS availability indication - 1, 2, 3, 4, 5, or 6 bits, where the number of bits is equal to one plus the highest \nvalue of all the indBitID(s) provided by the trs-ResourceSetConfig if configured; 0 bits otherwise. The size of DCI format 2_7 is indicated by the higher layer parameter payloadSizeDCI-2-7, according to Clause 10.4A \nof [5, TS 38.213].\n\n[Source 4] (ts_138213_rel17 199)\n199\n3GPP TS 38.213 version 17.9.0 Release 17\na bit value of 0 indicates transmission to the UE in the corresponding symbol group and subset of PRBs, and a bit value \nof 1 indicates no transmission to the UE in the corresponding symbol group and subset of PRBs.",
+      "context_sha256": "3872191c102ed00f6f66596f4138ba5fd0be48bd8895c2b53d6e495c2b84a937",
+      "retrieved_ids": [
+        "0287c3172e048c12adb9764eff343943c8012190da6636ec013ecc767de38c38",
+        "e79b4adf83e6d7a823cb2529b69c549f8795c54859697700026541835e210d39",
+        "ff13de15bf9ca55f95f5d4ab9fc7d0cf61737ce44726575842147839f5c4acb9",
+        "49940d1b36e5d3e155d9c0ee7ad7f825cb07615c5ad40179dd78c43126759152",
+        "1ce6122dfd6b7b4670d22296b9070da6b9609bacf9f15346a90734ca33f9dde8"
+      ],
+      "retrieval_s": 5.779587,
+      "broadened": false,
+      "anchor_topk": false,
+      "anchor_prompt": false
+    },
+    {
+      "id": "1185",
+      "context": "[Source 1] (ts_138331v170100p 6.4)\nin SIB3, SIB4 \nmaxTwoPUCCH-Grp-ConfigList-r16 INTEGER ::= 32 -- Maximum number of supported configuration(s) of {primary PUCCH group \n -- config, secondary PUCCH group config} \nmaxCBR-Config-r16 INTEGER ::= 8 -- Maximum number of CBR range configurations for sidelink communication \n -- congestion control \nmaxCBR-Config-1-r16 INTEGER ::= 7 -- Maximum number of CBR range configurations for sidelink communication \n -- congestion control minus 1 \nmaxCBR-Level-r16 INTEGER ::= 16 -- Maximum number of\n\n[Source 2] (ts_138331v170100p 6.4)\nin SIB3, SIB4 \nmaxTwoPUCCH-Grp-ConfigList-r16 INTEGER ::= 32 -- Maximum number of supported configuration(s) of {primary PUCCH group \n -- config, secondary PUCCH group config} \nmaxCBR-Config-r16 INTEGER ::= 8 -- Maximum number of CBR range configurations for sidelink communication \n -- congestion control \nmaxCBR-Config-1-r16 INTEGER ::= 7 -- Maximum number of CBR range configurations for sidelink communication \n -- congestion control minus 1 \nmaxCBR-Level-r16 INTEGER ::= 16 -- Maximum number of\n\n[Source 3] (ts_138331v170100p 1099)\n1099\n3GPP TS 38.331 version 17.1.0 Release 17\nmaxNrofCSI-SSB-ResourceSetsPerConfig INTEGER ::= 1 -- Maximum number of CSI SSB resource sets per resource configuration \nmaxNrofCSI-SSB-ResourceSetsPerConfigExt INTEGER ::= 2 -- Maximum number of CSI SSB resource sets per resource configuration \n -- extended \nmaxNrofFailureDetectionResources INTEGER ::= 10 -- Maximum number of failure detection resources \nmaxNrofFailureDetectionResources-1 INTEGER ::= 9 -- Maximum number of failure detection\n\n[Source 4] (ts_138331v170100p 1099)\n1099\n3GPP TS 38.331 version 17.1.0 Release 17\nmaxNrofCSI-SSB-ResourceSetsPerConfig INTEGER ::= 1 -- Maximum number of CSI SSB resource sets per resource configuration \nmaxNrofCSI-SSB-ResourceSetsPerConfigExt INTEGER ::= 2 -- Maximum number of CSI SSB resource sets per resource configuration \n -- extended \nmaxNrofFailureDetectionResources INTEGER ::= 10 -- Maximum number of failure detection resources \nmaxNrofFailureDetectionResources-1 INTEGER ::= 9 -- Maximum number of failure detection",
+      "context_sha256": "0ff264f2e16ae08fc85e9968d770d8c3536158e07be033f2f3f3af2252009fee",
+      "retrieved_ids": [
+        "63a969ba53da9d0beb84d89daca56b5de3221137a3e570f3ca07a8de988c0abc",
+        "c867c40f170df6ee3719fdfdbcb0dd9a87595ea35cbb4f51f11df7a3bee30c97",
+        "cfa0947450ad695a6b18dc257cb5fc140e1ca054ef0836ffb272db5b9a1d8299",
+        "f61d655acb84154a4f90ae71346a15c4501689c4e3800611e8aedff9f4f8012b",
+        "5dc619af55f1ee905ecae7525bd508c1223fe0b31645ae2b18ad7ee1a6e74a3e"
+      ],
+      "retrieval_s": 5.524941,
+      "broadened": false,
+      "anchor_topk": true,
+      "anchor_prompt": true
+    },
+    {
+      "id": "4933",
+      "context": "[Source 1] (ts_138300v170000p 5.7.3)\ndata themselves, and control information for HARQ \nprocedures and CSI feedback triggers, etc. At least 6 OFDM symbols within a slot are used for PSSCH transmission. \nPSSCH transmission is associated with a DM-RS and may be associated with a PT-RS. \nPhysical Sidelink Feedback Channel (PSFCH) carries HARQ feedback over the sidelink from a UE which is an \nintended recipient of a PSSCH transmission to the UE which performed the transmission. PSFCH sequence is \ntransmitted in one PRB repeated over\n\n[Source 2] (ts_138300v170000p 16.9.4.1)\nbased on the \npriorities (i.e. PPPP) of V2X sidelink communication and a threshold configured by the NG-RAN or pre-\nconfigured. \nWhen a UE is outside NG-RAN coverage, SL DRB configuration(s) are preconfigured to the UE for NR sidelink \ncommunication. If UE changes the RRC state but has not received the SL DRB configuration(s) for the new RRC state, \nUE continues using the configuration obtained in the previous RRC state to perform sidelink data transmissions and \nreceptions until the\n\n[Source 3] (ts_138300v170000p 5.7.3)\nAt least 6 OFDM symbols within a slot are used for PSSCH transmission. PSSCH transmission is associated with a DM-RS and may be associated with a PT-RS. Physical Sidelink Feedback Channel (PSFCH) carries HARQ feedback over the sidelink from a UE which is an \nintended recipient of a PSSCH transmission to the UE which performed the transmission. PSFCH sequence is \ntransmitted in one PRB repeated over two OFDM symbols near the end of the sidelink resource in a slot.\n\n[Source 4] (ts_138300v170000p 16.9.4.1)\nThe UE should support and be authorized to perform NR sidelink communication and/or V2X sidelink \ncommunication in NG-RAN; \n- \nIf configured, the UE performs V2X sidelink communication as specified in TS 36.300 [2] unless otherwise \nspecified, with the restriction that the dynamic scheduling for V2X sidelink communication (i.e.",
+      "context_sha256": "33c9aa806ac514d44f0ad9b408acaae5fc710bc117a1d8e51bcba90f5f3db361",
+      "retrieved_ids": [
+        "8f3be62a0bbd4cb58123f16c6a47a0fc51aaee80053d98048453b7f663094372",
+        "63169f4df4222304b30e9a48059a80ded0b2115281247ed0cfa04c4e0b9ed516",
+        "f5e94bf953ca565b206560f6c6ce04c17ee569632baeda405684eedca8927629",
+        "96a738db9256a42e5f6603c6c5bca49073e0b2c8ce969d8d4f5684c643ab8019",
+        "00628b8b9387a2ba2aeb333c39a0818b79030d2caa801a99cf5329eb5a8be2be"
+      ],
+      "retrieval_s": 5.678599,
+      "broadened": false,
+      "anchor_topk": false,
+      "anchor_prompt": false
+    },
+    {
+      "id": "9454",
+      "context": "[Source 1] (ts_138331v170100p 1113)\nsl-SDAP-Header \nIndicates whether or not a SDAP header is present on this sidelink DRB. - \nRRCReconfigurationCompleteSidelink \nThe RRCReconfigurationCompleteSidelink message is used to confirm the successful completion of a PC5 RRC AS reconfiguration. It is only applied to unicast of NR sidelink \ncommunication. Signalling radio bearer: SL-SRB3 \nRLC-SAP: AM \nLogical channel: SCCH \nDirection: UE to UE \nRRCReconfigurationCompleteSidelink message \n-- ASN1START \n\n \nETSI \nETSI TS 138 331 V17.1.0\n\n[Source 2] (ts_138331v170100p 391)\nPC5 Relay RLC channel and sl-PHY-MAC-RLC-Config used for the SRB1. \nsl-L2RemoteUE-Config \nContains dedicated configurations used for L2 U2N relay related operation. The network configures only the SRAP configuration used for the SRB1. \n \nConditional Presence\nExplanation\nL2RemoteUE \nThe field is mandatory present for L2 U2N Remote UE; otherwise it is absent. \n \n- \nRRCSetupComplete \nThe RRCSetupComplete message is used to confirm the successful completion of an RRC connection establishment.\n\n[Source 3] (ts_138331v170100p 374)\nOtherwise, it is absent. - \nRRCReconfigurationComplete \nThe RRCReconfigurationComplete message is used to confirm the successful completion of an RRC connection reconfiguration.\n\n[Source 4] (ts_138331v170100p 365)\nThe network configures only the SRAP configuration used for the SRB1. Conditional Presence\nExplanation\nL2RemoteUE \nThe field is mandatory present for L2 U2N Remote UE; otherwise it is absent. - \nRRCReestablishmentComplete \nThe RRCReestablishmentComplete message is used to confirm the successful completion of an RRC connection re-establishment.",
+      "context_sha256": "3e55f72143b604cf17a81ac4bdd9bbcb53efd5262b1ce94e3232c33339c103a8",
+      "retrieved_ids": [
+        "dfbd60a0bfd4dad1d486a81822ba737f1f823e10a23a141e5b5f0ddb3664d0f4",
+        "8a98f349568e7d57521c60bcd76f719d112684346c0fa2661b03fbf2d6d171f9",
+        "8b8f99bff427b6b32362fa3b62eae23b8e6156b8b8f8038206222b5224fed5b1",
+        "73ddb0665212d5a337da0013aa57af08abd90e8905b823a04b6f82ccd543f402",
+        "5c8149a6d0b743bb7c42c45e2fab474ddf1e06e59ad747181f91c8d5390e9ffd"
+      ],
+      "retrieval_s": 5.755145,
+      "broadened": false,
+      "anchor_topk": true,
+      "anchor_prompt": true
+    },
+    {
+      "id": "9001",
+      "context": "[Source 1] (ts_138214_rel17 137)\nWhen the PDCCH reception includes two PDCCH candidates from two respective search space sets, as described in \nclause 10.1 of [6, TS 38.213], for the purpose of determining the last symbol of the PDCCH triggering the CSI \nreport(s), the PDCCH candidate that ends later in time is used.\n\n[Source 2] (ts_138214_rel17 137)\nrequired to update the CSI for the n-th triggered CSI report. \nWhen the PDCCH reception includes two PDCCH candidates from two respective search space sets, as described in \nclause 10.1 of [6, TS 38.213], for the purpose of determining the last symbol of the PDCCH triggering the CSI \nreport(s), the PDCCH candidate that ends later in time is used. \nZ, Z' and μ are defined as: \n$ =\nmax\n\u0010\u0005\u0006,...,)\u0002\u0003($(\u001e)) and $′ =\nmax\n\u0010\u0005\u0006,...,)\u0002\u0003($′(\u001e)), where M is the number of updated CSI report(s) according to\n\n[Source 3] (ts_138213_rel17 54)\nIf the \nPDCCH reception for the PDCCH order includes two PDCCH candidates from two linked search space sets based on \nsearchSpaceLinkingId, as described in clause 10.1, the last symbol of the PDCCH reception is the last symbol of the \nPDCCH candidate that ends later. The PDCCH reception includes the two PDCCH candidates also when the UE is not \nrequired to monitor one of the two PDCCH candidates as described in clauses 10 (except clause 10.4), 11.1, 11.1.1 and \n17.2.\n\n[Source 4] (ts_138214_rel17 12)\nWhen the PDCCH reception \nincludes two PDCCH candidates from two respective search space sets, as described in clause 10.1 of [6, TS 38.213], \nthe PDCCH ending in symbol i is determined based on the PDCCH candidate that ends later in time.",
+      "context_sha256": "dfd3a125748efea61895f1e8940c91db9b728fdab0ea8d78a86253f693dd8df6",
+      "retrieved_ids": [
+        "e1a4933c16fcc222470a30b1a5ffd10839dd1fbf5acbac4e7c6f1ee971ec33b3",
+        "a8fe0d21cba734e90c81d950e50968eda88c7fef08b74fd66041dd2ad2ce207b",
+        "000fe052126287f3d4de6b86beac66d364b95f84e69359e7cbebfc626df73985",
+        "d99c0b4cb2f28f8838d0f721bd0aefc7070a14da295d3cc2157a89d550d29676",
+        "486b72b7f8e6eef5a0c6345eef84600ff79ea444d28307dd4a8b48abebdbf02a"
+      ],
+      "retrieval_s": 5.785242,
+      "broadened": false,
+      "anchor_topk": true,
+      "anchor_prompt": true
+    },
+    {
+      "id": "9613",
+      "context": "[Source 1] (ts_138331v170100p 1133)\n1133\n3GPP TS 38.331 version 17.1.0 Release 17\n plmn-Identity-r16 PLMN-Identity \n} \n \n-- TAG-VARCONNESTFAILREPORT-STOP \n-- ASN1STOP \n \n- \nVarConnEstFailReportList \nThe UE variable VarConnEstFailReportList includes a list of the connection establishment failure and/or connection resume failure information. \nVarConnEstFailReportList UE variable \n-- ASN1START \n-- TAG-VARCONNESTFAILREPORTLIST-START \n \nVarConnEstFailReportLIST-r17 ::= SEQUENCE { \n connEstFailReportList-r17 SEQUENCE (SIZE\n\n[Source 2] (ts_138331v170100p 1134)\n1134\n3GPP TS 38.331 version 17.1.0 Release 17\n-- ASN1STOP \n \n- \nVarLogMeasReport \nThe UE variable VarLogMeasReport includes the logged measurements information. \nVarLogMeasReport UE variable \n-- ASN1START \n-- TAG-VARLOGMEASREPORT-START \n \nVarLogMeasReport-r16 ::= SEQUENCE { \n absoluteTimeInfo-r16 AbsoluteTimeInfo-r16, \n traceReference-r16 TraceReference-r16, \n traceRecordingSessionRef-r16 OCTET STRING (SIZE (2)), \n tce-Id-r16 OCTET STRING (SIZE (1)), \n logMeasInfoList-r16 LogMeasInfoList-r16,\n\n[Source 3] (ts_138331v170100p 218)\n218\n3GPP TS 38.331 version 17.1.0 Release 17\n1> stop timer T330, if running; \n1> if stored, discard the logged measurement configuration as well as the logged measurement information, i.e. \nrelease the UE variables VarLogMeasConfig and VarLogMeasReport. \n5.5a.3 \nMeasurements logging \n5.5a.3.1 \nGeneral \nThis procedure specifies the logging of available measurements by a UE in RRC_IDLE and RRC_INACTIVE that has \na logged measurement configuration. The actual process of logging within the UE, takes\n\n[Source 4] (ts_138331v170100p 217)\n217\n3GPP TS 38.331 version 17.1.0 Release 17\nNOTE: \nNG-RAN may retrieve stored logged measurement information by means of the UE information \nprocedure. \n5.5a.1.2 \nInitiation \nNG-RAN initiates the logged measurement configuration procedure to UE in RRC_CONNECTED by sending the \nLoggedMeasurementConfiguration message. \n5.5a.1.3 \nReception of the LoggedMeasurementConfiguration by the UE \nUpon receiving the LoggedMeasurementConfiguration message the UE shall: \n1> discard the logged measurement",
+      "context_sha256": "3f3d62e1fefe3417e3c7529f86bdc42f0d9ec5de7000fdd04ae8daa57d2db75e",
+      "retrieved_ids": [
+        "27d6ba99bfb1e339a609b45a4cae0ea6d3c14af62eb0c8dd6da75ecaf4cebe71",
+        "53ce421addd9d5666d8076656d57a9a1868362a7dc6213ddb9cf1ff3ebd4d55e",
+        "c6bde5b8038d6afa4389d026f284c4350d284542a540c286a1d8cbb2a20328b5",
+        "f050d385e1d887ed5e319062fa5c339b8c5449cbf8ee42a16a0c198aa61190ba",
+        "3e2a87bbdb6470f6126da08d0819ead814b5a912eb92626c73a9a154357a85bf"
+      ],
+      "retrieval_s": 5.357845,
+      "broadened": false,
+      "anchor_topk": true,
+      "anchor_prompt": false
+    },
+    {
+      "id": "7703",
+      "context": "[Source 1] (ts_138213_rel17 35)\n35\n3GPP TS 38.213 version 17.9.0 Release 17\n- \nWhen the procedures are applied for MCG, the term 'serving cell' in this clause refers to serving cell belonging to \nthe MCG. - \nWhen the procedures are applied for SCG, the term 'serving cell' in this clause refers to serving cell belonging to \nthe SCG. The term 'primary cell' in this clause refers to the PSCell of the SCG.\n\n[Source 2] (ts_138213_rel17 35)\n35\n3GPP TS 38.213 version 17.9.0 Release 17\n- \nWhen the procedures are applied for MCG, the term 'serving cell' in this clause refers to serving cell belonging to \nthe MCG. \n- \nWhen the procedures are applied for SCG, the term 'serving cell' in this clause refers to serving cell belonging to \nthe SCG. The term 'primary cell' in this clause refers to the PSCell of the SCG. \nIf the UE is configured with a PUCCH-SCell, the UE shall apply the procedures described in this clause for both \nprimary\n\n[Source 3] (ts_138213_rel17 11)\ncell', 'secondary cells' , 'serving cell', 'serving \ncells' in this clause refer to secondary cell, secondary cells, serving cell, serving cells belonging to the MCG \nrespectively. \n- \nWhen the procedures are applied for SCG, the terms 'secondary cell', 'secondary cells', 'serving cell', 'serving \ncells' in this clause refer to secondary cell, secondary cells (not including PSCell), serving cell, serving cells \nbelonging to the SCG respectively. The term 'primary cell' in this clause refers to\n\n[Source 4] (ts_138213_rel17 9)\n9 \nUE procedure for reporting control information \nIf a UE is configured with a SCG, the UE shall apply the procedures described in this clause for both MCG and SCG. - \nWhen the procedures are applied for MCG, the terms 'secondary cell', 'secondary cells' , 'serving cell', 'serving \ncells' in this clause refer to secondary cell, secondary cells, serving cell, serving cells belonging to the MCG \nrespectively.",
+      "context_sha256": "455b357b7dcbee9f0afb0bb68aaca6c2216df0df5835048b4e928c88d00f0bc3",
+      "retrieved_ids": [
+        "88283042528b1d78cd1248b778900c94118451da2964c984ce9abca221e40b99",
+        "66726db05b73b6f3a5fdb241a5be160bac7be23efbc4f47ad1f25de6cc182f8e",
+        "4b4b1b0fe14276ef8c1673ea171a7a4931c8682f9d3438bf50498163338a76b5",
+        "8cf009e8d53bf9172bde8c568abdc45129a5b7463e9c4ad6a9f7f06da3c378d0",
+        "a0ff4a10704f3d24652c11b4a26e1cdcafc0a82254ed80814307343288c11be6"
+      ],
+      "retrieval_s": 5.731465,
+      "broadened": false,
+      "anchor_topk": true,
+      "anchor_prompt": true
+    },
+    {
+      "id": "2025",
+      "context": "[Source 1] (ts_138300v170000p 63)\nAccess Response in the downlink; \n- \nTemporary C-RNTI: UE identification temporarily used for scheduling during the random access procedure; \n- \nRandom value for contention resolution: UE identification temporarily used for contention resolution purposes \nduring the random access procedure. \nFor NR connected to 5GC, the following UE identities are used at NG-RAN level: \n- \nI-RNTI: used to identify the UE context in RRC_INACTIVE. \nFor UE power saving purpose during DRX, the following identity is\n\n[Source 2] (ts_138300v170000p 63)\nDuring the random access procedure, the following identities are also used: \n- \nRA-RNTI: identification of the Random Access Response in the downlink; \n- \nTemporary C-RNTI: UE identification temporarily used for scheduling during the random access procedure; \n- \nRandom value for contention resolution: UE identification temporarily used for contention resolution purposes \nduring the random access procedure.\n\n[Source 3] (ts_138300v170000p 8.1)\nat cell level, the following \nidentities are used: \n- \nC-RNTI: unique UE identification used as an identifier of the RRC Connection and for scheduling; \n- \nCI-RNTI: identification of cancellation in the uplink; \n- \nCS-RNTI: unique UE identification used for Semi-Persistent Scheduling in the downlink or configured grant in \nthe uplink; \n- \nINT-RNTI: identification of pre-emption in the downlink; \n- \nMCS-C-RNTI: unique UE identification used for indicating an alternative MCS table for PDSCH and\n\n[Source 4] (ts_138331v170100p 576)\n576\n3GPP TS 38.331 version 17.1.0 Release 17\n- \nDRB-Identity \nThe IE DRB-Identity is used to identify a DRB used by a UE. \nDRB-Identity information element \n-- ASN1START \n-- TAG-DRB-IDENTITY-START \n \nDRB-Identity ::= INTEGER (1..32) \n \n-- TAG-DRB-IDENTITY-STOP \n-- ASN1STOP \n \n- \nDRX-Config \nThe IE DRX-Config is used to configure DRX related parameters. \nDRX-Config information element \n-- ASN1START \n-- TAG-DRX-CONFIG-START \n \nDRX-Config ::= SEQUENCE { \n drx-onDurationTimer CHOICE {",
+      "context_sha256": "b4e92869e3239472e772f05f0cadfdc1bfab0d5d770bd1da35f8e41f829656a0",
+      "retrieved_ids": [
+        "bfcdc818f1017159e417681863e88c8c0f66b6dbfc8110dd21366823f733b26a",
+        "bd04fdbc0599c46b346376784846c346d0aaa991c00cbb40d5e71773528011b1",
+        "994c62a7f1b364e4dd0964aaa920bc2ed7c4d5de78931e189fe02ea956a5328b",
+        "1b6bc29ceb655c147c39e1225e2d828df565873a0c109e98cd6c34cb8369afd7",
+        "56af1f871a421d55724ee6582a9f66b6833dfa08b264a29809b6fb5d4337ba36"
+      ],
+      "retrieval_s": 5.680351,
+      "broadened": false,
+      "anchor_topk": true,
+      "anchor_prompt": true
+    }
+  ]
+}

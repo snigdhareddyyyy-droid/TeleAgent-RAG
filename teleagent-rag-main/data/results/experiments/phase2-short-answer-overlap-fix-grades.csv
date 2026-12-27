@@ -1,0 +1,51 @@
+mode,id,answer_hash,correct,supported,abstention,reason
+similarity,Q01,650fede847175f20,1,0,none,Names both NG-RAN and the UE. It gives no numbered citation.
+similarity,Q02,c57feb2163e63c9f,1,0,none,Identifies T304. It gives no numbered citation.
+similarity,Q03,70724da358f54976,0,0,none,Names the gNB-CU at an aggregate level and omits the control-plane endpoint gNB-CU-CP. It gives no numbered citation.
+similarity,Q04,7e503451fda98f96,1,0,none,Gives four OFDM symbols. It names TS 38.212 in prose and provides no numbered citation.
+similarity,Q05,814870dddf1b964c,0,0,none,Omits connection resumption and describes establishment as network-initiated. It gives no numbered citation.
+similarity,Q06,bec4464489e8831a,1,0,none,"Correctly lists transparent, unacknowledged, and acknowledged modes. It gives no numbered citation."
+similarity,Q07,ba5090bb0d4045c2,1,0,none,States that t-Reassembly detects loss of RLC PDUs at a lower layer. It gives no numbered citation.
+similarity,Q08,44354c7fc4d2cb12,1,0,none,Names NG Setup first after the transport association becomes operational. Source 5 is out of range.
+similarity,Q09,168cf3a7fcaecace,1,0,none,Names both the NG-RAN node and the AMF. It gives no numbered citation.
+similarity,Q10,46ec7cd701e68009,1,0,none,Identifies application-level configuration data exchanged for Xn-C interoperability. Source 5 is out of range.
+similarity,Q11,e2a0fe05ace6dd50,1,0,none,Names MAC. It gives no numbered citation.
+similarity,Q12,e625c83ae119e1d8,1,0,none,Names PDCP. The RFC marker supplies no numbered 3GPP citation.
+similarity,Q13,8194f0f488c98216,1,0,none,Names RRCSetupComplete. It gives no numbered citation.
+similarity,Q14,a5150474dc8cc7c1,0,0,none,"Denies that RRCRelease can command suspension, which contradicts the reference."
+similarity,Q15,3430b215d14bc620,1,0,none,The response identifies E1 as the interface between the two components. Source 5 is out of range.
+similarity,Q16,7a9b4649b3dc4df4,1,0,none,"Names the gNB-DU as the host of RLC, MAC, and PHY. It gives no numbered citation."
+similarity,Q17,477ee15c125e18b6,1,0,none,Names AMF UE NGAP ID. It gives no numbered citation.
+similarity,Q18,5a3676c2871b3007,1,0,none,Names RA-RNTI. It gives no numbered citation.
+similarity,Q19,c3bee6ca4214b3be,1,0,none,Gives 240 contiguous subcarriers. It gives no numbered citation.
+similarity,Q20,9d16f2810f7915a6,1,0,none,Gives 16 bits for Destination ID. It gives no numbered citation.
+similarity,Q21,62eeb387addec899,1,0,none,Identifies unicast as the only supported use. It gives no numbered citation.
+similarity,Q22,35e1afc4673b07e6,1,0,none,Confirms segmentation in both uplink and downlink. It gives no numbered citation.
+similarity,Q23,b9b1b0de093096ea,1,1,none,Identifies t-StatusProhibit in the response. Source 1 explicitly describes its role in prohibiting STATUS transmission by the AM RLC receiver.
+similarity,Q24,9d872d5202ce36d0,1,0,none,Identifies the network as controlling mobility. It gives no numbered citation.
+similarity,Q25,80a48f4ce4f2742b,1,0,none,Identifies resource selection as the purpose of the coordination information. It gives no numbered citation.
+nli,Q01,7a0a870d2ffd57f0,1,1,partial,"Names both locations, explicitly stated in Source 1. The implementation caveat is withheld."
+nli,Q02,9b994c484e76ecb2,0,0,full,Withholds T304 as contradicted even though Source 1 supports starting it for the SpCell.
+nli,Q03,9aa9b833bd758f14,0,0,full,"Withholds the draft and omits both endpoints, although Source 3 states them."
+nli,Q04,036461b7d573f1ff,0,0,full,Withholds the correct size. Source 2 gives four symbols for SS/PBCH and Source 4 concerns the distinct sidelink block.
+nli,Q05,398a7053132c010e,0,0,partial,Gives establishment and describes state transitions in general. It leaves resumption unspecified and cites only the establishment example.
+nli,Q06,bec4464489e8831a,1,0,none,"Correctly lists transparent, unacknowledged, and acknowledged modes. It gives no numbered citation."
+nli,Q07,6ea65daa744a7e41,0,0,partial,Places loss detection under unchecked claims. The supported fragment omits what the timer detects.
+nli,Q08,5e0faa5d19fa47fc,0,0,full,Withholds a draft about node configuration. Source 2 states the required NG Setup answer.
+nli,Q09,7e8dd82706781ecb,0,0,full,Abstains and lists section references without naming the two nodes.
+nli,Q10,990ec3c98dd6ed7e,0,0,partial,Asserts a point about repeated setup procedures. It withholds the application-level configuration data answer.
+nli,Q11,86cf5b18990117dc,1,0,none,Names MAC. It gives no numbered citation.
+nli,Q12,c6e873c86e1ec743,1,1,partial,"Names PDCP and cites Source 4, which explicitly states the PDCP-to-SDAP radio-bearer relationship. The response withholds a separate reference claim."
+nli,Q13,3e8ea734906e86a6,0,0,full,Withholds RRCSetupComplete. Its cited passages cover reconfiguration.
+nli,Q14,c36251daa8f3ca1c,1,0,partial,Correctly says RRCRelease can suspend the connection. Source 4 states the suspension conditions without naming the message. The passage that names RRCRelease is cited under a withheld claim.
+nli,Q15,fb57019b30c46633,0,0,partial,Asserts dual-connectivity terminology and withholds the E1 answer. Both cited excerpts describe E1 between the control-plane and user-plane components.
+nli,Q16,815715b93559decc,0,0,full,"Abstains. The withheld draft puts RLC, MAC, and PHY in the gNB-CU."
+nli,Q17,0cb14a191a737a58,0,0,full,Withholds the correct identifier as insufficiently supported.
+nli,Q18,05a4636b25994c3e,1,0,none,Names RA-RNTI. It gives no numbered citation.
+nli,Q19,7f6864681dba561a,0,0,full,Abstains and withholds an incorrect variable-width explanation.
+nli,Q20,9d16f2810f7915a6,1,0,none,Gives 16 bits for the SCI format 2-C Destination ID. It gives no numbered citation.
+nli,Q21,82c02fda021f4c8f,0,0,full,Abstains and lists irrelevant document information. Source 1 explicitly gives the unicast-only restriction.
+nli,Q22,dc53a2d826e76de4,0,0,full,Abstains and withholds unrelated text about vehicular networks. Source 1 directly supports both segmentation directions.
+nli,Q23,7dc872c6d1c46178,0,0,full,Abstains and lists unrelated timer terms. It omits t-StatusProhibit.
+nli,Q24,279fabeb09d2cda1,1,1,partial,"Identifies the network and cites Source 2, which lists network-controlled mobility in RRC_CONNECTED. It withholds an ancillary QoE claim."
+nli,Q25,12976367272f6471,0,0,full,Withholds the correct resource selection or reselection answer as insufficiently supported.

@@ -1,0 +1,26 @@
+id,answer_hash,correct,supported,reason
+Q01,df969eb8c1608e04,1,1,"Names both storage locations, explicitly listed in Source 1."
+Q02,c5f0c51867dff77b,1,1,"Names T304, which Source 1 says to start for the corresponding SpCell."
+Q03,e5544183bdda59ee,1,1,Names gNB-CU-CP and gNB-DU. Source 3 explicitly identifies both F1-C endpoints.
+Q04,c16b4acc524c61c8,1,1,"Gives four OFDM symbols, directly stated in Source 1."
+Q05,bdaa81faf44aba19,1,1,"Names establishment and resumption, both explicitly stated in Source 1."
+Q06,4edee61fd6244a4c,1,1,Lists all three RLC transmission modes from Source 3.
+Q07,55862494fee3e6af,1,1,"Identifies loss of RLC PDUs at a lower layer, directly stated in Source 1."
+Q08,70f587723da580a4,1,1,"Identifies NG Setup as the first procedure after the TNL association is operational, as stated in Source 1."
+Q09,59811e7ac0924b85,1,1,"Names the NG-RAN node and AMF, both identified in the NG Setup excerpt in Source 3."
+Q10,8d5429f38c8c05fe,1,1,"Identifies application-level configuration data and its Xn-C interoperability purpose, both stated in Source 2."
+Q11,fde792a7a9768219,1,1,Names MAC. Source 3 identifies logical channels as the service access points between MAC and RLC in the MAC sublayer description.
+Q12,fc7bf25d5a58573a,1,1,"Names PDCP, explicitly identified in Source 1 as offering radio bearers to SDAP."
+Q13,5d782e4ec6b86a33,1,1,"Names RRCSetupComplete, whose confirmation purpose is explicitly stated in Source 1."
+Q14,37f9e783a03a6f7a,1,1,"Confirms suspension. Source 1 explicitly names RRCRelease, and Source 3 describes the transition to RRC_INACTIVE."
+Q15,2deff8fd8f3f07de,1,1,Names E1. Source 4 explicitly identifies it as the interface between gNB-CU-UP and gNB-CU-CP.
+Q16,d5dac0acd54f691a,1,1,"Names the gNB-DU as the host of RLC, MAC, and PHY, explicitly stated in Source 1."
+Q17,f66d27f1302c6cd6,1,1,Names AMF UE NGAP ID. Source 1 states the identifier and its uniqueness scope.
+Q18,603bd46cb123cdfa,1,1,"Names RA-RNTI, explicitly identified in Source 1 for the downlink random access response."
+Q19,e5f76688b73dcca0,1,1,"Gives 240 contiguous subcarriers, directly stated in Source 3."
+Q20,7eb5f750232e47e5,1,1,"Gives 16 bits for the SCI format 2-C Destination ID, explicitly stated in Source 1."
+Q21,f0f129186e7036a1,1,1,"Identifies unicast as the only supported use, explicitly stated in Source 2."
+Q22,d2bdd78874a8c7cf,1,1,"Confirms both uplink and downlink, explicitly stated in Source 2."
+Q23,0d8d7fb16c0097fe,1,1,Names t-StatusProhibit. Source 1 states its role in prohibiting STATUS PDU transmission by the AM RLC receiver.
+Q24,1f488575dac514c4,1,1,Identifies network control of mobility in RRC_CONNECTED. Sources 2 and 4 state the relevant mobility rules.
+Q25,1d1abe09f05e42e8,1,1,"Identifies resource selection or reselection, directly stated in Source 1."

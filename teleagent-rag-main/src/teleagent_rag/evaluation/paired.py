@@ -153,15 +153,20 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("suite", choices=["paired", "short_answers", "both"])
     parser.add_argument("--out", type=Path, default=Path("data/results/local"))
+    parser.add_argument("--config", type=Path, default=Path("configs/default.yaml"))
+    parser.add_argument("--threads", type=int, default=4)
     args = parser.parse_args()
+    if args.threads <= 0:
+        parser.error("--threads must be positive")
     args.out.mkdir(parents=True, exist_ok=True)
-    torch.set_num_threads(4)
-    rag = TeleAgentRAG()
+    torch.set_num_threads(args.threads)
+    rag = TeleAgentRAG(args.config)
     rag.load_index()
-    if (not hasattr(rag.generation_agent.model, "peft_config")
-            or rag.retrieval_agent.reranker is None or rag.retrieval_agent.router is None
+    if (rag.retrieval_agent.reranker is None or rag.retrieval_agent.router is None
             or rag.vector_store.keyword_index is None):
-        raise RuntimeError("The benchmark requires the adapter, reranker, router and BM25")
+        raise RuntimeError("The benchmark requires the reranker, router and BM25")
+    if rag.generation_agent.device != "api" and not hasattr(rag.generation_agent.model, "peft_config"):
+        raise RuntimeError("The local benchmark requires the saved adapter")
     for name in ("paired", "short_answers"):
         if args.suite not in (name, "both"):
             continue

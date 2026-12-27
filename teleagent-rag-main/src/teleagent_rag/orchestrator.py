@@ -89,6 +89,9 @@ class TeleAgentRAG:
         retrieval = self.config["retrieval"]
         verification = self.config["verification"]
         models = self.config["models"]
+        generation = models["lightweight"]
+        if generation.get("backend", "local") != "local":
+            self.generation_agent = GenerationAgent.from_config(generation)
         self.embedder = Embedder(
             model_name=models["embedding"]["name"],
             device=models["embedding"].get("device") or "cpu",
@@ -106,12 +109,8 @@ class TeleAgentRAG:
             reranker_device=models["reranker"].get("device"),
             candidate_k=retrieval.get("top_k_retrieve", 20),
         )
-        self.generation_agent = GenerationAgent(
-            model_name=models["lightweight"]["name"],
-            device=models["lightweight"].get("device", "auto"),
-            load_in_4bit=models["lightweight"].get("quantization", "int4") in {"int4", "nf4"},
-            adapter_path=models["lightweight"].get("adapter_path"),
-        )
+        if generation.get("backend", "local") == "local":
+            self.generation_agent = GenerationAgent.from_config(generation)
         self.verification_agent = VerificationAgent(
             embedder=self.embedder,
             reranker=self.retrieval_agent.reranker if verification.get("use_reranker") else None,

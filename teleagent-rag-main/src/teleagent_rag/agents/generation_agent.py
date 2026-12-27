@@ -17,6 +17,29 @@ from ..devices import generation_precision, resolve_device
 class GenerationAgent:
     """Generates answers using a telecom-specialized LLM with retrieved context."""
 
+    @classmethod
+    def from_config(cls, config):
+        backend = config.get("backend", "local")
+        if backend == "openai_chat":
+            from .chat_api_generation_agent import ChatAPIGenerationAgent
+
+            return ChatAPIGenerationAgent(
+                model_name=config["name"],
+                base_url=config.get("base_url", "https://api.openai.com/v1"),
+                api_key_env=config.get("api_key_env", "OPENAI_API_KEY"),
+                instruction_role=config.get("instruction_role", "developer"),
+                reasoning_effort=config.get("reasoning_effort"),
+                temperature=config.get("temperature"),
+            )
+        if backend != "local":
+            raise ValueError(f"Unknown generation backend: {backend}")
+        return cls(
+            model_name=config["name"],
+            device=config.get("device", "auto"),
+            load_in_4bit=config.get("quantization", "int4") in {"int4", "nf4"},
+            adapter_path=config.get("adapter_path"),
+        )
+
     def __init__(self, model_name: str = "AliMaatouk/Llama-3.2-3B-Tele-it",
                  device: str = None, load_in_4bit: bool = True,
                  adapter_path: str = None):
@@ -152,6 +175,9 @@ class GenerationAgent:
         passages = self._build_context(chunks, max_chunks=3, char_budget=400, query=question)
         user = (f"Retrieved excerpts:\n{passages}\n\nOriginal question: {question}\n\n"
                 "Search keywords for the unanswered part (or null):")
+        return self._complete_follow_up(system, user)
+
+    def _complete_follow_up(self, system: str, user: str) -> str:
         return self.complete(system, user, max_new_tokens=40,
                              assistant_prefix='"', stop_at='"')
 
@@ -233,20 +259,7 @@ class GenerationAgent:
             system = ("You are a telecom expert answering a multiple-choice question. "
                       "Reply with ONLY the option number of the best answer.")
 
-        prompt = build_prompt(system, user_msg + "\n\nAnswer (number only):")
-        enc = self.tokenizer(prompt, return_tensors="pt",
-                             add_special_tokens=False).to(self.model.device)
-        input_len = enc["input_ids"].shape[1]
-        gen_inputs = dict(enc)
-
-        with torch.no_grad():
-            outputs = self.model.generate(
-                **gen_inputs, max_new_tokens=8, do_sample=False,
-                temperature=None, top_p=None,
-                pad_token_id=self.tokenizer.pad_token_id,
-                eos_token_id=self._eot_ids,
-            )
-        text = self.tokenizer.decode(outputs[0, input_len:], skip_special_tokens=True)
+        text = self.complete(system, user_msg + "\n\nAnswer (number only):", max_new_tokens=8)
 
         import re
         m = re.search(r"\d+", text)

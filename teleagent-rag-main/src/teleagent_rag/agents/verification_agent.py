@@ -1,5 +1,6 @@
 """Claim-level NLI and similarity-based verification."""
 
+from difflib import SequenceMatcher
 import re
 import numpy as np
 from typing import Dict, List
@@ -30,6 +31,7 @@ def _is_refusal(claim: str) -> bool:
 _CITATION = re.compile(r"\[Source\s*(\d+)\]", re.IGNORECASE)
 _NLI_LABELS = {"entailment": "supported", "contradiction": "contradicted",
                "neutral": "neutral"}
+_NLI_PREMISE_LIMIT = 1600
 
 
 def _split_sentences(text: str) -> List[str]:
@@ -59,6 +61,26 @@ def _cited_claims(answer):
 
 def _sigmoid(x: np.ndarray) -> np.ndarray:
     return 1.0 / (1.0 + np.exp(-np.clip(x, -80, 80)))
+
+
+def _shared_passage(supporting, contradicting):
+    """Find substantially overlapping excerpts of the same source section."""
+    scope = (supporting.get("doc"), supporting.get("section_id"))
+    if not all(scope) or scope != (contradicting.get("doc"), contradicting.get("section_id")):
+        return None
+
+    support_words = supporting["text"][:_NLI_PREMISE_LIMIT].split()
+    conflict_words = contradicting["text"][:_NLI_PREMISE_LIMIT].split()
+    overlap = SequenceMatcher(None, support_words, conflict_words, autojunk=False).find_longest_match()
+    # Short boilerplate or a shared phrase is insufficient to treat excerpts
+    # as two windows onto the same evidence.
+    if overlap.size < 24 or overlap.size < 0.75 * min(len(support_words), len(conflict_words)):
+        return None
+
+    start, end = overlap.b, overlap.b + overlap.size
+    shared = " ".join(conflict_words[start:end])
+    outside = [" ".join(words) for words in (conflict_words[:start], conflict_words[end:]) if words]
+    return shared, outside
 
 
 class VerificationAgent:
@@ -139,20 +161,17 @@ class VerificationAgent:
         if pairs:
             inputs = []
             for index, sources in pairs:
-                limit = 800 if len(sources) == 2 else 1600
+                limit = _NLI_PREMISE_LIMIT // len(sources)
                 premise = "\n\n".join(chunk["text"][:limit] for _, chunk in sources)
                 inputs.append((premise, claims[index][0]))
-            predictions = self.nli.predict(inputs, batch_size=4, show_progress_bar=False,
-                                           apply_softmax=True)
-            for (index, sources), probabilities in zip(pairs, predictions):
-                label = int(np.argmax(probabilities))
-                confidence = float(probabilities[label])
-                verdict = self.nli_labels[label] if confidence >= self.nli_confidence else "neutral"
+            for (index, sources), (verdict, confidence) in zip(pairs, self._nli_verdicts(inputs)):
                 checks[index].append({
                     "status": verdict,
                     "confidence": round(confidence, 4),
                     "sources": [self._source(number, chunk) for number, chunk in sources],
                 })
+
+        self._review_overlapping_conflicts(claims, checks, dict(evidence), self.pair_budget - len(pairs))
 
         details = []
         for (claim, _), claim_checks in zip(claims, checks):
@@ -173,6 +192,47 @@ class VerificationAgent:
         supported = [detail["status"] == "supported" for detail in details]
         return self._result(sum(supported) / len(claims), threshold, answer,
                             [text for text, _ in claims], per_claim=supported, details=details)
+
+    def _nli_verdicts(self, inputs):
+        predictions = self.nli.predict(inputs, batch_size=4, show_progress_bar=False,
+                                       apply_softmax=True)
+        for probabilities in predictions:
+            label = int(np.argmax(probabilities))
+            confidence = float(probabilities[label])
+            verdict = self.nli_labels[label] if confidence >= self.nli_confidence else "neutral"
+            yield verdict, confidence
+
+    def _review_overlapping_conflicts(self, claims, checks, evidence, remaining_pairs):
+        for (claim, _), claim_checks in zip(claims, checks):
+            if not remaining_pairs:
+                return
+            # Reconsider single-passage votes only. Keep joint evidence and
+            # contradictions across different sources on the existing path.
+            singles = {check["status"]: check for check in claim_checks if len(check["sources"]) == 1}
+            if not {"supported", "contradicted"} <= singles.keys():
+                continue
+            supporting = singles["supported"]["sources"][0]["number"]
+            conflict = singles["contradicted"]
+            contradicting = conflict["sources"][0]["number"]
+            overlap = _shared_passage(evidence[supporting], evidence[contradicting])
+            if overlap is None:
+                continue
+            shared, outside = overlap
+            inputs = [(text, claim) for text in (shared, *outside)]
+            if len(inputs) > remaining_pairs:
+                continue
+            remaining_pairs -= len(inputs)
+            (verdict, confidence), *outside_verdicts = self._nli_verdicts(inputs)
+            if verdict != "supported" or any(status == "contradicted" for status, _ in outside_verdicts):
+                continue
+            conflict["overlap_recheck"] = {
+                "original_status": conflict["status"],
+                "original_confidence": conflict["confidence"],
+                "supporting_source": supporting,
+                "shared_text": shared,
+                "outside_statuses": [status for status, _ in outside_verdicts],
+            }
+            conflict.update(status=verdict, confidence=round(confidence, 4))
 
     def _select_evidence(self, claims, evidence):
         if not evidence:

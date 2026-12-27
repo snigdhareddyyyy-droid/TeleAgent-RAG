@@ -1,15 +1,9 @@
 # TeleAgent-RAG
 ### Resource-efficient agentic RAG for telecom network intelligence
 
-A retrieval-augmented generation system for 5G Radio Access Network (RAN) question answering, troubleshooting and KPI-driven root cause analysis. It combines hybrid search, neural reranking, LangGraph orchestration and bounded verification. The research prototype uses local inference by default and supports hosted answer generation.
+An individual project maintained by [Snigdha](https://github.com/snigdhareddyyyy-droid). TeleAgent-RAG answers 5G radio access network questions with 3GPP citations and helps investigate alarms and KPI anomalies. It runs locally and supports hosted generation for measured comparisons.
 
-## Problem statement
-
-**RAG-based Future-Ready Telecom RAN Assistant** (Samsung ennovateX AX Hackathon 2026, PS10).
-
-Telecom engineers must interpret lengthy, interconnected 3GPP specifications, diagnose alarms and correlate network performance indicators. General-purpose LLMs can confuse protocol identifiers, invent parameter values or lack traceable evidence. The objective is a local assistant that retrieves relevant standards, answers technical questions with sources, and proposes diagnostic steps. The default configuration runs the full workflow locally.
-
-The implementation supports technical knowledge lookup, configuration guidance, troubleshooting and anomaly analysis.
+My work on this project includes the controlled retrieval and adapter studies, per-answer citation grading, the NLI fix for overlapping evidence, and the OpenAI and OpenRouter generation backend.
 
 ## System architecture
 
@@ -64,7 +58,7 @@ The five specialized agents are software components coordinated by the same grap
 
 The offline pipeline extracts and chunks 12 Release 17 specifications, embeds 24,892 passages and builds a FAISS index with associated metadata. BM25 complements vector similarity for exact terminology. RRF combines the candidate rankings; the cross-encoder jointly processes each shortlisted query/passage pair.
 
-The local generation model uses 4-bit NF4 on CUDA or FP16 on Apple MPS and loads a roughly 9M-trainable-parameter LoRA adapter trained on closed-book TeleQnA MCQs. An earlier RAG-aware fine-tuning experiment reportedly degraded closed-book ability, so the closed-book adapter was restored. The runtime supplies retrieved passages in the prompt; it does not update model weights.
+The local generation model uses 4-bit NF4 on CUDA or FP16 on Apple MPS and loads a roughly 9M-trainable-parameter LoRA adapter trained on closed-book TeleQnA MCQs. The runtime supplies retrieved passages in the prompt.
 
 ### Models and datasets
 
@@ -76,7 +70,7 @@ The local generation model uses 4-bit NF4 on CUDA or FP16 on Apple MPS and loads
 | [TeleQnA](https://github.com/netop-team/TeleQnA) | MCQs for model adaptation and evaluation |
 | [3GPP / ETSI](https://www.etsi.org/standards) | Release 17 knowledge base |
 | [SpotLight](https://github.com/netsys-edinburgh/SpotLight) | O-RAN KPI samples |
-| [LoRA adapter](https://huggingface.co/fried333/teleagent-rag-lora-adapter), [router](https://huggingface.co/fried333/teleagent-rag-nn-router), [alarm KB](https://huggingface.co/datasets/fried333/teleagent-rag-alarm-kb) | Original project artifacts |
+| [LoRA adapter](teleagent-rag-main/data/models/lora_adapter/), [query router](teleagent-rag-main/data/models/nn_router.pt), [alarm knowledge base](teleagent-rag-main/data/oran_alarms/alarm_kb.json) | Local inference and diagnostics |
 
 ## Evaluation results
 
@@ -144,13 +138,9 @@ Each [frozen question](teleagent-rag-main/data/evaluation/short_answers.csv) was
 
 The recent short-answer runs used an Apple GPU reranker, CPU embeddings and CPU verification. Local generation used FP16 on MPS, and hosted generation includes API time. These are unblinded assistant grades on a small, answerable cohort. Archived hosted reports omit provider request IDs.
 
-### Archived upstream reference runs
-
-The upstream results provide historical context. The synthetic retrieval test reported 85% Hit@5 and 0.771 MRR on 60 questions, a separate cohort from the seven-variant study. The upstream free-output 58-MCQ comparison scored 39/58 with RAG and 40/58 closed-book. Its short-answer pilot scored 12/25 correct and 1/25 correct with citation support. Short-answer latency was 27.63 s p50 and 43.19 s p95 on the reported RTX 4050 laptop. [Synthetic retrieval](teleagent-rag-main/data/results/retrieval_benchmark.json) · [MCQ pilot](teleagent-rag-main/data/results/pilot/paired.json) · [Short-answer pilot](teleagent-rag-main/data/results/pilot/short_answers.json)
-
 ## Getting started
 
-The application is in `teleagent-rag-main/`. Original setup recommends Python 3.10+, 16 GB RAM, an NVIDIA CUDA GPU with at least 6 GB VRAM and approximately 15 GB disk space for models and index. Initial model downloads require internet access.
+Clone the repository, then run the remaining commands from the `teleagent-rag-main/` application directory. The prebuilt FAISS index, LoRA adapter, router, and alarm knowledge base are included. Local inference downloads the base model weights on first use.
 
 ```bash
 git clone https://github.com/snigdhareddyyyy-droid/TeleAgent-RAG.git
@@ -159,31 +149,40 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 pip install -e .
-python -m src.teleagent_rag.model_loader
-python -m src.teleagent_rag.cli --query "What is RRC Reconfiguration?"
+python -m teleagent_rag.model_loader --model 3B --max-new-tokens 32
+python -m teleagent_rag.cli --query "What is RRC Reconfiguration?"
 ```
 
-On Windows, use the appropriate virtual environment activation script.
+The [default configuration](teleagent-rag-main/configs/default.yaml) selects CUDA, Apple MPS, or CPU for local generation. CUDA uses NF4, Apple MPS uses FP16, and CPU uses FP32. For local Apple Silicon benchmarks, set `OMP_NUM_THREADS=1` and `MKL_NUM_THREADS=1` before starting Python. Use `models.reranker.device: mps` for the Apple GPU reranker, or select `cpu` for CPU inference.
 
 ```bash
-# Alarm diagnosis
-python -m src.teleagent_rag.cli --anomaly "Handover failure rate exceeds 5%, T304 timer expiring"
-
-# KPI analysis
-python -m src.teleagent_rag.cli --kpi data/oran_alarms/spotlight_sample/radio.csv
-
-# Gradio interface (localhost:7860)
-python -m src.teleagent_rag.cli --ui
-
-# Reproduce evaluation
-python -m src.teleagent_rag.evaluation.paired both
-python -m src.teleagent_rag.evaluation.retrieval_benchmark --n 60
-
-# Docker alternative (NVIDIA Container Toolkit required)
-docker compose up
+python -m teleagent_rag.cli --anomaly "Handover failure rate exceeds 5%, T304 timer expiring"
+python -m teleagent_rag.cli --kpi data/oran_alarms/spotlight_sample/radio.csv
+python -m teleagent_rag.cli --ui
 ```
 
-Start with the [default local configuration](teleagent-rag-main/configs/default.yaml). See [Apple Silicon setup](teleagent-rag-main/README.md#local-inference-on-apple-silicon) or [hosted generation and benchmark commands](teleagent-rag-main/README.md#hosted-answer-generation).
+The Gradio UI runs at `http://localhost:7860`. For CUDA Docker setup, run `docker compose up` with the NVIDIA Container Toolkit installed.
+
+### Hosted generation
+
+Use the [OpenRouter](teleagent-rag-main/configs/openrouter-luna.yaml) or [OpenAI](teleagent-rag-main/configs/openai-luna.yaml) GPT-6 Luna configuration. Set the matching `OPENROUTER_API_KEY` or `OPENAI_API_KEY` in the launch environment. The provider receives the question and selected evidence. Retrieval and verification run locally. The example configurations use MPS for reranking. On other hardware, set `models.reranker.device` to an available backend.
+
+```bash
+python -m teleagent_rag.cli --config configs/openrouter-luna.yaml \
+  --query "How many OFDM symbols does an NR SS/PBCH block occupy?"
+```
+
+### Reproduce the studies
+
+```bash
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m teleagent_rag.evaluation.retrieval_ablation \
+  --out data/results/local/retrieval_ablation.json
+
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m teleagent_rag.evaluation.paired short_answers \
+  --threads 1 --config configs/openrouter-luna.yaml --out data/results/local/luna-similarity
+```
+
+See the [evaluation protocol](teleagent-rag-main/docs/evaluation.md) for the adapter study, verifier benchmark, frozen inputs, and grading commands. [Architecture](teleagent-rag-main/docs/architecture.md) · [Fine-tuning](teleagent-rag-main/docs/finetuning.md)
 
 ## Repository structure
 
@@ -195,7 +194,8 @@ Start with the [default local configuration](teleagent-rag-main/configs/default.
 | [router/](teleagent-rag-main/src/teleagent_rag/router/) | Neural category routing |
 | [training/](teleagent-rag-main/training/) | LoRA and RAG-aware fine-tuning experiments |
 | [evaluation/](teleagent-rag-main/src/teleagent_rag/evaluation/) | Retrieval, paired MCQ and short-answer benchmarks |
-| [Original project README](teleagent-rag-main/README.md) | Detailed setup, submission details, artifacts and references |
+| [Experiment reports](teleagent-rag-main/data/results/experiments/) | Per-question results, independent grades, and frozen evidence |
 
-## Acknowledgements and license
-Code license: [Apache 2.0](teleagent-rag-main/LICENSE). External models, specifications and datasets retain their respective terms.
+## License
+
+TeleAgent-RAG is available under the [Apache 2.0 license](teleagent-rag-main/LICENSE).

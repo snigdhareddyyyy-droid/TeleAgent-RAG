@@ -1,0 +1,28 @@
+TeleAgent-RAG
+
+The original TeleAgent-RAG implementation is copyright 2026 TReNT Team.
+Original contributors: Revanth Reddy N and Tharun Kumar T.
+Upstream source: https://github.com/reva09718/teleagent-rag
+
+The current distribution includes modifications maintained by Snigdha,
+including controlled evaluation suites, evidence-window and verifier updates,
+Apple Silicon inference support, and hosted answer generation.
+
+Upstream acknowledgements
+- Telco-RAG architecture inspiration, IEEE Globecom 2024
+  https://github.com/netop-team/Telco-RAG
+- Tele-LLMs model family
+  https://github.com/Ali-maatouk/Tele-LLMs
+- SpotLight O-RAN KPI dataset, MobiCom 2024
+  https://github.com/netsys-edinburgh/SpotLight
+
+Reused artifacts
+- TeleQnA LoRA adapter
+  https://huggingface.co/fried333/teleagent-rag-lora-adapter
+- Neural query router
+  https://huggingface.co/fried333/teleagent-rag-nn-router
+- O-RAN alarm knowledge base
+  https://huggingface.co/datasets/fried333/teleagent-rag-alarm-kb
+
+See LICENSE for the code license. Third-party models and datasets retain
+their respective license terms.

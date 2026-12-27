@@ -7,7 +7,7 @@ My work on this project includes the controlled retrieval and adapter studies, p
 
 ## 3-minute demo
 
-[Watch the narrated TeleAgent-RAG demo (MP4)](teleagent-rag-main/docs/assets/teleagent-rag-architecture-demo-3min.mp4)
+[Download the narrated TeleAgent-RAG demo (MP4, 5.1 MB)](https://raw.githubusercontent.com/snigdhareddyyyy-droid/TeleAgent-RAG/main/teleagent-rag-main/docs/assets/teleagent-rag-architecture-demo-3min.mp4)
 
 The walkthrough covers 3GPP document indexing, hybrid retrieval and reranking, and the LangGraph generation and verification flow. It follows one live Q&A answer to its citation, shows how Luna handles conflicting handover logs, and closes with the saved validation results. The video includes English captions and chapter markers.
 

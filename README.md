@@ -5,6 +5,12 @@ TeleAgent-RAG answers 5G radio access network questions with 3GPP citations and 
 
 My work on this project includes the controlled retrieval and adapter studies, per-answer citation grading, the NLI fix for overlapping evidence, and the OpenAI and OpenRouter generation backend.
 
+## Live demo
+
+[Open the live TeleAgent-RAG demo on Hugging Face Spaces](https://snigdhareddy-teleagent-rag.hf.space/)
+
+Ask a 5G question and inspect the 3GPP citations, or step through four handover replays and ask GPT-6 Luna to diagnose the logs visible at the selected minute. The demo is public and requires no sign-in.
+
 ## 3-minute demo
 
 https://github.com/user-attachments/assets/a5331e2b-995e-4401-917d-21161e00dae7

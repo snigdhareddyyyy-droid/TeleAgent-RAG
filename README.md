@@ -5,6 +5,12 @@ TeleAgent-RAG answers 5G radio access network questions with 3GPP citations and 
 
 My work on this project includes the controlled retrieval and adapter studies, per-answer citation grading, the NLI fix for overlapping evidence, and the OpenAI and OpenRouter generation backend.
 
+## 3-minute demo
+
+[Watch the narrated TeleAgent-RAG demo (MP4)](teleagent-rag-main/docs/assets/teleagent-rag-architecture-demo-3min.mp4)
+
+The walkthrough covers 3GPP document indexing, hybrid retrieval and reranking, and the LangGraph generation and verification flow. It follows one live Q&A answer to its citation, shows how Luna handles conflicting handover logs, and closes with the saved validation results. The video includes English captions and chapter markers.
+
 ## System architecture
 
 ```mermaid

@@ -1,7 +1,7 @@
 # TeleAgent-RAG
 ### Resource-efficient agentic RAG for telecom network intelligence
 
-An individual project maintained by [Snigdha](https://github.com/snigdhareddyyyy-droid). TeleAgent-RAG answers 5G radio access network questions with 3GPP citations and helps investigate alarms and KPI anomalies. It runs locally and supports hosted generation for measured comparisons.
+TeleAgent-RAG answers 5G radio access network questions with 3GPP citations and helps investigate alarms and KPI anomalies. It runs locally and supports hosted generation for measured comparisons.
 
 My work on this project includes the controlled retrieval and adapter studies, per-answer citation grading, the NLI fix for overlapping evidence, and the OpenAI and OpenRouter generation backend.
 

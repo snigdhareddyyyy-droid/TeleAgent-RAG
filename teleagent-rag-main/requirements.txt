@@ -29,7 +29,7 @@ pdfplumber>=0.10.0,<0.11.10  # Compatible with Gradio 5's Pillow requirement
 pyzipper>=0.3.0
 
 # UI
-gradio>=4.30.0,<6
+gradio>=5.50.0,<6            # Compatible with the current FastAPI stack
 
 # API
 fastapi>=0.111.0

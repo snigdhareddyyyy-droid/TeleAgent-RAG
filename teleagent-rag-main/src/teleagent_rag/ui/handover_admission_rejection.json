@@ -1,0 +1,48 @@
+{
+  "timeline": [
+    {"time_utc": "10:00", "attempts": 51, "completed": 50},
+    {"time_utc": "10:01", "attempts": 49, "completed": 48},
+    {"time_utc": "10:02", "attempts": 52, "completed": 51},
+    {"time_utc": "10:03", "attempts": 54, "completed": 50},
+    {"time_utc": "10:04", "attempts": 52, "completed": 42},
+    {"time_utc": "10:05", "attempts": 55, "completed": 41},
+    {"time_utc": "10:06", "attempts": 52, "completed": 44},
+    {"time_utc": "10:07", "attempts": 51, "completed": 49}
+  ],
+  "trace": {
+    "attempt_id": "HO-028",
+    "events": [
+      {
+        "time_utc": "10:04:59.780",
+        "source": "Cell A · XnAP",
+        "event": "handover_request",
+        "message": "Sent Handover Request to Cell B."
+      },
+      {
+        "time_utc": "10:05:00.020",
+        "source": "Cell B · Admission",
+        "event": "admission_rejected",
+        "message": "Rejected admission. Insufficient radio resources for this attempt."
+      },
+      {
+        "time_utc": "10:05:00.045",
+        "source": "Cell B · XnAP",
+        "event": "handover_preparation_failure",
+        "cause": "no-radio-resources-available-in-target-cell",
+        "message": "Returned Handover Preparation Failure. Cause: No Radio Resources Available in Target Cell."
+      },
+      {
+        "time_utc": "10:05:00.055",
+        "source": "Cell A · RRC",
+        "event": "preparation_closed",
+        "message": "Closed preparation before sending a handover command."
+      },
+      {
+        "time_utc": "10:05:00.120",
+        "source": "UE · RRC",
+        "event": "connected_to_source",
+        "message": "Still RRC_CONNECTED on Cell A."
+      }
+    ]
+  }
+}

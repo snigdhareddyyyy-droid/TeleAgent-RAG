@@ -22,6 +22,8 @@ def main():
     parser.add_argument("--baseline", action="store_true",
                         help="MCQ: also run closed-book (no-RAG) baseline")
     parser.add_argument("--ui", action="store_true", help="Launch Gradio UI")
+    parser.add_argument("--incident-replay", action="store_true",
+                        help="Replay a synthetic handover failure in Gradio")
 
     args = parser.parse_args()
 
@@ -61,6 +63,9 @@ def main():
     elif args.ui:
         from .ui.app import launch_ui
         launch_ui(args.config)
+    elif args.incident_replay:
+        from .ui.incident_replay import launch_incident_replay
+        launch_incident_replay(args.config)
     elif args.query:
         from .orchestrator import run_query
         result = run_query(args.query, args.config)

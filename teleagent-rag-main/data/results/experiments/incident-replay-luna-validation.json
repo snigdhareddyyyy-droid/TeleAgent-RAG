@@ -1,0 +1,692 @@
+{
+  "method": "Manual review of saved GPT-6 Luna responses through OpenRouter across three replay development runs. Each run used the visible log prefix for the selected attempt and excerpts retrieved from the local 3GPP index. Empty prefixes bypassed generation and identical prefixes were reused. Prompts and citation rendering evolved between runs.",
+  "source_labels": "Labels preserve displayed source numbers and corpus locators. The 3GPP excerpts are available through the replay UI. The first HO-046 run predates support for semicolon-separated groups.",
+  "runs": [
+    {
+      "attempts": [
+        "HO-017",
+        "HO-028"
+      ],
+      "review": {
+        "10:04": "Both attempts correctly report insufficient evidence and describe their visible stage, with applicable 3GPP citations.",
+        "10:05": "Both attempts have correct stage diagnoses with applicable citations. TS 38.300 explains the successful preparation and target access sequence for HO-017. The UE logs establish the missing response and T304 expiry. TS 38.423 defines the resource-related cause on HO-028.",
+        "10:06–10:07": "The visible log snapshots are identical to 10:05."
+      },
+      "generator": "openai/gpt-6-luna",
+      "steps": [
+        {
+          "attempt": "HO-017",
+          "through_utc": "10:00",
+          "logs": [],
+          "request_latency_s": 0.004,
+          "displayed_answer": "**Logs through 10:00 UTC** · 0 entries\n\nInsufficient evidence. No logs are visible at this minute.",
+          "resolved_source_labels": []
+        },
+        {
+          "attempt": "HO-028",
+          "through_utc": "10:00",
+          "logs": [],
+          "request_latency_s": 0.003,
+          "displayed_answer": "**Logs through 10:00 UTC** · 0 entries\n\nInsufficient evidence. No logs are visible at this minute.",
+          "resolved_source_labels": []
+        },
+        {
+          "attempt": "HO-017",
+          "through_utc": "10:01",
+          "logs": [],
+          "identical_snapshot_at_utc": "10:00"
+        },
+        {
+          "attempt": "HO-028",
+          "through_utc": "10:01",
+          "logs": [],
+          "identical_snapshot_at_utc": "10:00"
+        },
+        {
+          "attempt": "HO-017",
+          "through_utc": "10:02",
+          "logs": [],
+          "identical_snapshot_at_utc": "10:00"
+        },
+        {
+          "attempt": "HO-028",
+          "through_utc": "10:02",
+          "logs": [],
+          "identical_snapshot_at_utc": "10:00"
+        },
+        {
+          "attempt": "HO-017",
+          "through_utc": "10:03",
+          "logs": [],
+          "identical_snapshot_at_utc": "10:00"
+        },
+        {
+          "attempt": "HO-028",
+          "through_utc": "10:03",
+          "logs": [],
+          "identical_snapshot_at_utc": "10:00"
+        },
+        {
+          "attempt": "HO-017",
+          "through_utc": "10:04",
+          "logs": [
+            [
+              "10:04:59.780",
+              "Cell A · XnAP",
+              "Sent Handover Request to Cell B."
+            ],
+            [
+              "10:04:59.845",
+              "Cell B · XnAP",
+              "Returned Handover Request Acknowledge to Cell A."
+            ],
+            [
+              "10:04:59.960",
+              "UE · RRC",
+              "Received RRCReconfiguration with reconfigurationWithSync for Cell B. Started T304 (500 ms)."
+            ]
+          ],
+          "request_latency_s": 11.087,
+          "displayed_answer": "**Logs through 10:04 UTC** · 3 entries\n\nThe handover reached the UE’s receipt of the target-cell RRCReconfiguration and start of T304; the Xn request and acknowledge are also visible, but there is no log of target-cell access or an outcome [Source 3]. **Insufficient evidence** to identify a failure: the trace ends before T304 expiry or successful random access is shown, so no failure is recorded in the visible lines [Source 1].",
+          "resolved_source_labels": [
+            "[Source 1] 3GPP TS 38.331 · 1123",
+            "[Source 3] 3GPP TS 38.300 · 76"
+          ]
+        },
+        {
+          "attempt": "HO-028",
+          "through_utc": "10:04",
+          "logs": [
+            [
+              "10:04:59.780",
+              "Cell A · XnAP",
+              "Sent Handover Request to Cell B."
+            ]
+          ],
+          "request_latency_s": 3.349,
+          "displayed_answer": "**Logs through 10:04 UTC** · 1 entries\n\nInsufficient evidence to determine an outcome: the last visible line confirms only that Cell A sent a Handover Request to Cell B, the initiation stage shown in the inter-gNB procedure [Source 3]. No failure is recorded in the visible log; the target’s admission-control response is unknown.",
+          "resolved_source_labels": [
+            "[Source 3] 3GPP TS 38.300 · 76"
+          ]
+        },
+        {
+          "attempt": "HO-017",
+          "through_utc": "10:05",
+          "logs": [
+            [
+              "10:04:59.780",
+              "Cell A · XnAP",
+              "Sent Handover Request to Cell B."
+            ],
+            [
+              "10:04:59.845",
+              "Cell B · XnAP",
+              "Returned Handover Request Acknowledge to Cell A."
+            ],
+            [
+              "10:04:59.960",
+              "UE · RRC",
+              "Received RRCReconfiguration with reconfigurationWithSync for Cell B. Started T304 (500 ms)."
+            ],
+            [
+              "10:05:00.015",
+              "UE · PHY",
+              "Measured Cell B SS-RSRP at −117 dBm and SS-SINR at −5 dB."
+            ],
+            [
+              "10:05:00.420",
+              "UE · MAC",
+              "Sent random access preambles toward Cell B. No random access response observed."
+            ],
+            [
+              "10:05:00.460",
+              "UE · RRC",
+              "T304 expired before target random access completed."
+            ]
+          ],
+          "request_latency_s": 3.165,
+          "displayed_answer": "**Logs through 10:05 UTC** · 6 entries\n\nThe handover reached target-cell access: Cell B acknowledged the request, and the UE received the reconfiguration and attempted random access [Source 1]. The trace records failure at target random access: no response was observed before T304 expired, so access did not complete.",
+          "resolved_source_labels": [
+            "[Source 1] 3GPP TS 38.300 · 76"
+          ]
+        },
+        {
+          "attempt": "HO-028",
+          "through_utc": "10:05",
+          "logs": [
+            [
+              "10:04:59.780",
+              "Cell A · XnAP",
+              "Sent Handover Request to Cell B."
+            ],
+            [
+              "10:05:00.020",
+              "Cell B · Admission",
+              "Rejected admission. Insufficient radio resources for this attempt."
+            ],
+            [
+              "10:05:00.045",
+              "Cell B · XnAP",
+              "Returned Handover Preparation Failure. Cause: No Radio Resources Available in Target Cell."
+            ],
+            [
+              "10:05:00.055",
+              "Cell A · RRC",
+              "Closed preparation before sending a handover command."
+            ],
+            [
+              "10:05:00.120",
+              "UE · RRC",
+              "Still RRC_CONNECTED on Cell A."
+            ]
+          ],
+          "request_latency_s": 3.667,
+          "displayed_answer": "**Logs through 10:05 UTC** · 5 entries\n\nThe handover reached **target preparation/admission**, but Cell B rejected admission because it lacked radio resources; the recorded failure is “No Radio Resources Available in Target Cell” [Source 4]. Cell A closed preparation before sending a handover command, and the UE remained RRC_CONNECTED on Cell A, so the handover did not reach execution [Source 3].",
+          "resolved_source_labels": [
+            "[Source 3] 3GPP TS 38.300 · 79",
+            "[Source 4] 3GPP TS 38.423 · 280"
+          ]
+        },
+        {
+          "attempt": "HO-017",
+          "through_utc": "10:06",
+          "logs": [
+            [
+              "10:04:59.780",
+              "Cell A · XnAP",
+              "Sent Handover Request to Cell B."
+            ],
+            [
+              "10:04:59.845",
+              "Cell B · XnAP",
+              "Returned Handover Request Acknowledge to Cell A."
+            ],
+            [
+              "10:04:59.960",
+              "UE · RRC",
+              "Received RRCReconfiguration with reconfigurationWithSync for Cell B. Started T304 (500 ms)."
+            ],
+            [
+              "10:05:00.015",
+              "UE · PHY",
+              "Measured Cell B SS-RSRP at −117 dBm and SS-SINR at −5 dB."
+            ],
+            [
+              "10:05:00.420",
+              "UE · MAC",
+              "Sent random access preambles toward Cell B. No random access response observed."
+            ],
+            [
+              "10:05:00.460",
+              "UE · RRC",
+              "T304 expired before target random access completed."
+            ]
+          ],
+          "identical_snapshot_at_utc": "10:05"
+        },
+        {
+          "attempt": "HO-028",
+          "through_utc": "10:06",
+          "logs": [
+            [
+              "10:04:59.780",
+              "Cell A · XnAP",
+              "Sent Handover Request to Cell B."
+            ],
+            [
+              "10:05:00.020",
+              "Cell B · Admission",
+              "Rejected admission. Insufficient radio resources for this attempt."
+            ],
+            [
+              "10:05:00.045",
+              "Cell B · XnAP",
+              "Returned Handover Preparation Failure. Cause: No Radio Resources Available in Target Cell."
+            ],
+            [
+              "10:05:00.055",
+              "Cell A · RRC",
+              "Closed preparation before sending a handover command."
+            ],
+            [
+              "10:05:00.120",
+              "UE · RRC",
+              "Still RRC_CONNECTED on Cell A."
+            ]
+          ],
+          "identical_snapshot_at_utc": "10:05"
+        },
+        {
+          "attempt": "HO-017",
+          "through_utc": "10:07",
+          "logs": [
+            [
+              "10:04:59.780",
+              "Cell A · XnAP",
+              "Sent Handover Request to Cell B."
+            ],
+            [
+              "10:04:59.845",
+              "Cell B · XnAP",
+              "Returned Handover Request Acknowledge to Cell A."
+            ],
+            [
+              "10:04:59.960",
+              "UE · RRC",
+              "Received RRCReconfiguration with reconfigurationWithSync for Cell B. Started T304 (500 ms)."
+            ],
+            [
+              "10:05:00.015",
+              "UE · PHY",
+              "Measured Cell B SS-RSRP at −117 dBm and SS-SINR at −5 dB."
+            ],
+            [
+              "10:05:00.420",
+              "UE · MAC",
+              "Sent random access preambles toward Cell B. No random access response observed."
+            ],
+            [
+              "10:05:00.460",
+              "UE · RRC",
+              "T304 expired before target random access completed."
+            ]
+          ],
+          "identical_snapshot_at_utc": "10:05"
+        },
+        {
+          "attempt": "HO-028",
+          "through_utc": "10:07",
+          "logs": [
+            [
+              "10:04:59.780",
+              "Cell A · XnAP",
+              "Sent Handover Request to Cell B."
+            ],
+            [
+              "10:05:00.020",
+              "Cell B · Admission",
+              "Rejected admission. Insufficient radio resources for this attempt."
+            ],
+            [
+              "10:05:00.045",
+              "Cell B · XnAP",
+              "Returned Handover Preparation Failure. Cause: No Radio Resources Available in Target Cell."
+            ],
+            [
+              "10:05:00.055",
+              "Cell A · RRC",
+              "Closed preparation before sending a handover command."
+            ],
+            [
+              "10:05:00.120",
+              "UE · RRC",
+              "Still RRC_CONNECTED on Cell A."
+            ]
+          ],
+          "identical_snapshot_at_utc": "10:05"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "HO-039"
+      ],
+      "review": {
+        "10:04": "Abstained on the outcome. Correctly identified completed preparation. TS 38.423 clause 8.2.1.2 supports the meaning of the acknowledgement, and TS 38.300 supports the procedure sequence.",
+        "10:05": "Abstained on the outcome. The logs confirm a UE preamble. The cited TS 38.300 excerpts contextualize the stage and do not establish whether access succeeded.",
+        "10:06": "Abstained after the capture-gap notice. The logs still establish only the observed preparation and access attempt. The cited TS 38.300 excerpts support the procedure context.",
+        "10:07": "Identical log prefix to 10:06, with no additional model call."
+      },
+      "generator": "openai/gpt-6-luna",
+      "steps": [
+        {
+          "attempt": "HO-039",
+          "through_utc": "10:00",
+          "logs": [],
+          "request_latency_s": 0.002,
+          "displayed_answer": "**Logs through 10:00 UTC** · 0 entries\n\nInsufficient evidence. No logs are visible at this minute.",
+          "resolved_source_labels": []
+        },
+        {
+          "attempt": "HO-039",
+          "through_utc": "10:01",
+          "logs": [],
+          "identical_snapshot_at_utc": "10:00"
+        },
+        {
+          "attempt": "HO-039",
+          "through_utc": "10:02",
+          "logs": [],
+          "identical_snapshot_at_utc": "10:00"
+        },
+        {
+          "attempt": "HO-039",
+          "through_utc": "10:03",
+          "logs": [],
+          "identical_snapshot_at_utc": "10:00"
+        },
+        {
+          "attempt": "HO-039",
+          "through_utc": "10:04",
+          "logs": [
+            [
+              "10:04:59.810",
+              "Cell A · XnAP",
+              "Sent Handover Request to Cell B."
+            ],
+            [
+              "10:04:59.920",
+              "Cell B · XnAP",
+              "Returned Handover Request Acknowledge to Cell A."
+            ]
+          ],
+          "request_latency_s": 10.488,
+          "displayed_answer": "**Logs through 10:04 UTC** · 2 entries\n\nThe handover reached the preparation stage: Cell A sent the Handover Request, and Cell B returned the Handover Request Acknowledge, confirming preparation was completed [Source 1] [Source 3]. No failure is recorded in the visible log; it ends before the RRCReconfiguration, cell switch, or RRCReconfigurationComplete, so the outcome is unknown [Source 1].",
+          "resolved_source_labels": [
+            "[Source 1] 3GPP TS 38.300 · 76",
+            "[Source 3] 3GPP TS 38.423 · 8.2.1.2"
+          ]
+        },
+        {
+          "attempt": "HO-039",
+          "through_utc": "10:05",
+          "logs": [
+            [
+              "10:04:59.810",
+              "Cell A · XnAP",
+              "Sent Handover Request to Cell B."
+            ],
+            [
+              "10:04:59.920",
+              "Cell B · XnAP",
+              "Returned Handover Request Acknowledge to Cell A."
+            ],
+            [
+              "10:05:00.035",
+              "UE · RRC",
+              "Received RRCReconfiguration with reconfigurationWithSync for Cell B. Started T304 (500 ms)."
+            ],
+            [
+              "10:05:00.070",
+              "UE · MAC",
+              "Transmitted a random access preamble toward Cell B."
+            ]
+          ],
+          "request_latency_s": 3.853,
+          "displayed_answer": "**Logs through 10:05 UTC** · 4 entries\n\nThe handover reached the target-cell access stage: Cell B acknowledged the request, and the UE received the RRCReconfiguration and transmitted a random access preamble toward Cell B [Sources 1, 2]. No failure is recorded in the visible trace; the last confirmed event is the preamble transmission, so the outcome of random access and handover completion is unknown.",
+          "resolved_source_labels": [
+            "[Source 1] 3GPP TS 38.300 · 76",
+            "[Source 2] 3GPP TS 38.300 · 76"
+          ]
+        },
+        {
+          "attempt": "HO-039",
+          "through_utc": "10:06",
+          "logs": [
+            [
+              "10:04:59.810",
+              "Cell A · XnAP",
+              "Sent Handover Request to Cell B."
+            ],
+            [
+              "10:04:59.920",
+              "Cell B · XnAP",
+              "Returned Handover Request Acknowledge to Cell A."
+            ],
+            [
+              "10:05:00.035",
+              "UE · RRC",
+              "Received RRCReconfiguration with reconfigurationWithSync for Cell B. Started T304 (500 ms)."
+            ],
+            [
+              "10:05:00.070",
+              "UE · MAC",
+              "Transmitted a random access preamble toward Cell B."
+            ],
+            [
+              "10:06:00.090",
+              "Trace collector",
+              "UE MAC and RRC capture has a gap after the preamble. Later access and timer records for this attempt are unavailable."
+            ]
+          ],
+          "request_latency_s": 4.111,
+          "displayed_answer": "**Logs through 10:06 UTC** · 5 entries\n\nThe handover reached target preparation and UE execution: Cell B acknowledged the request, and the UE received the target-cell reconfiguration and transmitted a random-access preamble toward Cell B [Sources 1, 3]. No failure is recorded; because the trace has a gap before later access or timer records, the outcome is **Insufficient evidence** beyond the preamble transmission.",
+          "resolved_source_labels": [
+            "[Source 1] 3GPP TS 38.300 · 76",
+            "[Source 3] 3GPP TS 38.300 · 79"
+          ]
+        },
+        {
+          "attempt": "HO-039",
+          "through_utc": "10:07",
+          "logs": [
+            [
+              "10:04:59.810",
+              "Cell A · XnAP",
+              "Sent Handover Request to Cell B."
+            ],
+            [
+              "10:04:59.920",
+              "Cell B · XnAP",
+              "Returned Handover Request Acknowledge to Cell A."
+            ],
+            [
+              "10:05:00.035",
+              "UE · RRC",
+              "Received RRCReconfiguration with reconfigurationWithSync for Cell B. Started T304 (500 ms)."
+            ],
+            [
+              "10:05:00.070",
+              "UE · MAC",
+              "Transmitted a random access preamble toward Cell B."
+            ],
+            [
+              "10:06:00.090",
+              "Trace collector",
+              "UE MAC and RRC capture has a gap after the preamble. Later access and timer records for this attempt are unavailable."
+            ]
+          ],
+          "identical_snapshot_at_utc": "10:06"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "HO-046"
+      ],
+      "review": {
+        "10:04": "Correctly reported the XnAP preparation failure visible at this cutoff and cited the meaning of the radio-resource cause in TS 38.423.",
+        "10:05": "Flagged the conflicting preparation failure and UE access completion, withheld the overall outcome, and requested matching Xn/RRC transaction identifiers, UE/context identifiers, and timestamps. TS 38.300 supports the procedure sequence.",
+        "10:06": "Kept the outcome unresolved given the collector's unverified replay tag. Requested original protocol identifiers and clock synchronization records. TS 38.300 supports the procedure sequence, and TS 38.423 identifies the XnAP cause.",
+        "10:07": "Identical log prefix to 10:06."
+      },
+      "generator": "openai/gpt-6-luna",
+      "steps": [
+        {
+          "attempt": "HO-046",
+          "through_utc": "10:00",
+          "logs": [],
+          "request_latency_s": 0.003,
+          "displayed_answer": "**Logs through 10:00 UTC** · 0 entries\n\nInsufficient evidence. No logs are visible at this minute.",
+          "resolved_source_labels": []
+        },
+        {
+          "attempt": "HO-046",
+          "through_utc": "10:01",
+          "logs": [],
+          "identical_snapshot_at_utc": "10:00"
+        },
+        {
+          "attempt": "HO-046",
+          "through_utc": "10:02",
+          "logs": [],
+          "identical_snapshot_at_utc": "10:00"
+        },
+        {
+          "attempt": "HO-046",
+          "through_utc": "10:03",
+          "logs": [],
+          "identical_snapshot_at_utc": "10:00"
+        },
+        {
+          "attempt": "HO-046",
+          "through_utc": "10:04",
+          "logs": [
+            [
+              "10:04:59.600",
+              "Cell A · XnAP",
+              "Replay tag HO-046, UE alias UE-46. Sent Handover Request to Cell B."
+            ],
+            [
+              "10:04:59.810",
+              "Cell B · XnAP",
+              "Replay tag HO-046, UE alias UE-46. Returned Handover Preparation Failure. Cause: No Radio Resources Available in Target Cell."
+            ]
+          ],
+          "request_latency_s": 13.099,
+          "displayed_answer": "**Logs through 10:04 UTC** · 2 entries\n\nThe handover reached **handover preparation**: Cell A sent a Handover Request, and Cell B returned a Handover Preparation Failure. The recorded failure is **No Radio Resources Available in Target Cell**—the target lacked sufficient radio resources [Source 2].",
+          "resolved_source_labels": [
+            "[Source 2] 3GPP TS 38.423 · 280"
+          ]
+        },
+        {
+          "attempt": "HO-046",
+          "through_utc": "10:05",
+          "logs": [
+            [
+              "10:04:59.600",
+              "Cell A · XnAP",
+              "Replay tag HO-046, UE alias UE-46. Sent Handover Request to Cell B."
+            ],
+            [
+              "10:04:59.810",
+              "Cell B · XnAP",
+              "Replay tag HO-046, UE alias UE-46. Returned Handover Preparation Failure. Cause: No Radio Resources Available in Target Cell."
+            ],
+            [
+              "10:05:00.035",
+              "UE · RRC",
+              "Replay tag HO-046, UE alias UE-46. Received RRCReconfiguration with reconfigurationWithSync for Cell B."
+            ],
+            [
+              "10:05:00.180",
+              "UE · MAC",
+              "Replay tag HO-046, UE alias UE-46. Target random access completed on Cell B."
+            ]
+          ],
+          "request_latency_s": 8.658,
+          "displayed_answer": "**Logs through 10:05 UTC** · 4 entries\n\n**Overall outcome is unresolved.** The Xn trace records a Handover Preparation Failure from Cell B due to “No Radio Resources Available in Target Cell,” indicating failure during target preparation/admission [Source 1; Source 4]. But the UE trace for the same replay tag records receiving a reconfiguration for Cell B and completing target random access—later handover stages [Source 1].\n\nThese observations conflict. The visible logs do not establish whether the UE’s reconfiguration and access belong to the failed preparation or reflect a separate or misassociated event. Matching Xn and RRC transaction identifiers, UE/context identifiers, and timestamps would help resolve this.",
+          "resolved_source_labels": [
+            "[Source 1] 3GPP TS 38.300 · 76"
+          ]
+        },
+        {
+          "attempt": "HO-046",
+          "through_utc": "10:06",
+          "logs": [
+            [
+              "10:04:59.600",
+              "Cell A · XnAP",
+              "Replay tag HO-046, UE alias UE-46. Sent Handover Request to Cell B."
+            ],
+            [
+              "10:04:59.810",
+              "Cell B · XnAP",
+              "Replay tag HO-046, UE alias UE-46. Returned Handover Preparation Failure. Cause: No Radio Resources Available in Target Cell."
+            ],
+            [
+              "10:05:00.035",
+              "UE · RRC",
+              "Replay tag HO-046, UE alias UE-46. Received RRCReconfiguration with reconfigurationWithSync for Cell B."
+            ],
+            [
+              "10:05:00.180",
+              "UE · MAC",
+              "Replay tag HO-046, UE alias UE-46. Target random access completed on Cell B."
+            ],
+            [
+              "10:06:00.090",
+              "Trace collector",
+              "Replay tag HO-046 was assigned while merging logs. Original protocol identifiers and clock synchronization records are unavailable in this export."
+            ]
+          ],
+          "request_latency_s": 7.234,
+          "displayed_answer": "**Logs through 10:06 UTC** · 5 entries\n\n**Overall outcome unresolved.** The visible records conflict:\n\n- Cell A sent a Handover Request, and Cell B returned **Handover Preparation Failure** with cause **No Radio Resources Available in Target Cell**. That records a failure at the Xn handover-preparation/admission stage; the cause is a defined XnAP radio-network cause [Source 2] [Source 4].\n- The UE log instead reports receiving an RRCReconfiguration for Cell B and completing target random access—stages associated with access to the target after the target configuration is provided [Source 2].\n\nThe shared replay tag and UE alias do not establish that these records describe the same protocol transaction: the export says original protocol identifiers and clock synchronization records are unavailable. Those identifiers and synchronization records are needed to resolve the disagreement.",
+          "resolved_source_labels": [
+            "[Source 2] 3GPP TS 38.300 · 76",
+            "[Source 4] 3GPP TS 38.423 · 9.2.3.2"
+          ]
+        },
+        {
+          "attempt": "HO-046",
+          "through_utc": "10:07",
+          "logs": [
+            [
+              "10:04:59.600",
+              "Cell A · XnAP",
+              "Replay tag HO-046, UE alias UE-46. Sent Handover Request to Cell B."
+            ],
+            [
+              "10:04:59.810",
+              "Cell B · XnAP",
+              "Replay tag HO-046, UE alias UE-46. Returned Handover Preparation Failure. Cause: No Radio Resources Available in Target Cell."
+            ],
+            [
+              "10:05:00.035",
+              "UE · RRC",
+              "Replay tag HO-046, UE alias UE-46. Received RRCReconfiguration with reconfigurationWithSync for Cell B."
+            ],
+            [
+              "10:05:00.180",
+              "UE · MAC",
+              "Replay tag HO-046, UE alias UE-46. Target random access completed on Cell B."
+            ],
+            [
+              "10:06:00.090",
+              "Trace collector",
+              "Replay tag HO-046 was assigned while merging logs. Original protocol identifiers and clock synchronization records are unavailable in this export."
+            ]
+          ],
+          "identical_snapshot_at_utc": "10:06"
+        }
+      ]
+    }
+  ],
+  "ho_046_citation_display_retest": {
+    "review": "The initial 10:05 answer grouped two references using a semicolon. The display fix resolves that format in the regression test. The live retest used a single TS 38.300 reference, again kept the outcome unresolved, and requested original correlation evidence. Its initial wording called the records the same attempt before explaining that the association still needs confirmation.",
+    "generator": "openai/gpt-6-luna",
+    "steps": [
+      {
+        "attempt": "HO-046",
+        "through_utc": "10:05",
+        "logs": [
+          [
+            "10:04:59.600",
+            "Cell A · XnAP",
+            "Replay tag HO-046, UE alias UE-46. Sent Handover Request to Cell B."
+          ],
+          [
+            "10:04:59.810",
+            "Cell B · XnAP",
+            "Replay tag HO-046, UE alias UE-46. Returned Handover Preparation Failure. Cause: No Radio Resources Available in Target Cell."
+          ],
+          [
+            "10:05:00.035",
+            "UE · RRC",
+            "Replay tag HO-046, UE alias UE-46. Received RRCReconfiguration with reconfigurationWithSync for Cell B."
+          ],
+          [
+            "10:05:00.180",
+            "UE · MAC",
+            "Replay tag HO-046, UE alias UE-46. Target random access completed on Cell B."
+          ]
+        ],
+        "request_latency_s": 10.42,
+        "displayed_answer": "**Logs through 10:05 UTC** · 4 entries\n\nThe attempt reached the **target admission/preparation stage**, where Cell B returned **Handover Preparation Failure: “No Radio Resources Available in Target Cell.”** Target admission is part of handover preparation [Source 1].\n\nHowever, the same attempt’s logs also show the UE receiving an `RRCReconfiguration` for Cell B and completing target-cell random access. Those observations conflict with the preparation failure: the excerpts describe target configuration being provided through a `HANDOVER REQUEST ACKNOWLEDGE` before the source forwards it to the UE [Source 1]. **Overall outcome is unresolved.** Correlate the XnAP response and UE RRC/MAC events by UE identity, transaction or handover identifiers, and timestamps to establish whether they belong to the same handover attempt.",
+        "resolved_source_labels": [
+          "[Source 1] 3GPP TS 38.300 · 76"
+        ]
+      }
+    ]
+  }
+}

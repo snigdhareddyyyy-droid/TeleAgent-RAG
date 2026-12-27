@@ -163,6 +163,40 @@ python -m teleagent_rag.cli --ui
 
 The Gradio UI runs at `http://localhost:7860`. For CUDA Docker setup, run `docker compose up` with the NVIDIA Container Toolkit installed.
 
+### Incident replay demo
+
+From `teleagent-rag-main/` with the dependencies installed, run:
+
+```bash
+python -m teleagent_rag.cli --incident-replay
+```
+
+Open [the local replay](http://127.0.0.1:7861). The slider advances four synthetic 5G Xn handover incidents on the same UTC timeline. Use **Replay view** to compare the traces side by side or focus on one attempt. The KPI charts show all handovers from Cell A to Cell B in each incident. Each trace follows one attempt.
+
+| Traced attempt | 10:05 UTC KPI spike | Evidence that distinguishes the cause |
+|---|---:|---|
+| HO-017 | 26.4% (14/53) | Cell B acknowledged preparation and the UE received the handover command. Target random access then went unanswered and T304 expired during execution. |
+| HO-028 | 25.5% (14/55) | Cell B's admission log records insufficient radio resources and XnAP reports Handover Preparation Failure with the matching Cause field. The source ended preparation before sending a command. |
+| HO-039 | 25.9% (14/54) | Preparation and the first target preamble are visible. A later capture-gap notice leaves the access outcome and cause unresolved. |
+| HO-046 | 24.5% (13/53) | XnAP reports a preparation failure, while the UE logs a handover command and successful target access under the same replay tag. The original transaction correlation is unresolved. |
+
+For HO-039, try minutes 4, 5, and 6 to see preparation, the first preamble, and the capture-gap notice in order. For HO-046, compare minute 4 with minutes 5 and 6 to see the conflicting UE entries and the correlation limits. Rewind to restore the evidence available at the selected minute. Playback runs without model weights, a FAISS index, or an API key.
+
+Open any **RAG diagnosis** tab and select **Diagnose visible logs**. Try minute 4 and minute 5 for each attempt. Each request uses only the timestamped entries visible for that attempt and retrieves fresh 3GPP excerpts from the index. Moving the slider clears previous answers. Answers with missing or unresolved citation numbers are labeled as model drafts. The first diagnosis with visible logs loads the configured RAG models and index. Pass `--config configs/openrouter-luna.yaml` to use hosted generation, which receives the visible logs and retrieved excerpts.
+
+#### GPT-6 Luna validation
+
+In the replay, the first four minutes (10:00–10:03 UTC) have no trace entries and return insufficient evidence without loading the generator. GPT-6 Luna via OpenRouter received only the selected attempt's visible log rows and retrieved 3GPP excerpts. Each distinct nonempty log prefix was evaluated once per main run. Later minutes with identical rows reuse the recorded result in the report.
+
+| Replay | What Luna reported as the logs advanced |
+|---|---|
+| HO-017 · Radio access failure | At 10:04, the UE had received the command and the outcome was unknown. At 10:05, Luna diagnosed failed target access from unanswered preambles and T304 expiry. TS 38.300 supports the handover sequence, and the UE log records the expiry. |
+| HO-028 · Admission rejection | At 10:04, the request was visible and the outcome was unknown. At 10:05, Luna identified a preparation-stage resource rejection and cited the XnAP cause definition in TS 38.423. |
+| HO-039 · Missing access outcome | At 10:04, Luna confirmed preparation. At 10:05, it identified the first preamble. At 10:06, it acknowledged the capture gap. It left the outcome unresolved at all three checkpoints and cited TS 38.300 and TS 38.423 for the procedure. |
+| HO-046 · Conflicting traces | At 10:04, Luna reported the visible XnAP preparation failure. At 10:05 and 10:06, it flagged the disagreement with the UE command and target-access completion and withheld an overall diagnosis. It cited TS 38.300 and TS 38.423 across the run and requested original transaction and UE identifiers plus synchronized timestamps. |
+
+The [saved validation report](teleagent-rag-main/data/results/experiments/incident-replay-luna-validation.json) records 32 replay positions, 10 distinct nonempty snapshots, and one additional HO-046 retest. It includes the visible logs, model answers, cited source labels, and manual review. These are synthetic traces reviewed during development across prompt and citation display revisions. The HO-046 retest initially described the logs as the same attempt before qualifying that the association still needed confirmation.
+
 ### Hosted generation
 
 Use the [OpenRouter](teleagent-rag-main/configs/openrouter-luna.yaml) or [OpenAI](teleagent-rag-main/configs/openai-luna.yaml) GPT-6 Luna configuration. Set the matching `OPENROUTER_API_KEY` or `OPENAI_API_KEY` in the launch environment. The provider receives the question and selected evidence. Retrieval and verification run locally. The example configurations use MPS for reranking. On other hardware, set `models.reranker.device` to an available backend.

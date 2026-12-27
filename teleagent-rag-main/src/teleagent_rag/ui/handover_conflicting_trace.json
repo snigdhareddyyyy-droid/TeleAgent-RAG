@@ -1,0 +1,48 @@
+{
+  "timeline": [
+    {"time_utc": "10:00", "attempts": 52, "completed": 51},
+    {"time_utc": "10:01", "attempts": 51, "completed": 50},
+    {"time_utc": "10:02", "attempts": 50, "completed": 49},
+    {"time_utc": "10:03", "attempts": 53, "completed": 49},
+    {"time_utc": "10:04", "attempts": 54, "completed": 43},
+    {"time_utc": "10:05", "attempts": 53, "completed": 40},
+    {"time_utc": "10:06", "attempts": 51, "completed": 44},
+    {"time_utc": "10:07", "attempts": 52, "completed": 50}
+  ],
+  "trace": {
+    "attempt_id": "HO-046",
+    "events": [
+      {
+        "time_utc": "10:04:59.600",
+        "source": "Cell A · XnAP",
+        "event": "handover_request",
+        "message": "Replay tag HO-046, UE alias UE-46. Sent Handover Request to Cell B."
+      },
+      {
+        "time_utc": "10:04:59.810",
+        "source": "Cell B · XnAP",
+        "event": "handover_preparation_failure",
+        "cause": "no-radio-resources-available-in-target-cell",
+        "message": "Replay tag HO-046, UE alias UE-46. Returned Handover Preparation Failure. Cause: No Radio Resources Available in Target Cell."
+      },
+      {
+        "time_utc": "10:05:00.035",
+        "source": "UE · RRC",
+        "event": "handover_command",
+        "message": "Replay tag HO-046, UE alias UE-46. Received RRCReconfiguration with reconfigurationWithSync for Cell B."
+      },
+      {
+        "time_utc": "10:05:00.180",
+        "source": "UE · MAC",
+        "event": "random_access_completed",
+        "message": "Replay tag HO-046, UE alias UE-46. Target random access completed on Cell B."
+      },
+      {
+        "time_utc": "10:06:00.090",
+        "source": "Trace collector",
+        "event": "correlation_unverified",
+        "message": "Replay tag HO-046 was assigned while merging logs. Original protocol identifiers and clock synchronization records are unavailable in this export."
+      }
+    ]
+  }
+}

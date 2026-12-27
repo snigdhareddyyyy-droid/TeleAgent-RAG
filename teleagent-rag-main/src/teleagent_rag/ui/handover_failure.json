@@ -1,0 +1,72 @@
+{
+  "title": "5G Xn handover failure",
+  "source_cell": "Cell A",
+  "target_cell": "Cell B",
+  "timeline": [
+    {"time_utc": "10:00", "attempts": 50, "completed": 49},
+    {"time_utc": "10:01", "attempts": 52, "completed": 51},
+    {"time_utc": "10:02", "attempts": 48, "completed": 47},
+    {"time_utc": "10:03", "attempts": 55, "completed": 51},
+    {"time_utc": "10:04", "attempts": 54, "completed": 43},
+    {"time_utc": "10:05", "attempts": 53, "completed": 39},
+    {"time_utc": "10:06", "attempts": 50, "completed": 42},
+    {"time_utc": "10:07", "attempts": 51, "completed": 49}
+  ],
+  "hypotheses": [
+    {
+      "title": "Target radio access failure",
+      "stage": "Execution after successful preparation",
+      "evidence": "Match a target Handover Request Acknowledge and the UE handover command to unsuccessful random access on the target cell. A T304 expiry and weak target RSRP or SINR near the same attempt would support a radio access problem.",
+      "reference_label": "3GPP TS 38.331, reconfiguration with sync",
+      "reference_url": "https://www.etsi.org/deliver/etsi_ts/138300_138399/138331/17.02.00_60/ts_138331v170200p.pdf#page=86"
+    },
+    {
+      "title": "Target admission rejection",
+      "stage": "Preparation before the UE handover command",
+      "evidence": "Match the source Handover Request to the target Handover Preparation Failure. Check its Cause field and the target cell admission logs for a resource-related rejection on that attempt.",
+      "reference_label": "3GPP TS 38.423, Handover Preparation Failure",
+      "reference_url": "https://www.etsi.org/deliver/etsi_ts/138400_138499/138423/17.06.00_60/ts_138423v170600p.pdf#page=116"
+    }
+  ],
+  "trace": {
+    "attempt_id": "HO-017",
+    "events": [
+      {
+        "time_utc": "10:04:59.780",
+        "source": "Cell A · XnAP",
+        "event": "handover_request",
+        "message": "Sent Handover Request to Cell B."
+      },
+      {
+        "time_utc": "10:04:59.845",
+        "source": "Cell B · XnAP",
+        "event": "handover_ack",
+        "message": "Returned Handover Request Acknowledge to Cell A."
+      },
+      {
+        "time_utc": "10:04:59.960",
+        "source": "UE · RRC",
+        "event": "handover_command",
+        "message": "Received RRCReconfiguration with reconfigurationWithSync for Cell B. Started T304 (500 ms)."
+      },
+      {
+        "time_utc": "10:05:00.015",
+        "source": "UE · PHY",
+        "event": "target_measurement",
+        "message": "Measured Cell B SS-RSRP at −117 dBm and SS-SINR at −5 dB."
+      },
+      {
+        "time_utc": "10:05:00.420",
+        "source": "UE · MAC",
+        "event": "no_random_access_response",
+        "message": "Sent random access preambles toward Cell B. No random access response observed."
+      },
+      {
+        "time_utc": "10:05:00.460",
+        "source": "UE · RRC",
+        "event": "t304_expired",
+        "message": "T304 expired before target random access completed."
+      }
+    ]
+  }
+}

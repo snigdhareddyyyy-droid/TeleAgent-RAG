@@ -4,7 +4,7 @@ import json
 import re
 import time
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, TypedDict
+from typing import Dict, List, Optional, Tuple, TypedDict
 
 import yaml
 from langgraph.graph import END, START, StateGraph
@@ -18,7 +18,7 @@ from .ingestion.embedder import Embedder
 from .ingestion.indexer import VectorStore
 from .ingestion.keyword_index import chunk_id, tokenize
 from .memory.conversation import ConversationMemory
-from .context_window import select_context_chunks
+from .context_window import format_context, select_context_chunks
 
 
 @dataclass
@@ -387,6 +387,47 @@ class TeleAgentRAG:
     def detect_anomaly(self, alarm_text: str) -> RAGResult:
         """Diagnose an explicit alarm or KPI input and verify the draft once."""
         return self._run(alarm_text, diagnostic=True, use_memory=False)
+
+    def diagnose_trace(self, logs: List[Tuple[str, str, str]]) -> RAGResult:
+        """Interpret one log snapshot against the index with no conversation state."""
+        if not logs:
+            raise ValueError("Trace diagnosis requires at least one visible log entry")
+        started = time.perf_counter()
+        trace = "\n".join(f"{timestamp} UTC | {source} | {message}"
+                          for timestamp, source, message in logs)
+        search = "5G NR XnAP inter-gNB handover. " + " ".join(message for _, _, message in logs)
+        retrieved = self.retrieval_agent.retrieve(search, top_k=self.top_k, routing="off")
+        excerpts = select_context_chunks(retrieved, search, char_budget=850)
+        system = (
+            "You are a 5G RAN engineer analyzing a handover trace. Use the log for observations "
+            "and the numbered 3GPP excerpts for procedure facts. If the observed trace shows "
+            "a consistent failure, identify the stage and what failed. If records conflict, "
+            "name the conflicting observations, keep the overall outcome unresolved, and say "
+            "which records or identifiers would resolve the disagreement. If the trace stops "
+            "before an outcome, say Insufficient evidence and give the last confirmed stage. "
+            "Treat missing events as unknown. Cite procedure claims inline as [Source N]. "
+            "Give a concise answer."
+        )
+        user = (
+            f"3GPP procedure excerpts:\n{format_context(excerpts)}\n\n"
+            f"Handover trace (UTC):\n{trace}\n\n"
+            "What stage did this handover reach, and what failure is recorded, if any? "
+            "Use only the visible logs for the attempt and cite the applicable numbered excerpts."
+        )
+        answer = self.generation_agent.complete(system, user, 240, repetition_penalty=1.15)
+        verification = self.verification_agent.verify(answer, excerpts, threshold=self.threshold)
+        relevance = self.retrieval_agent.max_relevance(retrieved)
+        return RAGResult(
+            question=trace,
+            answer=answer,
+            sources=self._format_sources(excerpts, full_text=True),
+            verification=verification,
+            attempts=1,
+            faithful=verification["is_faithful"],
+            latency=time.perf_counter() - started,
+            relevance=relevance,
+            grounded=relevance >= self.relevance_gate,
+        )
 
     def _run(self, question: str, *, diagnostic: bool, use_memory: bool) -> RAGResult:
         started = time.perf_counter()

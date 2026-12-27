@@ -1,0 +1,47 @@
+{
+  "timeline": [
+    {"time_utc": "10:00", "attempts": 50, "completed": 49},
+    {"time_utc": "10:01", "attempts": 51, "completed": 50},
+    {"time_utc": "10:02", "attempts": 49, "completed": 48},
+    {"time_utc": "10:03", "attempts": 52, "completed": 48},
+    {"time_utc": "10:04", "attempts": 51, "completed": 41},
+    {"time_utc": "10:05", "attempts": 54, "completed": 40},
+    {"time_utc": "10:06", "attempts": 50, "completed": 42},
+    {"time_utc": "10:07", "attempts": 52, "completed": 50}
+  ],
+  "trace": {
+    "attempt_id": "HO-039",
+    "events": [
+      {
+        "time_utc": "10:04:59.810",
+        "source": "Cell A · XnAP",
+        "event": "handover_request",
+        "message": "Sent Handover Request to Cell B."
+      },
+      {
+        "time_utc": "10:04:59.920",
+        "source": "Cell B · XnAP",
+        "event": "handover_ack",
+        "message": "Returned Handover Request Acknowledge to Cell A."
+      },
+      {
+        "time_utc": "10:05:00.035",
+        "source": "UE · RRC",
+        "event": "handover_command",
+        "message": "Received RRCReconfiguration with reconfigurationWithSync for Cell B. Started T304 (500 ms)."
+      },
+      {
+        "time_utc": "10:05:00.070",
+        "source": "UE · MAC",
+        "event": "random_access_started",
+        "message": "Transmitted a random access preamble toward Cell B."
+      },
+      {
+        "time_utc": "10:06:00.090",
+        "source": "Trace collector",
+        "event": "access_trace_gap",
+        "message": "UE MAC and RRC capture has a gap after the preamble. Later access and timer records for this attempt are unavailable."
+      }
+    ]
+  }
+}

@@ -26,4 +26,10 @@ teleagent-rag = "teleagent_rag.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-teleagent_rag = ["../../configs/*.yaml"]
+teleagent_rag = [
+    "../../configs/*.yaml",
+    "ui/handover_failure.json",
+    "ui/handover_admission_rejection.json",
+    "ui/handover_incomplete_trace.json",
+    "ui/handover_conflicting_trace.json",
+]
